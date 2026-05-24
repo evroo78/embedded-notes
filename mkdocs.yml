@@ -1,6 +1,9 @@
 site_name: Embedded Notes
 
 site_url: https://evroo78.github.io/embedded-notes/
+repo_url: https://github.com/evroo78/embedded-notes
+repo_name: embedded-notes
+edit_uri: edit/main/docs/
 
 docs_dir: docs
 
@@ -11,9 +14,14 @@ theme:
   features:
     - content.code.copy
     - content.code.annotate
+    - content.action.edit
+    - content.action.view
+    - navigation.indexes
 
 extra_css:
   - styles/extra.css
+
+
 
 markdown_extensions:
   - admonition
@@ -30,7 +38,10 @@ markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
   - abbr
+  - pymdownx.inlinehilite
   - def_list
+  - pymdownx.tasklist:
+      custom_checkbox: true
 
 extra_javascript:
   - https://polyfill.io/v3/polyfill.min.js?features=es6
@@ -40,14 +51,16 @@ nav:
   - Основи електроніки:
       - Overview: electronics/index.md
       - Як обійтися без пайки?: electronics/breadboard.md
-      - Закон Ома: electronics/ohms-law.md
-      - Світлодіоди: electronics/lesd.md
+      - Основи електричних кіл: electronics/basic-circuits.md
+      - Світлодіоди: electronics/leds.md
   - Arduino:
       - Overview: arduino/index.md
-      - Про плату Arduino UNO та її піни: arduino/theory-arduino-uno.md
+      - Arduino UNO та її піни: arduino/theory-arduino-uno.md
+      - Перша програма Arduino: arduino/arduino-hello-world.md
   - STM32:
       - Overview: stm32/index.md
-      - GPIO: stm32/gpio.md
+      - stm32/STM32Cube.md
+      - stm32/gpio.md
 
 copyright: >
   © 2026 Hanna Shevliakova — Embedded Notes

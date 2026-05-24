@@ -96,3 +96,15 @@ dd {
   border-left: 2px solid #c8e6c9;
   color: #424242;
 }
+
+.md-typeset .admonition, .md-typeset details {
+  font-size: 0.8rem;
+}
+
+.article-meta {
+  font-size: 0.85em;
+  color: #777;
+  border-left: 3px solid #ccc;
+  padding-left: 12px;
+  margin-bottom: 0.8em;
+}

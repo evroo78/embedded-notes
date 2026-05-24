@@ -18,6 +18,7 @@ theme:
     - content.action.view
     - navigation.indexes
 
+
 extra_css:
   - styles/extra.css
 
@@ -26,7 +27,12 @@ extra_css:
 markdown_extensions:
   - admonition
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed
   - pymdownx.inlinehilite
   - pymdownx.snippets
   - pymdownx.highlight:
@@ -38,7 +44,6 @@ markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
   - abbr
-  - pymdownx.inlinehilite
   - def_list
   - pymdownx.tasklist:
       custom_checkbox: true
@@ -46,6 +51,7 @@ markdown_extensions:
 extra_javascript:
   - https://polyfill.io/v3/polyfill.min.js?features=es6
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - https://unpkg.com/mermaid/dist/mermaid.min.js
 nav:
   - Home: index.md
   - Основи електроніки:

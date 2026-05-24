@@ -16,6 +16,7 @@
 
 ## 📚 Теми
 - Початок з [CubeMX & CubeIDE 2.Х](STM32Сube.md)
-- [GPIO](gpio.md) — порти вводу/виводу
+- [GPIO](gpio.md) — трохи теорії про порти вводу/виводу
+- [Світлодіод та кнопка](GPIO-digital-LED-button.md)
 
 ---

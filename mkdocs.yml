@@ -67,6 +67,11 @@ nav:
       - Overview: stm32/index.md
       - stm32/STM32Cube.md
       - stm32/gpio.md
+      - "Урок 0.1. Робочий процес CubeIDE + Git": stm32/cubeide-git-workflow.md
+  - Git:
+      - Overview: git/index.md
+      - .gitignore і .gitattributes: git/gitignore-gitattributes.md
+      - Повідомлення комітів: git/commit-messages.md
 
 copyright: >
   © 2026 Hanna Shevliakova — Embedded Notes

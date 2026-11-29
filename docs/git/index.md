@@ -1,0 +1,13 @@
+# Git
+
+Нотатки про Git у контексті Embedded-проєктів: що зберігати в репозиторії, як налаштувати його під STM32CubeIDE і як вести історію комітів.
+
+## Теми
+
+- [.gitignore і .gitattributes](gitignore-gitattributes.md) — що не потрапляє в репозиторій і як Git працює з кінцями рядків
+- [Повідомлення комітів](commit-messages.md) — мінімальні правила Conventional Commits
+
+## Джерела
+
+- [Pro Git українською](https://git-scm.com/book/uk/v2) — безкоштовна книга, повний переклад 2-го видання
+- [Conventional Commits 1.0.0 українською](https://www.conventionalcommits.org/uk/v1.0.0/) — формат повідомлень комітів

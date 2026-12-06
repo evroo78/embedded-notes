@@ -1,48 +1,934 @@
-/* ====== ФОН СТОРІНКИ ====== */
-/* Light theme only: the dark theme (slate) keeps its own background */
-body[data-md-color-scheme="default"] {
-  background-color: #f5f7fb;
+/* =====================================================================
+   Electronics Notes — Soft Tech / Pastel Engineering
+   Theme: MkDocs Material, palette "custom" (see mkdocs.yml)
+   ===================================================================== */
+
+/* ====== 1. Кольори теми ====== */
+:root {
+  --en-purple: #8D72B8;
+  --en-purple-text: #7458A0;      /* #8D72B8 has 4.0:1 on white, too low for link text */
+  --en-purple-surface: #F1EBF8;
+  --en-orange: #E99A62;
+  --en-surface: #FFFFFF;
+  --en-line: #E8E2ED;
+  --en-text: #42394F;
+  --en-muted: #77717F;
+  --en-code-bg: #292631;
+  --en-code-line: #514A5C;
+  --en-inline-code-bg: #EFEAF5;
+  --en-inline-code-fg: #4E3F66;
 }
 
-/* ====== ОСНОВНИЙ КОНТЕНТ ЯК КАРТКА ====== */
-.md-content__inner {
-  background: var(--md-default-bg-color);
-  padding: 16px 24px;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-  margin: 8px 0 16px 8px;
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #F5F3F8;
+  --md-default-fg-color: #42394F;
+  --md-default-fg-color--light: #77717F;
+  --md-default-fg-color--lighter: rgba(66, 57, 79, 0.32);
+  --md-default-fg-color--lightest: #E8E2ED;
+  --md-typeset-color: #42394F;
+  --md-typeset-a-color: var(--en-purple-text);
+  --md-primary-fg-color: #8D72B8;
+  --md-primary-fg-color--light: #A48DC8;
+  --md-primary-fg-color--dark: #7458A0;
+  --md-primary-bg-color: #FFFFFF;
+  --md-accent-fg-color: #5E4589;
+  --md-accent-fg-color--transparent: rgba(141, 114, 184, 0.12);
+  --md-footer-bg-color: #3B3446;
+  --md-footer-bg-color--dark: #322C3C;
 }
 
-/* ====== РОЗДІЛЕННЯ NAV І CONTENT ====== */
-.md-sidebar--primary {
-  border-right: 1px solid var(--md-default-fg-color--lightest);
+[data-md-color-scheme="slate"] {
+  --en-purple: #B29AD8;
+  --en-purple-text: #C1ABE2;
+  --en-purple-surface: #42394F;
+  --en-orange: #F0AC78;
+  --en-surface: #34313D;
+  --en-line: #514A5C;
+  --en-text: #F0ECF5;
+  --en-muted: #B5ADBF;
+  --en-code-bg: #24212B;
+  --en-inline-code-bg: #42394F;
+  --en-inline-code-fg: #F0ECF5;
+
+  --md-default-bg-color: #292631;
+  --md-default-fg-color: #F0ECF5;
+  --md-default-fg-color--light: #B5ADBF;
+  --md-default-fg-color--lighter: rgba(240, 236, 245, 0.32);
+  --md-default-fg-color--lightest: #514A5C;
+  --md-typeset-color: #F0ECF5;
+  --md-typeset-a-color: var(--en-purple-text);
+  --md-primary-fg-color: #B29AD8;
+  --md-primary-fg-color--light: #C6AFE5;
+  --md-primary-fg-color--dark: #8D72B8;
+  --md-primary-bg-color: #292631;
+  --md-accent-fg-color: #D8C8F0;
+  --md-accent-fg-color--transparent: rgba(178, 154, 216, 0.14);
+  --md-footer-bg-color: #221F28;
+  --md-footer-bg-color--dark: #1C1A21;
 }
 
-/* додаємо трохи “повітря” біля навігації */
-.md-sidebar__scrollwrap {
-  padding-right: 8px;
+/* ====== 2. Шапка, бренд, вкладки ====== */
+.md-header,
+.md-tabs {
+  background-color: var(--en-surface);
+  color: var(--en-text);
 }
 
-/* ====== ЗАГОЛОВКИ ТРОХИ ЧИСТІШІ ====== */
-.md-typeset h1 {
+.md-header {
+  box-shadow: none;
+  border-bottom: 1px solid var(--en-line);
+}
+
+.md-header[data-md-state="shadow"],
+.md-header--shadow {
+  box-shadow: 0 1px 0 var(--en-line);
+}
+
+.md-tabs {
+  border-bottom: 1px solid var(--en-line);
+}
+
+.md-header__button.md-logo {
+  color: var(--en-purple);
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 18px;
+  width: 18px;
+}
+
+.md-header__title {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.md-tabs__link {
+  opacity: 1;
+  color: var(--en-muted);
+  font-size: 13.5px;
+  transition: color 120ms ease;
+}
+
+.md-tabs__link:hover {
+  color: var(--en-text);
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: var(--en-purple-text);
   font-weight: 600;
+}
+
+/* пошук: помітний через межу, але не яскравий */
+@media screen and (min-width: 60em) {
+  .md-search__form {
+    background-color: var(--md-default-bg-color);
+    border: 1px solid var(--en-line);
+    border-radius: 6px;
+  }
+  .md-search__form:hover {
+    background-color: var(--md-default-bg-color);
+    border-color: var(--en-purple);
+  }
+  .md-search__input,
+  .md-search__input::placeholder,
+  .md-search__icon {
+    color: var(--en-muted);
+  }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+    border-color: var(--en-purple);
+  }
+}
+
+/* мобільне меню: заголовок шухляди без суцільної заливки */
+.md-nav--primary .md-nav__title[for="__drawer"] {
+  background-color: var(--en-surface);
+  color: var(--en-text);
+  border-bottom: 1px solid var(--en-line);
+}
+
+.md-nav--primary .md-nav__title[for="__drawer"] .md-logo {
+  color: var(--en-purple);
+}
+
+/* ====== 3. Бокова навігація ====== */
+.md-nav {
+  font-size: 13.5px;
+}
+
+.md-nav--primary .md-nav__link {
+  margin-top: 0.3em;
+  padding: 3px 8px;
+  border-radius: 5px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.md-nav--primary .md-nav__link:hover {
+  background-color: var(--md-accent-fg-color--transparent);
+  color: var(--en-text);
+}
+
+.md-nav--primary .md-nav__link--active,
+.md-nav--primary .md-nav__link--active:hover {
+  background-color: var(--en-purple-surface);
+  color: var(--en-purple-text);
+  box-shadow: inset 2px 0 0 var(--en-purple);
+  font-weight: 600;
+}
+
+.md-nav--secondary .md-nav__link--active {
+  color: var(--en-purple-text);
+}
+
+.md-nav__title {
+  color: var(--en-muted);
+  font-weight: 600;
+}
+
+/* ====== 4. Стаття ====== */
+.md-main__inner {
+  margin-top: 12px;
+}
+
+.md-content__inner {
+  background: var(--en-surface);
+  border: 1px solid var(--en-line);
+  border-radius: 7px;
+  padding: 20px 28px 24px;
+  margin: 0 0 24px 12px;
+}
+
+.md-content__inner::before {
+  display: none;
+}
+
+.md-typeset {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--en-text);
+}
+
+.md-typeset h1 {
+  font-size: 32px;
+  font-weight: 700;
   letter-spacing: -0.02em;
+  color: var(--en-text);
+  margin: 0 0 14px;
 }
 
-/* ====== БЛОКИ КОДУ (embedded-friendly) ====== */
+.md-typeset h2 {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin: 28px 0 10px;
+}
+
+.md-typeset h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 22px 0 8px;
+}
+
+.md-typeset h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 18px 0 6px;
+}
+
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol {
+  margin-top: 0.55em;
+  margin-bottom: 0.55em;
+}
+
+.md-typeset li {
+  margin-bottom: 0.25em;
+}
+
+.md-typeset hr {
+  border-bottom-color: var(--en-line);
+}
+
+/* посилання */
+.md-typeset a {
+  color: var(--en-purple-text);
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.md-typeset a:hover {
+  color: var(--md-accent-fg-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* видимий фокус з клавіатури */
+:focus-visible,
+.md-typeset a:focus-visible,
+.md-nav__link:focus-visible,
+.md-tabs__link:focus-visible {
+  outline: 2px solid var(--en-purple);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ====== 5. Код ====== */
+/* блоки коду темні в обох темах */
+.md-typeset .highlight,
 .md-typeset pre {
-  border-radius: 10px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  --md-code-bg-color: var(--en-code-bg);
+  --md-code-fg-color: #F0ECF5;
+  --md-code-hl-color: rgba(178, 154, 216, 0.18);
+  --md-code-hl-color--light: rgba(178, 154, 216, 0.1);
+  --md-code-hl-keyword-color: #C6AFE5;
+  --md-code-hl-string-color: #A9D1AC;
+  --md-code-hl-number-color: #F0AC78;
+  --md-code-hl-constant-color: #F0C96F;
+  --md-code-hl-function-color: #9DD0E3;
+  --md-code-hl-special-color: #E9A6B2;
+  --md-code-hl-name-color: #F0ECF5;
+  --md-code-hl-variable-color: #F0ECF5;
+  --md-code-hl-operator-color: #D9D2E3;
+  --md-code-hl-punctuation-color: #B5ADBF;
+  --md-code-hl-comment-color: #B5ADBF;
+  --md-code-hl-generic-color: #C1B6DC;
 }
 
-/* кнопка copy (якщо увімкнений pymdownx) */
-.md-clipboard {
-  opacity: 0.6;
+.md-typeset pre {
+  margin: 10px 0;
 }
-.md-clipboard:hover {
+
+.md-typeset pre > code {
+  font-size: 13.5px;
+  line-height: 1.55;
+  border: 1px solid var(--en-code-line);
+  border-radius: 7px;
+  padding: 10px 14px;
+}
+
+.md-typeset pre {
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+.md-typeset .highlight .c,
+.md-typeset .highlight .c1,
+.md-typeset .highlight .cm,
+.md-typeset .highlight .cs {
+  font-style: italic;
+}
+
+.md-typeset pre .md-clipboard,
+.md-typeset pre .md-code__button {
+  color: #B5ADBF;
+  opacity: 0.7;
+}
+
+.md-typeset pre .md-clipboard:hover,
+.md-typeset pre .md-code__button:hover {
+  color: #F0ECF5;
   opacity: 1;
 }
 
+.md-typeset .highlight .filename {
+  background-color: #34313D;
+  color: #F0ECF5;
+  font-size: 12.5px;
+  border-radius: 7px 7px 0 0;
+}
+
+/* inline code: делікатний, не масивний */
+.md-typeset :not(pre) > code {
+  background-color: var(--en-inline-code-bg);
+  color: var(--en-inline-code-fg);
+  font-size: 0.86em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  box-shadow: none;
+  word-break: break-word;
+}
+
+.md-typeset a > code {
+  color: var(--en-purple-text);
+}
+
+/* ====== 6. Admonitions: спільна компактна геометрія ====== */
+.md-typeset .admonition,
+.md-typeset details {
+  /* типовий набір кольорів (note) для типів, яких немає в специфікації */
+  --adm-bg: #F0EFF6;
+  --adm-border: #8E84A8;
+  --adm-icon: #776B96;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--adm-text);
+  background-color: var(--adm-bg);
+  border: 1px solid color-mix(in srgb, var(--adm-border) 22%, transparent);
+  border-left: 3px solid var(--adm-border);
+  border-radius: 6px;
+  box-shadow: none;
+  padding: 9px 12px;
+  margin: 10px 0;
+  overflow: visible;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition,
+[data-md-color-scheme="slate"] .md-typeset details {
+  --adm-bg: #3D3949;
+  --adm-border: #A49ABF;
+  --adm-icon: #C1B6DC;
+  --adm-title: #F0ECF5;
+  --adm-text: #F0ECF5;
+}
+
+.md-typeset .admonition:focus-within,
+.md-typeset details:focus-within {
+  box-shadow: none;
+}
+
+.md-typeset .admonition + .admonition,
+.md-typeset .admonition + details,
+.md-typeset details + .admonition,
+.md-typeset details + details {
+  margin-top: 11px;
+}
+
+/* заголовок */
+.md-typeset .admonition[class] > .admonition-title,
+.md-typeset details[class] > summary {
+  position: relative;
+  margin: 0 0 4px;
+  padding: 0 0 0 23px;
+  min-height: 0;
+  background-color: transparent;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--adm-title);
+}
+
+.md-typeset details[class]:not([open]) > summary {
+  margin-bottom: 0;
+}
+
+.md-typeset details[class] > summary {
+  padding-right: 22px;
+  cursor: pointer;
+}
+
+/* семантична іконка типу */
+.md-typeset .admonition[class] > .admonition-title::before,
+.md-typeset details[class] > summary::before {
+  left: 0;
+  top: 1.5px;
+  width: 15px;
+  height: 15px;
+  background-color: var(--adm-icon);
+}
+
+.md-typeset .admonition.danger[class] > .admonition-title::before,
+.md-typeset details.danger[class] > summary::before {
+  width: 16px;
+  height: 16px;
+  top: 1px;
+}
+
+/* маркер розкриття details: окремо праворуч, іконку типу не замінює */
+.md-typeset details[class] > summary::after {
+  right: 0;
+  top: 1.5px;
+  width: 15px;
+  height: 15px;
+  background-color: var(--adm-icon);
+  opacity: 0.7;
+}
+
+.md-typeset details > summary:hover::after {
+  opacity: 1;
+}
+
+.md-typeset details > summary:focus-visible {
+  outline: 2px solid var(--en-purple);
+  outline-offset: 2px;
+}
+
+/* тіло блоку */
+.md-typeset .admonition > :not(.admonition-title),
+.md-typeset details > :not(summary) {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+html .md-typeset .admonition[class] > :last-child,
+html .md-typeset details[class] > :last-child {
+  margin-bottom: 0;
+}
+
+html .md-typeset details[class]:not([open]) {
+  padding-bottom: 9px;
+}
+
+.md-typeset .admonition > .admonition-title + *,
+.md-typeset details > summary + * {
+  margin-top: 0;
+}
+
+.md-typeset .admonition ul,
+.md-typeset .admonition ol,
+.md-typeset details ul,
+.md-typeset details ol {
+  margin-top: 3px;
+  margin-bottom: 3px;
+}
+
+.md-typeset .admonition li,
+.md-typeset details li {
+  margin-bottom: 2.5px;
+}
+
+.md-typeset .admonition li > p,
+.md-typeset details li > p {
+  margin: 0;
+}
+
+.md-typeset .admonition li:last-child,
+.md-typeset details li:last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset .admonition.abstract li,
+.md-typeset details.abstract li {
+  line-height: 1.4;
+}
+
+.md-typeset .admonition.success li,
+.md-typeset details.success li {
+  margin-bottom: 3.5px;
+}
+
+/* код у блоці: власна темна панель, відступ від тексту 7 px */
+.md-typeset .admonition pre,
+.md-typeset details pre,
+.md-typeset .admonition .highlight,
+.md-typeset details .highlight {
+  margin-top: 7px;
+  margin-bottom: 7px;
+}
+
+.md-typeset .admonition :not(pre) > code,
+.md-typeset details :not(pre) > code {
+  background-color: color-mix(in srgb, var(--adm-border) 16%, transparent);
+  color: inherit;
+}
+
+.md-typeset .admonition a,
+.md-typeset details a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 2px;
+}
+
+/* ====== 7. Admonitions: кольори за типами (світла / темна) ====== */
+.md-typeset .admonition.abstract,
+.md-typeset details.abstract,
+.md-typeset .admonition.summary,
+.md-typeset details.summary,
+.md-typeset .admonition.tldr,
+.md-typeset details.tldr {
+  --adm-bg: #F1EBF8;
+  --adm-border: #9678BE;
+  --adm-icon: #8060A8;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.abstract,
+[data-md-color-scheme="slate"] .md-typeset details.abstract,
+[data-md-color-scheme="slate"] .md-typeset .admonition.summary,
+[data-md-color-scheme="slate"] .md-typeset details.summary,
+[data-md-color-scheme="slate"] .md-typeset .admonition.tldr,
+[data-md-color-scheme="slate"] .md-typeset details.tldr {
+  --adm-bg: #42394F;
+  --adm-border: #A78BCF;
+  --adm-icon: #C6AFE5;
+  --adm-title: #F0ECF5;
+  --adm-text: #F0ECF5;
+}
+
+.md-typeset .admonition.info,
+.md-typeset details.info,
+.md-typeset .admonition.todo,
+.md-typeset details.todo {
+  --adm-bg: #DCECF4;
+  --adm-border: #528EAE;
+  --adm-icon: #417C9B;
+  --adm-title: #354B59;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.info,
+[data-md-color-scheme="slate"] .md-typeset details.info,
+[data-md-color-scheme="slate"] .md-typeset .admonition.todo,
+[data-md-color-scheme="slate"] .md-typeset details.todo {
+  --adm-bg: #354B59;
+  --adm-border: #78B5D0;
+  --adm-icon: #9DD0E3;
+  --adm-title: #EAF4F8;
+  --adm-text: #EAF4F8;
+}
+
+.md-typeset .admonition.note,
+.md-typeset details.note {
+  --adm-bg: #F0EFF6;
+  --adm-border: #8E84A8;
+  --adm-icon: #776B96;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.note,
+[data-md-color-scheme="slate"] .md-typeset details.note {
+  --adm-bg: #3D3949;
+  --adm-border: #A49ABF;
+  --adm-icon: #C1B6DC;
+  --adm-title: #F0ECF5;
+  --adm-text: #F0ECF5;
+}
+
+.md-typeset .admonition.tip,
+.md-typeset details.tip,
+.md-typeset .admonition.hint,
+.md-typeset details.hint,
+.md-typeset .admonition.important,
+.md-typeset details.important {
+  --adm-bg: #FFF2E8;
+  --adm-border: #DB915B;
+  --adm-icon: #BD713E;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.tip,
+[data-md-color-scheme="slate"] .md-typeset details.tip,
+[data-md-color-scheme="slate"] .md-typeset .admonition.hint,
+[data-md-color-scheme="slate"] .md-typeset details.hint,
+[data-md-color-scheme="slate"] .md-typeset .admonition.important,
+[data-md-color-scheme="slate"] .md-typeset details.important {
+  --adm-bg: #493A32;
+  --adm-border: #E4A16D;
+  --adm-icon: #F0B888;
+  --adm-title: #F8EEE7;
+  --adm-text: #F8EEE7;
+}
+
+.md-typeset .admonition.example,
+.md-typeset details.example {
+  --adm-bg: #FDF3E9;
+  --adm-border: #D9A16C;
+  --adm-icon: #B77D48;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.example,
+[data-md-color-scheme="slate"] .md-typeset details.example {
+  --adm-bg: #493D32;
+  --adm-border: #D9A16C;
+  --adm-icon: #E8B887;
+  --adm-title: #F8EEE7;
+  --adm-text: #F8EEE7;
+}
+
+.md-typeset .admonition.warning,
+.md-typeset details.warning,
+.md-typeset .admonition.caution,
+.md-typeset details.caution,
+.md-typeset .admonition.attention,
+.md-typeset details.attention {
+  --adm-bg: #FBF1DF;
+  --adm-border: #D7A64F;
+  --adm-icon: #AD7F28;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.warning,
+[data-md-color-scheme="slate"] .md-typeset details.warning,
+[data-md-color-scheme="slate"] .md-typeset .admonition.caution,
+[data-md-color-scheme="slate"] .md-typeset details.caution,
+[data-md-color-scheme="slate"] .md-typeset .admonition.attention,
+[data-md-color-scheme="slate"] .md-typeset details.attention {
+  --adm-bg: #49402F;
+  --adm-border: #E0B65F;
+  --adm-icon: #F0C96F;
+  --adm-title: #F7F0E2;
+  --adm-text: #F7F0E2;
+}
+
+.md-typeset .admonition.danger,
+.md-typeset details.danger,
+.md-typeset .admonition.error,
+.md-typeset details.error,
+.md-typeset .admonition.failure,
+.md-typeset details.failure,
+.md-typeset .admonition.fail,
+.md-typeset details.fail,
+.md-typeset .admonition.missing,
+.md-typeset details.missing {
+  --adm-bg: #F9EDEF;
+  --adm-border: #C77C8B;
+  --adm-icon: #AD596C;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.danger,
+[data-md-color-scheme="slate"] .md-typeset details.danger,
+[data-md-color-scheme="slate"] .md-typeset .admonition.error,
+[data-md-color-scheme="slate"] .md-typeset details.error,
+[data-md-color-scheme="slate"] .md-typeset .admonition.failure,
+[data-md-color-scheme="slate"] .md-typeset details.failure,
+[data-md-color-scheme="slate"] .md-typeset .admonition.fail,
+[data-md-color-scheme="slate"] .md-typeset details.fail,
+[data-md-color-scheme="slate"] .md-typeset .admonition.missing,
+[data-md-color-scheme="slate"] .md-typeset details.missing {
+  --adm-bg: #49343C;
+  --adm-border: #D58B9A;
+  --adm-icon: #E9A6B2;
+  --adm-title: #F6EAF0;
+  --adm-text: #F6EAF0;
+}
+
+.md-typeset .admonition.bug,
+.md-typeset details.bug {
+  --adm-bg: #F4EBF1;
+  --adm-border: #B77B9D;
+  --adm-icon: #995D7E;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.bug,
+[data-md-color-scheme="slate"] .md-typeset details.bug {
+  --adm-bg: #483744;
+  --adm-border: #C58AAA;
+  --adm-icon: #D9A2BF;
+  --adm-title: #F4EAF1;
+  --adm-text: #F4EAF1;
+}
+
+.md-typeset .admonition.question,
+.md-typeset details.question,
+.md-typeset .admonition.help,
+.md-typeset details.help,
+.md-typeset .admonition.faq,
+.md-typeset details.faq {
+  --adm-bg: #EBF1F7;
+  --adm-border: #829FCA;
+  --adm-icon: #627FAE;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.question,
+[data-md-color-scheme="slate"] .md-typeset details.question,
+[data-md-color-scheme="slate"] .md-typeset .admonition.help,
+[data-md-color-scheme="slate"] .md-typeset details.help,
+[data-md-color-scheme="slate"] .md-typeset .admonition.faq,
+[data-md-color-scheme="slate"] .md-typeset details.faq {
+  --adm-bg: #354253;
+  --adm-border: #91ACD5;
+  --adm-icon: #B3C9EC;
+  --adm-title: #EDF2F8;
+  --adm-text: #EDF2F8;
+}
+
+.md-typeset .admonition.success,
+.md-typeset details.success,
+.md-typeset .admonition.check,
+.md-typeset details.check,
+.md-typeset .admonition.done,
+.md-typeset details.done {
+  --adm-bg: #DFEDDF;
+  --adm-border: #668F6B;
+  --adm-icon: #4D7653;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.success,
+[data-md-color-scheme="slate"] .md-typeset details.success,
+[data-md-color-scheme="slate"] .md-typeset .admonition.check,
+[data-md-color-scheme="slate"] .md-typeset details.check,
+[data-md-color-scheme="slate"] .md-typeset .admonition.done,
+[data-md-color-scheme="slate"] .md-typeset details.done {
+  --adm-bg: #394B3D;
+  --adm-border: #91B995;
+  --adm-icon: #A9D1AC;
+  --adm-title: #EDF5ED;
+  --adm-text: #EDF5ED;
+}
+
+/* перевизначає кольори рамок, які Material задає для кожного типу */
+.md-typeset .admonition[class],
+.md-typeset details[class] {
+  background-color: var(--adm-bg);
+  border-color: color-mix(in srgb, var(--adm-border) 22%, transparent);
+  border-left-color: var(--adm-border);
+}
+
+/* чекліст у блоці «Готово, коли» в кольорі блоку */
+.md-typeset .success .task-list-indicator::before {
+  background-color: color-mix(in srgb, var(--adm-border) 30%, transparent);
+}
+
+.md-typeset .success [type="checkbox"]:checked + .task-list-indicator::before {
+  background-color: var(--adm-border);
+}
+
+/* ====== 8. Теги (plugin tags) ====== */
+.md-typeset .md-tags {
+  margin-bottom: 10px;
+}
+
+.md-typeset .md-tag {
+  --tag-bg: #F1EBF8;
+  --tag-border: #D7C9EA;
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 1px 9px;
+  margin: 0 4px 4px 0;
+  border-radius: 11px;
+  background-color: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: #42394F;
+  transition: border-color 120ms ease;
+}
+
+.md-typeset .md-tag:nth-child(4n + 2) { --tag-bg: #DCECF4; --tag-border: #B5D3E3; }
+.md-typeset .md-tag:nth-child(4n + 3) { --tag-bg: #DFEDDF; --tag-border: #BAD6BC; }
+.md-typeset .md-tag:nth-child(4n + 4) { --tag-bg: #FFF2E8; --tag-border: #F0CDB2; }
+
+[data-md-color-scheme="slate"] .md-typeset .md-tag { --tag-bg: #42394F; --tag-border: #6A5E80; color: #F0ECF5; }
+[data-md-color-scheme="slate"] .md-typeset .md-tag:nth-child(4n + 2) { --tag-bg: #354B59; --tag-border: #557A90; }
+[data-md-color-scheme="slate"] .md-typeset .md-tag:nth-child(4n + 3) { --tag-bg: #394B3D; --tag-border: #5E7D62; }
+[data-md-color-scheme="slate"] .md-typeset .md-tag:nth-child(4n + 4) { --tag-bg: #493A32; --tag-border: #7D5F4C; }
+
+.md-typeset a.md-tag:hover,
+.md-typeset .md-tag:hover {
+  background-color: var(--tag-bg);
+  border-color: var(--en-purple);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ====== 9. Таблиці ====== */
+.md-typeset table:not([class]) {
+  font-size: 14px;
+  border: 1px solid var(--en-line);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: color-mix(in srgb, var(--en-purple-surface) 70%, var(--en-surface));
+  color: var(--en-text);
+  font-weight: 600;
+  min-width: 0;
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--en-line);
+}
+
+.md-typeset table:not([class]) td {
+  padding: 8px 11px;
+  border-top: 1px solid var(--en-line);
+  vertical-align: top;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--md-accent-fg-color--transparent);
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) td code,
+.md-typeset table:not([class]) th code {
+  white-space: nowrap;
+}
+
+/* ====== 10. Схеми, фото, ілюстрації ====== */
+.md-typeset img:not(.twemoji):not(.emojione):not([class*="md-"]),
+.md-typeset .mermaid {
+  border: 1px solid var(--en-line);
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  padding: 4px;
+  box-shadow: none;
+}
+
+.md-typeset .mermaid {
+  padding: 10px;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .mermaid {
+  background-color: var(--en-surface);
+}
+
+.md-typeset figure {
+  margin: 16px auto;
+}
+
+.md-typeset figcaption {
+  font-size: 12.5px;
+  color: var(--en-muted);
+  margin-top: 6px;
+  max-width: none;
+  font-style: normal;
+}
+
+/* ====== 11. Футер ====== */
+.md-footer-meta {
+  font-size: 12.5px;
+}
+
+/* ====== 12. Телефон ====== */
+@media screen and (max-width: 44.9375em) {
+  .md-main__inner {
+    margin-top: 0;
+  }
+  .md-content__inner {
+    margin: 0;
+    padding: 14px 12px 18px;
+    border: none;
+    border-radius: 0;
+  }
+  .md-typeset {
+    font-size: 15px;
+  }
+  .md-typeset h1 {
+    font-size: 27px;
+  }
+  .md-typeset h2 {
+    font-size: 22px;
+  }
+  .md-typeset .admonition,
+  .md-typeset details {
+    padding: 9px 11px;
+  }
+}
+
+/* широкі таблиці й формули прокручуються, а не ламають сторінку */
+.md-typeset__table,
+.md-typeset .arithmatex {
+  overflow-x: auto;
+}
+
+.md-typeset pre > code {
+  overflow-x: auto;
+}
+
+/* =====================================================================
+   Власні правила нотаток (рисунки, таблиці, словник, метадані)
+   ===================================================================== */
 /* форматування рисунків і підписів */
 figure {
   counter-increment: figure;
@@ -98,9 +984,6 @@ dd {
   color: var(--md-default-fg-color);
 }
 
-.md-typeset .admonition, .md-typeset details {
-  font-size: 0.8rem;
-}
 
 .article-meta {
   font-size: 0.85em;
@@ -108,75 +991,4 @@ dd {
   border-left: 3px solid var(--md-default-fg-color--lighter);
   padding-left: 12px;
   margin-bottom: 0.8em;
-}
-
-/* ====== ТЕМНА ТЕМА ====== */
-[data-md-color-scheme="slate"] .md-content__inner {
-  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-}
-
-/* ====== ТЕЛЕФОН: менше відступів, ширший текст ====== */
-@media screen and (max-width: 44.9375em) {
-  .md-content__inner {
-    padding: 16px 12px;
-    margin: 8px 0 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-  .md-main__inner {
-    margin-top: 0;
-  }
-}
-
-/* таблиці та формули прокручуються горизонтально, а не ламають сторінку */
-.md-typeset__table,
-.md-typeset .arithmatex {
-  overflow-x: auto;
-}
-
-/* заголовки бокових меню зливаються з сірим фоном світлої теми */
-@media screen and (min-width: 76.25em) {
-  body[data-md-color-scheme="default"] .md-sidebar .md-nav__title,
-  body[data-md-color-scheme="default"] .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
-    background-color: #f5f7fb;
-    box-shadow: 0 0 0.4rem 0.4rem #f5f7fb;
-  }
-}
-
-/* ====== КОМПАКТНІШЕ: ширший сайт, менше порожнечі ====== */
-.md-grid {
-  max-width: 1440px;
-}
-
-.md-main__inner {
-  margin-top: 0.4rem;
-}
-
-.md-sidebar {
-  padding-top: 0.6rem;
-}
-
-.md-typeset h1 {
-  margin-bottom: 0.6em;
-}
-
-.md-typeset h2 {
-  margin-top: 1.2em;
-  margin-bottom: 0.5em;
-}
-
-.md-typeset h3 {
-  margin-top: 1em;
-  margin-bottom: 0.4em;
-}
-
-.md-typeset p,
-.md-typeset ul,
-.md-typeset ol {
-  margin-top: 0.5em;
-  margin-bottom: 0.5em;
-}
-
-.md-typeset li {
-  margin-bottom: 0.2em;
 }

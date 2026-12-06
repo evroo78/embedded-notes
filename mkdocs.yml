@@ -1,4 +1,4 @@
-site_name: Embedded Notes
+site_name: Electronics Notes
 
 site_url: https://evroo78.github.io/embedded-notes/
 repo_url: https://github.com/evroo78/embedded-notes
@@ -10,21 +10,36 @@ docs_dir: docs
 theme:
   name: material
   language: uk
+  font:
+    text: Inter
+    code: JetBrains Mono
   icon:
+    logo: material/chip
     repo: fontawesome/brands/github
+    admonition:
+      abstract: material/text-box-outline
+      info: material/information-outline
+      note: material/lightbulb-outline
+      tip: material/lightbulb-on-outline
+      example: material/flask-outline
+      warning: material/alert-outline
+      danger: material/alert-octagon-outline
+      bug: material/bug-outline
+      question: material/help-circle-outline
+      success: material/check-circle-outline
   palette:
-    # Light / dark mode toggle
+    # Light / dark mode toggle. Colors are defined in styles/extra.css
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: teal
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Увімкнути темну тему
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: teal
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Увімкнути світлу тему
@@ -45,6 +60,10 @@ theme:
 
 plugins:
   - search
+  - tags
+
+hooks:
+  - hooks/admonition_titles.py
 
 
 extra_css:
@@ -104,7 +123,7 @@ nav:
       - Повідомлення комітів: git/commit-messages.md
       - Пошта в комітах: git/commit-email-privacy.md
 
-copyright: © 2026 Hanna Shevliakova — Embedded Notes
+copyright: © 2026 Hanna Shevliakova — Electronics Notes
 
 extra:
   social:

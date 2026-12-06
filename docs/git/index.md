@@ -7,6 +7,7 @@
 - [Вступ до Git](basics.md) — база для новачків: поняття, три стани файлу, базові команди
 - [.gitignore і .gitattributes](gitignore-gitattributes.md) — що не потрапляє в репозиторій і як Git працює з кінцями рядків
 - [Повідомлення комітів](commit-messages.md) — мінімальні правила Conventional Commits
+- [Пошта в комітах](commit-email-privacy.md) — як сховати email і переписати його в старих комітах
 
 ## Джерела
 

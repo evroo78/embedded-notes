@@ -56,7 +56,7 @@ git config --list
 ```
 
 !!! tip "Email і GitHub"
-    Якщо не хочеш показувати свою пошту в публічних комітах, GitHub дає адресу виду `...@users.noreply.github.com` (Settings → Emails).
+    Якщо не хочеш показувати свою пошту в публічних комітах, GitHub дає адресу виду `...@users.noreply.github.com` (Settings → Emails). Покроково — у нотатці [Пошта в комітах](commit-email-privacy.md).
 
 Джерело: [Pro Git 1.8 «Початкове налаштування Git»](https://git-scm.com/book/uk/v2/%d0%92%d1%81%d1%82%d1%83%d0%bf-%d0%9f%d0%be%d1%87%d0%b0%d1%82%d0%ba%d0%be%d0%b2%d0%b5-%d0%bd%d0%b0%d0%bb%d0%b0%d1%88%d1%82%d1%83%d0%b2%d0%b0%d0%bd%d0%bd%d1%8f-Git).
 

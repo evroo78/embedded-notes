@@ -74,6 +74,7 @@ nav:
       - Вступ до Git: git/basics.md
       - .gitignore і .gitattributes: git/gitignore-gitattributes.md
       - Повідомлення комітів: git/commit-messages.md
+      - Пошта в комітах: git/commit-email-privacy.md
 
 copyright: >
   © 2026 Hanna Shevliakova — Embedded Notes

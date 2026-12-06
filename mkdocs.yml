@@ -54,7 +54,7 @@ extra_javascript:
   - https://unpkg.com/mermaid/dist/mermaid.min.js
 nav:
   - Home: index.md
-  - Журнал Road-map: roadmap-log.md
+  - Road-map: roadmap.md
   - Основи електроніки:
       - Overview: electronics/index.md
       - Як обійтися без пайки?: electronics/breadboard.md

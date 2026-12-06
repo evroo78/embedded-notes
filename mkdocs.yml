@@ -60,6 +60,7 @@ extra_javascript:
   - https://unpkg.com/mermaid/dist/mermaid.min.js
 nav:
   - Home: index.md
+  - Умовні позначення: conventions.md
   - Road-map:
       - roadmap/index.md
       - M0. Середовище та налагоджувач:

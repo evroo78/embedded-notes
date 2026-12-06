@@ -1,3 +1,7 @@
+---
+icon: material/source-branch
+---
+
 # Урок 0.1. Робочий процес: STM32CubeIDE, Git, Embedded Notes
 
 <div class="article-meta" markdown="block">

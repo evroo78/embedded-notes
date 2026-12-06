@@ -1,5 +1,5 @@
 ---
-icon: material/developer-board
+icon: material/integrated-circuit-chip
 ---
 
 # Arduino

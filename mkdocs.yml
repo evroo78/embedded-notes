@@ -44,7 +44,10 @@ theme:
         icon: material/weather-sunny
         name: Увімкнути світлу тему
   features:
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.indexes
+    - navigation.path
     - navigation.top
     - navigation.footer
     - navigation.tracking

@@ -1,3 +1,7 @@
+---
+icon: material/toggle-switch-outline
+---
+
 # GPIO Control System (LED + Button) через HAL
 
 <div class="article-meta" markdown="block">

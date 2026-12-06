@@ -1,3 +1,7 @@
+---
+icon: material/file-hidden
+---
+
 # .gitignore і .gitattributes
 
 <div class="article-meta" markdown="block">

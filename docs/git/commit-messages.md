@@ -1,3 +1,7 @@
+---
+icon: material/source-commit
+---
+
 # Повідомлення комітів: мінімум, який треба знати
 
 <div class="article-meta" markdown="block">

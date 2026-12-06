@@ -1,3 +1,7 @@
+---
+icon: material/lightning-bolt-outline
+---
+
 # Основи електричних кіл
 
 ## Напруга

@@ -1,3 +1,7 @@
+---
+icon: material/cog-outline
+---
+
 # STM32CubeMX + STM32CubeIDE
 
 <div class="article-meta" markdown="block">

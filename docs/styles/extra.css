@@ -186,51 +186,134 @@
   font-weight: 600;
 }
 
-/* ====== 3a. Ліва панель розділів (десктоп) ====== */
-:root { --en-panel: #F4F1F8; }
-[data-md-color-scheme="slate"] { --en-panel: #34313D; }
+/* ====== 3a. Макет: темна шапка, панелі «Меню» і «На сторінці» ====== */
+:root {
+  --en-header-bg: #34313D;
+  --en-header-fg: #F5F3F8;
+  --en-menu-bg: #F1EBF8;
+  --en-menu-active: #E2D6F0;
+  --en-menu-title: #7458A0;
+  --en-toc-bg: #E7F1F6;
+  --en-toc-title: #3E7491;
+  --en-toc-link: #3A6A84;
+}
+
+[data-md-color-scheme="slate"] {
+  --en-header-bg: #1E1C24;
+  --en-header-fg: #F0ECF5;
+  --en-menu-bg: #34313D;
+  --en-menu-active: #4A4159;
+  --en-menu-title: #C1ABE2;
+  --en-toc-bg: #2E3842;
+  --en-toc-title: #9DD0E3;
+  --en-toc-link: #CFE6EF;
+}
+
+/* темна заокруглена шапка */
+.md-header {
+  background-color: var(--md-default-bg-color);
+  border-bottom: none;
+  box-shadow: none;
+  padding-top: 8px;
+}
+
+.md-header--shadow {
+  box-shadow: none;
+}
+
+.md-header__inner {
+  background-color: var(--en-header-bg);
+  color: var(--en-header-fg);
+  border-radius: 10px;
+  padding: 2px 6px;
+}
+
+.md-header__button.md-logo {
+  color: #C6AFE5;
+}
+
+.md-header__source {
+  display: none;
+}
+
+@media screen and (min-width: 60em) {
+  .md-search__form,
+  .md-search__form:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .md-search__input,
+  .md-search__input::placeholder,
+  .md-search__icon {
+    color: #D9D2E3;
+  }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+    background-color: var(--en-surface);
+  }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__input {
+    color: var(--en-text);
+  }
+}
+
+@media screen and (max-width: 76.2344em) {
+  .md-header {
+    padding: 6px 6px 0;
+  }
+}
+
+/* хлібні крихти (navigation.path) */
+.md-path {
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+
+.md-path__link {
+  color: var(--en-purple-text);
+}
+
+.md-path__item:not(:first-child)::before {
+  background-color: var(--en-purple);
+}
 
 @media screen and (min-width: 76.25em) {
-  .md-sidebar--primary .md-sidebar__scrollwrap {
-    background-color: var(--en-panel);
-    border: 1px solid var(--en-line);
+  /* ліва панель «Меню» */
+  .md-sidebar--primary .md-sidebar__scrollwrap,
+  .md-sidebar--secondary .md-sidebar__scrollwrap {
     border-radius: 10px;
-    padding: 8px 6px 10px;
+    padding: 10px 8px 12px;
     margin: 0 4px;
   }
 
-  /* бренд угорі панелі */
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    background-color: var(--en-menu-bg);
+  }
+
   .md-nav--primary > .md-nav__title,
   .md-nav--primary > .md-nav__title[for="__drawer"] {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: block;
     height: auto;
-    padding: 6px 10px 10px;
+    padding: 4px 10px 8px;
     margin: 0;
-    font-size: 17px;
-    font-weight: 650;
-    color: var(--en-text);
+    font-size: 0;
     background: transparent;
     box-shadow: none;
-    position: static;
     border-bottom: none;
+    position: static;
   }
 
   .md-nav--primary > .md-nav__title .md-nav__button.md-logo {
-    display: inline-flex;
-    position: static;
-    padding: 0;
-    margin: 0;
-    color: var(--en-purple);
+    display: none;
   }
 
-  .md-nav--primary > .md-nav__title .md-nav__button.md-logo svg {
-    width: 20px;
-    height: 20px;
+  .md-nav--primary > .md-nav__title::after {
+    content: "Меню";
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--en-menu-title);
   }
 
-  /* розділи верхнього рівня */
   .md-nav--primary > .md-nav__list > .md-nav__item {
     padding: 0;
   }
@@ -239,9 +322,9 @@
   .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container {
     font-size: 15px;
     margin: 2px 0;
-    padding: 7px 10px;
+    padding: 6px 10px;
     border-radius: 8px;
-    color: var(--en-muted);
+    color: var(--en-text);
   }
 
   .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container > .md-nav__link {
@@ -252,38 +335,179 @@
     color: inherit;
   }
 
+  .md-nav--primary > .md-nav__list > .md-nav__item > a.md-nav__link:hover,
   .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container:hover {
-    background-color: var(--md-accent-fg-color--transparent);
-    color: var(--en-text);
+    background-color: color-mix(in srgb, var(--en-menu-active) 60%, transparent);
   }
 
-  .md-nav--primary > .md-nav__list .md-nav__link > svg,
-  .md-nav--primary > .md-nav__list .md-nav__link > .md-icon:not(.md-nav__icon) {
+  .md-nav--primary > .md-nav__list .md-nav__link > svg {
     width: 18px;
     height: 18px;
     margin-right: 8px;
     flex-shrink: 0;
     fill: currentColor;
+    color: var(--en-menu-title);
   }
 
-  /* активний розділ: блідо-фіолетова поверхня, як на макеті */
   .md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav__container,
-  .md-nav--primary > .md-nav__list > .md-nav__item > a.md-nav__link--active {
-    background-color: var(--en-purple-surface);
+  .md-nav--primary > .md-nav__list > .md-nav__item > a.md-nav__link--active,
+  .md-nav--primary > .md-nav__list > .md-nav__item > a.md-nav__link--active:hover {
+    background-color: var(--en-menu-active);
     color: var(--en-purple-text);
     font-weight: 600;
     box-shadow: none;
   }
 
-  .md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav__container svg {
-    color: var(--en-purple);
+  .md-nav--primary .md-nav[data-md-level="1"] {
+    margin: 2px 0 6px 18px;
+    padding-left: 8px;
+    border-left: 1px solid color-mix(in srgb, var(--en-purple) 30%, transparent);
   }
 
-  /* сторінки всередині розділу */
-  .md-nav--primary .md-nav[data-md-level="1"] {
-    margin: 2px 0 6px 20px;
-    padding-left: 8px;
-    border-left: 1px solid var(--en-line);
+  .md-nav--primary .md-nav[data-md-level="1"] .md-nav__link--active,
+  .md-nav--primary .md-nav[data-md-level="1"] .md-nav__link--active:hover {
+    background-color: var(--en-menu-active);
+    box-shadow: none;
+  }
+
+  /* права панель «На сторінці» */
+  .md-sidebar--secondary .md-sidebar__scrollwrap {
+    background-color: var(--en-toc-bg);
+  }
+
+  .md-nav--secondary > .md-nav__title {
+    font-size: 0;
+    padding: 4px 10px 8px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .md-nav--secondary > .md-nav__title::after {
+    content: "На сторінці";
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--en-toc-title);
+  }
+
+  .md-nav--secondary .md-nav__link {
+    color: var(--en-toc-link);
+    font-size: 14px;
+    padding: 0 10px;
+  }
+
+  .md-nav--secondary .md-nav__link:hover,
+  .md-nav--secondary .md-nav__link--active {
+    color: var(--en-toc-title);
+    font-weight: 600;
+  }
+
+  /* стаття без рамки, як на макеті */
+  .md-content__inner {
+    border-color: transparent;
+    border-radius: 10px;
+  }
+}
+
+/* ====== 3b. Верхнє меню розділів у темній шапці (navigation.tabs) ====== */
+.md-tabs {
+  background-color: var(--md-default-bg-color);
+  border-bottom: none;
+  color: var(--en-header-fg);
+}
+
+.md-tabs > .md-grid {
+  background-color: var(--en-header-bg);
+  border-radius: 0 0 10px 10px;
+  padding: 0 6px;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-header__inner {
+    border-radius: 10px 10px 0 0;
+  }
+  .md-header--shadow .md-header__inner {
+    border-radius: 10px 10px 0 0;
+  }
+}
+
+.md-tabs__list {
+  margin-left: 0;
+}
+
+.md-tabs__link {
+  color: rgba(245, 243, 248, 0.72);
+  font-size: 14px;
+  margin-top: 0.55rem;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link:focus {
+  color: #FFFFFF;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: #C6AFE5;
+  font-weight: 600;
+}
+
+.md-tabs__item--active {
+  box-shadow: inset 0 -2px 0 #B29AD8;
+}
+
+@media screen and (min-width: 76.25em) {
+  /* ліва панель = підменю поточного розділу */
+  .md-nav--lifted > .md-nav__title,
+  .md-nav--lifted > .md-nav__title[for="__drawer"] {
+    display: none;
+  }
+
+  /* назва розділу як підпис панелі */
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__container,
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__container:hover {
+    background: transparent;
+    padding: 4px 10px 6px;
+    margin: 0;
+  }
+
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__container > a.md-nav__link {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--en-menu-title);
+  }
+
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__container svg {
+    width: 15px;
+    height: 15px;
+    margin-right: 6px;
+  }
+
+  .md-nav--lifted .md-nav[data-md-level="1"] {
+    margin: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__link {
+    font-size: 15px;
+    padding: 6px 10px;
+    margin: 2px 0;
+    border-radius: 8px;
+    color: var(--en-text);
+  }
+
+  .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__link:hover {
+    background-color: color-mix(in srgb, var(--en-menu-active) 60%, transparent);
+  }
+
+  .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__link--active,
+  .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__link--active:hover {
+    background-color: var(--en-menu-active);
+    color: var(--en-purple-text);
+    font-weight: 600;
   }
 }
 
@@ -1092,4 +1316,267 @@ dd {
   border-left: 3px solid var(--md-default-fg-color--lighter);
   padding-left: 12px;
   margin-bottom: 0.8em;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__link--active,
+  .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__link--active:hover {
+    color: var(--en-purple-text);
+  }
+}
+
+/* ====== 3c. Уточнення за макетом (шапка, вкладки, стаття, зміст, футер) ====== */
+/* назва сайту більша */
+.md-header__title {
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.md-header__button.md-logo svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* GitHub лише іконкою */
+.md-header__source {
+  display: block;
+  width: auto;
+  margin-left: 4px;
+}
+
+.md-header__source .md-source__repository {
+  display: none;
+}
+
+.md-header__source .md-source__icon {
+  width: 24px;
+}
+
+/* вкладки-«пігулки» без іконок */
+.md-tabs__link svg {
+  display: none;
+}
+
+.md-tabs__list {
+  padding: 4px 0 10px;
+}
+
+.md-tabs__item {
+  height: auto;
+  padding: 0 2px;
+}
+
+.md-tabs__item--active {
+  box-shadow: none;
+}
+
+.md-tabs__link {
+  display: inline-block;
+  margin-top: 0;
+  padding: 7px 14px;
+  border-radius: 8px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.md-tabs__link:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.md-tabs__item--active .md-tabs__link {
+  background-color: #4E4560;
+  color: #FFFFFF;
+}
+
+@media screen and (min-width: 76.25em) {
+  /* крихти й стаття в одній білій картці */
+  .md-content {
+    background-color: var(--en-surface);
+    border-radius: 10px;
+    margin: 0 4px 24px 12px;
+    padding: 16px 28px 4px;
+  }
+
+  .md-content > .md-content__inner {
+    background: transparent;
+    border: none;
+    padding: 0 0 20px;
+    margin: 0;
+  }
+
+  .md-path {
+    margin: 0 0 4px;
+  }
+
+  /* зміст: вертикальна лінія й маркер активного заголовка */
+  .md-nav--secondary > .md-nav__list {
+    border-left: 1px solid color-mix(in srgb, var(--en-toc-title) 35%, transparent);
+    margin-left: 10px;
+  }
+
+  .md-nav--secondary .md-nav__link {
+    padding: 0 10px;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+  }
+
+  .md-nav--secondary .md-nav__link--active {
+    border-left-color: var(--en-toc-title);
+  }
+}
+
+/* темний футер */
+.md-footer {
+  background-color: var(--md-default-bg-color);
+  color: var(--en-header-fg);
+}
+
+
+
+.md-footer-meta__inner {
+  justify-content: center;
+}
+
+.md-header__source {
+  width: 2rem;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-content > .md-content__inner.md-typeset {
+    margin: 0;
+    padding-top: 0;
+  }
+  .md-main__inner {
+    margin-top: 24px;
+  }
+}
+
+/* ====== 3d. Значки у верхньому меню: над назвою, свій колір для розділу ====== */
+.md-tabs__link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 16px;
+}
+
+.md-tabs__link svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  color: var(--tab-icon, #C6AFE5);
+}
+
+.md-tabs__item:has(> a[href$="roadmap-log/"]) { --tab-icon: #F0C96F; }
+.md-tabs__item:has(> a[href$="electronics/"]) { --tab-icon: #C6AFE5; }
+.md-tabs__item:has(> a[href$="arduino/"])     { --tab-icon: #F0AC78; }
+.md-tabs__item:has(> a[href$="stm32/"])       { --tab-icon: #9DD0E3; }
+.md-tabs__item:has(> a[href$="git/"])         { --tab-icon: #A9D1AC; }
+
+/* значки сторінок у лівому меню */
+.md-nav--lifted .md-nav[data-md-level="1"] .md-nav__link {
+  display: flex;
+  align-items: flex-start;
+}
+
+.md-nav--primary .md-nav[data-md-level="1"] .md-nav__link > svg {
+  width: 16px;
+  height: 16px;
+  margin: 2px 8px 0 0;
+  flex-shrink: 0;
+  fill: currentColor;
+  color: var(--en-menu-title);
+}
+
+
+/* футер вирівняний із шапкою */
+.md-footer,
+.md-footer-meta {
+  background-color: var(--md-default-bg-color);
+}
+
+.md-footer > .md-footer__inner,
+.md-footer-meta > .md-footer-meta__inner {
+  background-color: var(--en-header-bg);
+  max-width: none;
+}
+
+.md-footer {
+  padding: 0 0.8rem;
+}
+
+.md-footer-meta {
+  padding: 0 0.8rem 12px;
+  border-top: none;
+}
+
+.md-footer > .md-footer__inner {
+  border-radius: 10px 10px 0 0;
+  margin: 0 auto;
+  max-width: 1440px;
+}
+
+.md-footer-meta > .md-footer-meta__inner {
+  border-radius: 0 0 10px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 0 auto;
+  max-width: 1440px;
+}
+
+/* сторінка «Журнал» без розділу: Material не показує її значок у вкладці */
+.md-tabs__link[href$="roadmap-log/"]::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background-color: var(--tab-icon, #F0C96F);
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M18%2015a3%203%200%200%201%203%203%203%203%200%200%201-3%203%202.99%202.99%200%200%201-2.83-2H14v-2h1.17c.41-1.17%201.52-2%202.83-2m0%202a1%201%200%200%200-1%201%201%201%200%200%200%201%201%201%201%200%200%200%201-1%201%201%200%200%200-1-1m0-9a1.43%201.43%200%200%200%201.43-1.43%201.43%201.43%200%201%200-2.86%200A1.43%201.43%200%200%200%2018%208m0-5.43a4%204%200%200%201%204%204C22%209.56%2018%2014%2018%2014s-4-4.44-4-7.43a4%204%200%200%201%204-4M8.83%2017H10v2H8.83A2.99%202.99%200%200%201%206%2021a3%203%200%200%201-3-3c0-1.31.83-2.42%202-2.83V14h2v1.17c.85.3%201.53.98%201.83%201.83M6%2017a1%201%200%200%200-1%201%201%201%200%200%200%201%201%201%201%200%200%200%201-1%201%201%200%200%200-1-1M6%203a3%203%200%200%201%203%203c0%201.31-.83%202.42-2%202.83V10H5V8.83A2.99%202.99%200%200%201%203%206a3%203%200%200%201%203-3m0%202a1%201%200%200%200-1%201%201%201%200%200%200%201%201%201%201%200%200%200%201-1%201%201%200%200%200-1-1m5%2014v-2h2v2zm-4-6H5v-2h2z%22/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M18%2015a3%203%200%200%201%203%203%203%203%200%200%201-3%203%202.99%202.99%200%200%201-2.83-2H14v-2h1.17c.41-1.17%201.52-2%202.83-2m0%202a1%201%200%200%200-1%201%201%201%200%200%200%201%201%201%201%200%200%200%201-1%201%201%200%200%200-1-1m0-9a1.43%201.43%200%200%200%201.43-1.43%201.43%201.43%200%201%200-2.86%200A1.43%201.43%200%200%200%2018%208m0-5.43a4%204%200%200%201%204%204C22%209.56%2018%2014%2018%2014s-4-4.44-4-7.43a4%204%200%200%201%204-4M8.83%2017H10v2H8.83A2.99%202.99%200%200%201%206%2021a3%203%200%200%201-3-3c0-1.31.83-2.42%202-2.83V14h2v1.17c.85.3%201.53.98%201.83%201.83M6%2017a1%201%200%200%200-1%201%201%201%200%200%200%201%201%201%201%200%200%200%201-1%201%201%200%200%200-1-1M6%203a3%203%200%200%201%203%203c0%201.31-.83%202.42-2%202.83V10H5V8.83A2.99%202.99%200%200%201%203%206a3%203%200%200%201%203-3m0%202a1%201%200%200%200-1%201%201%201%200%200%200%201%201%201%201%200%200%200%201-1%201%201%200%200%200-1-1m5%2014v-2h2v2zm-4-6H5v-2h2z%22/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* активна сторінка: Material дублює її прихованою міткою для змісту */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary .md-nav__link[for="__toc"] {
+    display: none !important;
+  }
+}
+
+.md-footer,
+.md-footer-meta {
+  padding: 0;
+}
+
+.md-footer > .md-footer__inner,
+.md-footer-meta > .md-footer-meta__inner {
+  width: calc(100% - 60px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.md-footer-meta {
+  padding-bottom: 12px;
+}
+
+@media screen and (max-width: 76.2344em) {
+  .md-footer > .md-footer__inner,
+  .md-footer-meta > .md-footer-meta__inner {
+    width: calc(100% - 12px);
+  }
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner,
+  .md-sidebar--secondary:not([hidden]) ~ .md-content > .md-content__inner {
+    /* Material sets this with a [dir=ltr] selector */
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
 }

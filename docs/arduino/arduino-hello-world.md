@@ -1,3 +1,7 @@
+---
+icon: material/code-braces
+---
+
 # Hello, World! – перша програма на Arduino
 
 Традиційно перша програма у будь-якій мові – це вивід тексту "Hello, World!"

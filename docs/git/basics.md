@@ -1,3 +1,7 @@
+---
+icon: material/book-open-variant-outline
+---
+
 # Вступ до Git: база для новачків
 
 <div class="article-meta" markdown="block">

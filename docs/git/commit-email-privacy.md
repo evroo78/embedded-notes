@@ -1,3 +1,7 @@
+---
+icon: material/email-lock-outline
+---
+
 # Пошта в комітах: як сховати і як переписати історію
 
 <div class="article-meta" markdown="block">

@@ -54,7 +54,12 @@ extra_javascript:
   - https://unpkg.com/mermaid/dist/mermaid.min.js
 nav:
   - Home: index.md
-  - Road-map: roadmap.md
+  - Road-map:
+      - roadmap/index.md
+      - M0. Середовище та налагоджувач:
+          - roadmap/m0/index.md
+          - "0.0. Перший проєкт": roadmap/m0/0-0-first-project.md
+          - "0.1. CubeIDE + Git": roadmap/m0/0-1-cubeide-git-workflow.md
   - Основи електроніки:
       - Overview: electronics/index.md
       - Як обійтися без пайки?: electronics/breadboard.md

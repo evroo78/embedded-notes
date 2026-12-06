@@ -7,6 +7,9 @@ edit_uri: edit/main/docs/
 
 docs_dir: docs
 
+watch:
+  - includes
+
 theme:
   name: material
   language: uk
@@ -58,6 +61,7 @@ theme:
     - content.code.annotate
     - content.action.edit
     - content.action.view
+    - content.tooltips
 
 plugins:
   - search
@@ -65,6 +69,7 @@ plugins:
 
 hooks:
   - hooks/admonition_titles.py
+
 
 
 extra_css:
@@ -82,7 +87,9 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed
   - pymdownx.inlinehilite
-  - pymdownx.snippets
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abbreviations.md
   - pymdownx.highlight:
       anchor_linenums: true
       line_spans: __span
@@ -101,7 +108,13 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 nav:
   - Home: index.md
-  - Журнал Road-map: roadmap-log.md
+  - Умовні позначення: conventions.md
+  - Road-map Embedded:
+      - roadmap/index.md
+      - M0. Середовище та налагоджувач:
+          - roadmap/m0/index.md
+          - "0.0. Перший проєкт": roadmap/m0/0-0-first-project.md
+          - "0.1. CubeIDE + Git": roadmap/m0/0-1-cubeide-git-workflow.md
   - Основи електроніки:
       - Overview: electronics/index.md
       - Як обійтися без пайки?: electronics/breadboard.md
@@ -123,6 +136,7 @@ nav:
       - .gitignore і .gitattributes: git/gitignore-gitattributes.md
       - Повідомлення комітів: git/commit-messages.md
       - Пошта в комітах: git/commit-email-privacy.md
+  - Словник: glossary.md
 
 copyright: © 2026 Hanna Shevliakova — Electronics Notes
 

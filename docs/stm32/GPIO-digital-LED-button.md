@@ -36,7 +36,7 @@ icon: material/toggle-switch-outline
     - `Input`
     - Pull-Up або Pull-Down (залежить від плати)
 
-### Обрання режиму GPIO в CubeMX
+### Обрання режиму GPIO в CubeMX { #gpio-cubemx }
 
 Щоб обрати режим роботи треба просто на візуальному зображенні MCU обрати потрібний пін та зі спадаючиго списку обрати бажаний режим.
 
@@ -61,7 +61,7 @@ icon: material/toggle-switch-outline
 - **Pull-up/Pull-down**: Pull-up або Pull-down
 
 
-## Починаємо з HAL
+## Починаємо з HAL { #hal }
 
 HAL (Hardware Abstraction Layer)
 : це бібліотека від STMicroelectronics, яка дозволяє працювати з мікроконтролером без прямої роботи з регістрами.
@@ -89,7 +89,7 @@ HAL (Hardware Abstraction Layer)
 `#!cpp HAL_GPIO_ReadPin(PORT, PIN)`
 : читання стану піна `PIN` порта `PORT`
 
-## Зміна стану світлодіода при натисканні конпки
+## Зміна стану світлодіода при натисканні конпки { #led-button }
 
 Для того щоб подальший код був більш універсальним задамо визначення:
 

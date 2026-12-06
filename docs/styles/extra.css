@@ -1469,7 +1469,9 @@ dd {
   color: var(--tab-icon, #C6AFE5);
 }
 
-.md-tabs__item:has(> a[href$="roadmap-log/"]) { --tab-icon: #F0C96F; }
+.md-tabs__item:has(> a[href$="roadmap/"])     { --tab-icon: #F0C96F; }
+.md-tabs__item:has(> a[href$="conventions/"]) { --tab-icon: #E9A6B2; }
+.md-tabs__item:has(> a[href$="glossary/"])    { --tab-icon: #B3C9EC; }
 .md-tabs__item:has(> a[href$="electronics/"]) { --tab-icon: #C6AFE5; }
 .md-tabs__item:has(> a[href$="arduino/"])     { --tab-icon: #F0AC78; }
 .md-tabs__item:has(> a[href$="stm32/"])       { --tab-icon: #9DD0E3; }
@@ -1525,19 +1527,28 @@ dd {
   max-width: 1440px;
 }
 
-/* сторінка «Журнал» без розділу: Material не показує її значок у вкладці */
-.md-tabs__link[href$="roadmap-log/"]::before {
+/* окремі сторінки без розділу: Material не показує їхній значок у вкладці */
+.md-tabs__link[href$="conventions/"]::before,
+.md-tabs__link[href$="glossary/"]::before {
   content: "";
   display: block;
   width: 18px;
   height: 18px;
-  background-color: var(--tab-icon, #F0C96F);
-  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M18%2015a3%203%200%200%201%203%203%203%203%200%200%201-3%203%202.99%202.99%200%200%201-2.83-2H14v-2h1.17c.41-1.17%201.52-2%202.83-2m0%202a1%201%200%200%200-1%201%201%201%200%200%200%201%201%201%201%200%200%200%201-1%201%201%200%200%200-1-1m0-9a1.43%201.43%200%200%200%201.43-1.43%201.43%201.43%200%201%200-2.86%200A1.43%201.43%200%200%200%2018%208m0-5.43a4%204%200%200%201%204%204C22%209.56%2018%2014%2018%2014s-4-4.44-4-7.43a4%204%200%200%201%204-4M8.83%2017H10v2H8.83A2.99%202.99%200%200%201%206%2021a3%203%200%200%201-3-3c0-1.31.83-2.42%202-2.83V14h2v1.17c.85.3%201.53.98%201.83%201.83M6%2017a1%201%200%200%200-1%201%201%201%200%200%200%201%201%201%201%200%200%200%201-1%201%201%200%200%200-1-1M6%203a3%203%200%200%201%203%203c0%201.31-.83%202.42-2%202.83V10H5V8.83A2.99%202.99%200%200%201%203%206a3%203%200%200%201%203-3m0%202a1%201%200%200%200-1%201%201%201%200%200%200%201%201%201%201%200%200%200%201-1%201%201%200%200%200-1-1m5%2014v-2h2v2zm-4-6H5v-2h2z%22/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M18%2015a3%203%200%200%201%203%203%203%203%200%200%201-3%203%202.99%202.99%200%200%201-2.83-2H14v-2h1.17c.41-1.17%201.52-2%202.83-2m0%202a1%201%200%200%200-1%201%201%201%200%200%200%201%201%201%201%200%200%200%201-1%201%201%200%200%200-1-1m0-9a1.43%201.43%200%200%200%201.43-1.43%201.43%201.43%200%201%200-2.86%200A1.43%201.43%200%200%200%2018%208m0-5.43a4%204%200%200%201%204%204C22%209.56%2018%2014%2018%2014s-4-4.44-4-7.43a4%204%200%200%201%204-4M8.83%2017H10v2H8.83A2.99%202.99%200%200%201%206%2021a3%203%200%200%201-3-3c0-1.31.83-2.42%202-2.83V14h2v1.17c.85.3%201.53.98%201.83%201.83M6%2017a1%201%200%200%200-1%201%201%201%200%200%200%201%201%201%201%200%200%200%201-1%201%201%200%200%200-1-1M6%203a3%203%200%200%201%203%203c0%201.31-.83%202.42-2%202.83V10H5V8.83A2.99%202.99%200%200%201%203%206a3%203%200%200%201%203-3m0%202a1%201%200%200%200-1%201%201%201%200%200%200%201%201%201%201%200%200%200%201-1%201%201%200%200%200-1-1m5%2014v-2h2v2zm-4-6H5v-2h2z%22/%3E%3C/svg%3E");
+  background-color: var(--tab-icon, #C6AFE5);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: contain;
   mask-size: contain;
+}
+
+.md-tabs__link[href$="conventions/"]::before {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2013.5v8H3v-8zm-2%202H5v4h4zM12%202l5.5%209h-11zm0%203.86L10.08%209h3.84zM17.5%2013c2.5%200%204.5%202%204.5%204.5S20%2022%2017.5%2022%2013%2020%2013%2017.5s2-4.5%204.5-4.5m0%202a2.5%202.5%200%200%200-2.5%202.5%202.5%202.5%200%200%200%202.5%202.5%202.5%202.5%200%200%200%202.5-2.5%202.5%202.5%200%200%200-2.5-2.5%22/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2013.5v8H3v-8zm-2%202H5v4h4zM12%202l5.5%209h-11zm0%203.86L10.08%209h3.84zM17.5%2013c2.5%200%204.5%202%204.5%204.5S20%2022%2017.5%2022%2013%2020%2013%2017.5s2-4.5%204.5-4.5m0%202a2.5%202.5%200%200%200-2.5%202.5%202.5%202.5%200%200%200%202.5%202.5%202.5%202.5%200%200%200%202.5-2.5%202.5%202.5%200%200%200-2.5-2.5%22/%3E%3C/svg%3E");
+}
+
+.md-tabs__link[href$="glossary/"]::before {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5.81%202C4.83%202.09%204%203%204%204v16c0%201.05.95%202%202%202h12c1.05%200%202-.95%202-2V4a2%202%200%200%200-2-2h-6v7L9.5%207.5%207%209V2H5.81M12%2013h1a1%201%200%200%201%201%201v4h-1v-2h-1v2h-1v-4a1%201%200%200%201%201-1m0%201v1h1v-1zm3%201h3v1l-2%203h2v1h-3v-1l2-3h-2z%22/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5.81%202C4.83%202.09%204%203%204%204v16c0%201.05.95%202%202%202h12c1.05%200%202-.95%202-2V4a2%202%200%200%200-2-2h-6v7L9.5%207.5%207%209V2H5.81M12%2013h1a1%201%200%200%201%201%201v4h-1v-2h-1v2h-1v-4a1%201%200%200%201%201-1m0%201v1h1v-1zm3%201h3v1l-2%203h2v1h-3v-1l2-3h-2z%22/%3E%3C/svg%3E");
 }
 
 /* активна сторінка: Material дублює її прихованою міткою для змісту */
@@ -1578,5 +1589,50 @@ dd {
     /* Material sets this with a [dir=ltr] selector */
     margin-left: 0 !important;
     margin-right: 0 !important;
+  }
+}
+
+/* вкладені підрозділи в лівій панелі (напр. M0 у Road-map) */
+@media screen and (min-width: 76.25em) {
+  .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__container {
+    font-size: 15px;
+    padding: 6px 10px;
+    margin: 2px 0;
+    border-radius: 8px;
+    color: var(--en-text);
+  }
+
+  .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__container > .md-nav__link {
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    flex-grow: 1;
+  }
+
+  .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__container > label.md-nav__link {
+    flex-grow: 0;
+  }
+
+  .md-nav--primary .md-nav[data-md-level="1"] .md-nav__container > .md-nav__link > svg {
+    width: 16px;
+    height: 16px;
+    margin: 2px 8px 0 0;
+    flex-shrink: 0;
+    fill: currentColor;
+    color: var(--en-menu-title);
+  }
+
+  .md-nav--primary .md-nav[data-md-level="1"] .md-ellipsis {
+    white-space: normal;
+    overflow: visible;
+  }
+
+  .md-nav--primary .md-nav[data-md-level="2"] {
+    margin-left: 18px;
+    padding-left: 6px;
+    border-left: 1px solid color-mix(in srgb, var(--en-purple) 30%, transparent);
   }
 }

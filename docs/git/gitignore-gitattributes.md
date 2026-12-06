@@ -74,7 +74,7 @@ embedded-exercises\            ← корінь РЕПОЗИТОРІЮ (.git, .g
     Я написала `/.settings/`, і папка **не ігнорувалася**: `/` на початку означає «прямо в `embedded-exercises\`», а `.settings` лежить на рівень нижче, у папці проєкту.
     Правильно: `.settings/` — тоді правило спрацює для всіх проєктів у репозиторії.
 
-## 4. Мій `.gitignore` для STM32CubeIDE
+## 4. Мій `.gitignore` для STM32CubeIDE { #my-gitignore }
 
 Відправна точка — офіційний шаблон [github/gitignore: STM32CubeIDE.gitignore](https://github.com/github/gitignore/blob/main/Global/STM32CubeIDE.gitignore). Не копіюю його наосліп: залишаю лише ті правила, які розумію, і пишу коментарі своїми словами.
 
@@ -111,7 +111,7 @@ Release/
     - **`*.a` прибрано.** `.a` — статична бібліотека (вже скомпільований код). Деякі бібліотеки ST постачає лише у вигляді `.a` (наприклад, CMSIS-DSP у `Drivers/CMSIS/`). Якщо їх ігнорувати, клон не збереться.
     - **`*.srec`, `*.crl` прибрано** — правило, яке не розумієш, у своєму файлі краще не тримати.
 
-## 5. Як перевірити `.gitignore` до першого коміту
+## 5. Як перевірити `.gitignore` до першого коміту { #check-gitignore }
 
 ```powershell
 git status --ignored
@@ -131,7 +131,7 @@ git status --ignored
 !!! warning "`.gitignore` не діє на вже закомічені файли"
     Якщо `Debug/` вже потрапив у коміт, додавання `Debug/` у `.gitignore` нічого не змінить. Спершу `git rm -r --cached Debug`, потім коміт.
 
-## 6. `.gitattributes` і кінці рядків
+## 6. `.gitattributes` і кінці рядків { #gitattributes }
 
 **Проблема.** Windows закінчує рядок двома символами `\r\n` (CRLF), Linux і GitHub Actions — одним `\n` (LF). Без налаштувань колись у diff «зміниться» кожен рядок файлу, хоча виправлено одну літеру.
 

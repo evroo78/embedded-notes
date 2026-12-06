@@ -23,7 +23,7 @@ icon: material/email-lock-outline
 
 **Рекомендація:** у комітах — noreply.
 
-## 2. Нові коміти: налаштування (один раз)
+## 2. Нові коміти: налаштування (один раз) { #setup-new-commits }
 
 1. GitHub → [Settings → Emails](https://github.com/settings/emails):
     - [x] **Keep my email addresses private** — там же показано твою адресу noreply;

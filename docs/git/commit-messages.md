@@ -53,6 +53,21 @@
 - [ ] Один коміт — одна логічна зміна (окремо `.gitignore`, окремо проєкт).
 - [ ] Без крапки в кінці; коротко (орієнтир — до 50 символів у темі).
 
+## 2a. Тема і тіло коміту
+
+| GitHub Desktop | Git | Що писати |
+|---|---|---|
+| **Summary** | тема (subject) | коротко, що зроблено: `docs: add README` |
+| **Description** | тіло (body) | необов'язково: подробиці, *що* і *чому*, якщо з теми не очевидно |
+
+У терміналі тіло додається другим `-m` (кожне `-m` — окремий абзац):
+
+```text
+git commit -m "docs: add README" -m "Describe repository purpose, hardware, build steps and the first GPIO exercise."
+```
+
+Тіло потрібне, коли зміна неочевидна: наприклад, *чому* змінено підтяжку кнопки, з посиланням на схему.
+
 ## 3. Як виправити повідомлення
 
 Поки коміт **ще не відправлено на GitHub** (`push` не було):
@@ -73,4 +88,14 @@ git commit --amend -m "chore: ..."
 | `setup: gitignore and gitatribute added` | нестандартний тип, минулий час, помилка в назві файлу | `chore: add .gitignore and .gitattributes` |
 | `feat: project added` | минулий час, незрозуміло, який проєкт | `feat(gpio): add F407 LED and button project` |
 | `feat: gpio training project add` | дієслово в кінці | `feat(gpio): add F407 LED and button project` |
-| `chore: fix .gitartubute` | `fix` без помилки, назва файлу з помилкою, незрозуміло що змінено | <!-- TODO: впиши свій виправлений варіант --> |
+| `chore: fix .gitartubute` | `fix` без помилки, назва файлу з помилкою, незрозуміло що змінено | `chore: add .s, .ld, .ioc setup in .gitattributes` |
+| `f407-gpio-led-button: add button controll` | довгий scope, орфографія, незрозуміло, що робить кнопка | `feat(gpio): cycle through LEDs while button is pressed` |
+
+## 5. Корисні вирази англійською
+
+| Українською | English |
+|---|---|
+| по черзі перемикати (перебирати) LED | cycle through LEDs |
+| поки кнопку натиснуто | while button is pressed |
+| при натисканні кнопки | on button press |
+| перейти до наступного LED | switch to next LED |

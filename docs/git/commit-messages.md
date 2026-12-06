@@ -15,7 +15,7 @@
 
 Формат — [Conventional Commits 1.0.0](https://www.conventionalcommits.org/uk/v1.0.0/) (є українською).
 
-## 1. Рецепт на 3 кроки
+## 1. Рецепт на 3 кроки { #recipe }
 
 ### Крок 1. Тип: одне з чотирьох слів
 

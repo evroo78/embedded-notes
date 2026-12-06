@@ -4,22 +4,18 @@
 
 Будь-хто може клонувати твій репозиторій, зібрати проєкт без ручних правок і зрозуміти з README, що це і як запустити.
 
-## Що вивчити
+## Покроково за конспектами
 
-- [Вступ до Git](../../git/basics.md), якщо Git новий;
-- [Pro Git українською](https://git-scm.com/book/uk/v2), розділи 1–3 (вибірково);
-- [github/gitignore: STM32CubeIDE.gitignore](https://github.com/github/gitignore/blob/main/Global/STM32CubeIDE.gitignore) — офіційний шаблон як відправна точка;
-- [Conventional Commits українською](https://www.conventionalcommits.org/uk/v1.0.0/);
-- [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Основний конспект — [Урок 0.1. Робочий процес CubeIDE + Git](../../stm32/cubeide-git-workflow.md). Якщо Git новий, спершу прочитай [Вступ до Git](../../git/basics.md).
 
-## Завдання
-
-- [ ] скласти карту файлів свого проєкту: хто створив кожен файл і чи його комітити;
-- [ ] репозиторій вправ: **власний** `.gitignore` з коментарем до кожного рядка, `.gitattributes`, перший коміт у форматі Conventional Commits;
-- [ ] **clone-rebuild test**: клонувати репозиторій у нову папку, імпортувати в чистий workspace, зібрати і прошити;
-- [ ] README англійською: плата, документація, як імпортувати й зібрати, які піни використано (звірено з UM1472 і схемою);
-- [ ] репозиторій наскрізного проєкту: README з problem statement, ліцензія, `CHANGELOG.md`, issues для перших етапів;
-- [ ] налаштувати пошту noreply для комітів ([Пошта в комітах](../../git/commit-email-privacy.md)).
+- [ ] Скласти карту файлів свого проєкту: хто створив кожен файл і чи його комітити → [Урок 0.1, §6.1](../../stm32/cubeide-git-workflow.md#practice-file-map), довідка: [§3.1](../../stm32/cubeide-git-workflow.md#file-origins)
+- [ ] Репозиторій вправ: **власний** `.gitignore` з коментарем до кожного рядка → [Урок 0.1, §6.2](../../stm32/cubeide-git-workflow.md#practice-exercises-repo), [Мій .gitignore](../../git/gitignore-gitattributes.md#my-gitignore), [перевірка до коміту](../../git/gitignore-gitattributes.md#check-gitignore)
+- [ ] `.gitattributes` для кінців рядків → [.gitattributes і кінці рядків](../../git/gitignore-gitattributes.md#gitattributes)
+- [ ] Налаштувати пошту noreply **до** першого push → [Пошта в комітах, §2](../../git/commit-email-privacy.md#setup-new-commits)
+- [ ] Перші коміти у форматі Conventional Commits → [Повідомлення комітів: рецепт](../../git/commit-messages.md#recipe)
+- [ ] README англійською: плата, документація, як імпортувати й зібрати, які піни використано → [Урок 0.1, §6.2, п. 6](../../stm32/cubeide-git-workflow.md#practice-exercises-repo)
+- [ ] **Clone-rebuild test**: клонувати в нову папку, імпортувати в чистий workspace, зібрати і прошити → [Урок 0.1, §6.3](../../stm32/cubeide-git-workflow.md#practice-clone-rebuild)
+- [ ] Репозиторій наскрізного проєкту: README, ліцензія, `CHANGELOG.md`, issues → [Урок 0.1, §6.4](../../stm32/cubeide-git-workflow.md#practice-project-repo)
 
 !!! success "Готово, коли"
     Проєкт з чистого клону збирається і працює без ручних правок; `git ls-files` не містить `Debug/`, `*.o`, `*.elf`; незнайомий інженер за 30 секунд розуміє з README, що це за репозиторій.
@@ -31,9 +27,12 @@
     - Комітити через вебінтерфейс GitHub з повідомленнями за замовчуванням (`Update README.md`).
     - Особиста пошта в публічних комітах: налаштуй noreply **до** першого push.
 
-## Конспекти
+## Додаткові джерела
 
-[Урок 0.1. Робочий процес CubeIDE + Git](../../stm32/cubeide-git-workflow.md) · [.gitignore і .gitattributes](../../git/gitignore-gitattributes.md) · [Повідомлення комітів](../../git/commit-messages.md) · [Пошта в комітах](../../git/commit-email-privacy.md)
+- [Pro Git українською](https://git-scm.com/book/uk/v2), розділи 1–3 (вибірково)
+- [github/gitignore: STM32CubeIDE.gitignore](https://github.com/github/gitignore/blob/main/Global/STM32CubeIDE.gitignore) — офіційний шаблон як відправна точка
+- [Conventional Commits українською](https://www.conventionalcommits.org/uk/v1.0.0/)
+- [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ---
 

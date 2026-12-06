@@ -1,11 +1,12 @@
 /* ====== ФОН СТОРІНКИ ====== */
-body {
+/* Light theme only: the dark theme (slate) keeps its own background */
+body[data-md-color-scheme="default"] {
   background-color: #f5f7fb;
 }
 
 /* ====== ОСНОВНИЙ КОНТЕНТ ЯК КАРТКА ====== */
 .md-content__inner {
-  background: white;
+  background: var(--md-default-bg-color);
   padding: 32px;
   border-radius: 14px;
   box-shadow: 0 6px 20px rgba(0,0,0,0.08);
@@ -14,7 +15,7 @@ body {
 
 /* ====== РОЗДІЛЕННЯ NAV І CONTENT ====== */
 .md-sidebar--primary {
-  border-right: 1px solid #e5e7eb;
+  border-right: 1px solid var(--md-default-fg-color--lightest);
 }
 
 /* додаємо трохи “повітря” біля навігації */
@@ -51,7 +52,7 @@ figure {
 
 figcaption {
   font-size: 0.9em;
-  color: #222;
+  color: var(--md-default-fg-color--light);
 }
 
 figcaption::before {
@@ -65,7 +66,7 @@ figcaption::before {
   counter-increment: table-counter;
   text-align: right;
   font-size: 0.9em;
-  color: #222;
+  color: var(--md-default-fg-color--light);
   margin-bottom: -10px;
 }
 
@@ -77,24 +78,24 @@ figcaption::before {
 /* форматування словника */
 
 dl {
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--md-default-fg-color--lightest);
   border-radius: 6px;
   padding: 10px 14px;
-  background: #fff;
+  background: var(--md-default-bg-color);
 }
 
 dt {
   font-family: monospace;
   font-weight: 700;
-  color: #2e7d32;
+  color: var(--md-accent-fg-color);
   margin-top: 10px;
 }
 
 dd {
   margin-left: 0;
   padding-left: 10px;
-  border-left: 2px solid #c8e6c9;
-  color: #424242;
+  border-left: 2px solid var(--md-accent-fg-color--transparent);
+  color: var(--md-default-fg-color);
 }
 
 .md-typeset .admonition, .md-typeset details {
@@ -103,8 +104,41 @@ dd {
 
 .article-meta {
   font-size: 0.85em;
-  color: #777;
-  border-left: 3px solid #ccc;
+  color: var(--md-default-fg-color--light);
+  border-left: 3px solid var(--md-default-fg-color--lighter);
   padding-left: 12px;
   margin-bottom: 0.8em;
+}
+
+/* ====== ТЕМНА ТЕМА ====== */
+[data-md-color-scheme="slate"] .md-content__inner {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+
+/* ====== ТЕЛЕФОН: менше відступів, ширший текст ====== */
+@media screen and (max-width: 44.9375em) {
+  .md-content__inner {
+    padding: 16px 12px;
+    margin: 8px 0 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .md-main__inner {
+    margin-top: 0;
+  }
+}
+
+/* таблиці та формули прокручуються горизонтально, а не ламають сторінку */
+.md-typeset__table,
+.md-typeset .arithmatex {
+  overflow-x: auto;
+}
+
+/* заголовки бокових меню зливаються з сірим фоном світлої теми */
+@media screen and (min-width: 76.25em) {
+  body[data-md-color-scheme="default"] .md-sidebar .md-nav__title,
+  body[data-md-color-scheme="default"] .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+    background-color: #f5f7fb;
+    box-shadow: 0 0 0.4rem 0.4rem #f5f7fb;
+  }
 }

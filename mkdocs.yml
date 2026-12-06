@@ -8,15 +8,43 @@ edit_uri: edit/main/docs/
 docs_dir: docs
 
 theme:
-  # name: mkdocs
   name: material
-  highlightjs: true
+  language: uk
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    # Light / dark mode toggle
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Увімкнути темну тему
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Увімкнути світлу тему
   features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
     - content.code.copy
     - content.code.annotate
     - content.action.edit
     - content.action.view
-    - navigation.indexes
+
+plugins:
+  - search
 
 
 extra_css:
@@ -49,9 +77,8 @@ markdown_extensions:
       custom_checkbox: true
 
 extra_javascript:
-  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
-  - https://unpkg.com/mermaid/dist/mermaid.min.js
 nav:
   - Home: index.md
   - Журнал Road-map: roadmap-log.md
@@ -68,6 +95,7 @@ nav:
       - Overview: stm32/index.md
       - stm32/STM32Cube.md
       - stm32/gpio.md
+      - Світлодіод та кнопка: stm32/GPIO-digital-LED-button.md
       - "Урок 0.1. Робочий процес CubeIDE + Git": stm32/cubeide-git-workflow.md
   - Git:
       - Overview: git/index.md
@@ -76,7 +104,13 @@ nav:
       - Повідомлення комітів: git/commit-messages.md
       - Пошта в комітах: git/commit-email-privacy.md
 
-copyright: >
-  © 2026 Hanna Shevliakova — Embedded Notes
-  GitHub: github.com/username
-  shevliakova.hv@gmail.com
+copyright: © 2026 Hanna Shevliakova — Embedded Notes
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/evroo78
+      name: GitHub
+    - icon: fontawesome/solid/envelope
+      link: mailto:shevliakova.hv@gmail.com
+      name: Написати email

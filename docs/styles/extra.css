@@ -186,6 +186,107 @@
   font-weight: 600;
 }
 
+/* ====== 3a. Ліва панель розділів (десктоп) ====== */
+:root { --en-panel: #F4F1F8; }
+[data-md-color-scheme="slate"] { --en-panel: #34313D; }
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    background-color: var(--en-panel);
+    border: 1px solid var(--en-line);
+    border-radius: 10px;
+    padding: 8px 6px 10px;
+    margin: 0 4px;
+  }
+
+  /* бренд угорі панелі */
+  .md-nav--primary > .md-nav__title,
+  .md-nav--primary > .md-nav__title[for="__drawer"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: auto;
+    padding: 6px 10px 10px;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 650;
+    color: var(--en-text);
+    background: transparent;
+    box-shadow: none;
+    position: static;
+    border-bottom: none;
+  }
+
+  .md-nav--primary > .md-nav__title .md-nav__button.md-logo {
+    display: inline-flex;
+    position: static;
+    padding: 0;
+    margin: 0;
+    color: var(--en-purple);
+  }
+
+  .md-nav--primary > .md-nav__title .md-nav__button.md-logo svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* розділи верхнього рівня */
+  .md-nav--primary > .md-nav__list > .md-nav__item {
+    padding: 0;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item > a.md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container {
+    font-size: 15px;
+    margin: 2px 0;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: var(--en-muted);
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container > .md-nav__link {
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container:hover {
+    background-color: var(--md-accent-fg-color--transparent);
+    color: var(--en-text);
+  }
+
+  .md-nav--primary > .md-nav__list .md-nav__link > svg,
+  .md-nav--primary > .md-nav__list .md-nav__link > .md-icon:not(.md-nav__icon) {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    fill: currentColor;
+  }
+
+  /* активний розділ: блідо-фіолетова поверхня, як на макеті */
+  .md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav__container,
+  .md-nav--primary > .md-nav__list > .md-nav__item > a.md-nav__link--active {
+    background-color: var(--en-purple-surface);
+    color: var(--en-purple-text);
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav__container svg {
+    color: var(--en-purple);
+  }
+
+  /* сторінки всередині розділу */
+  .md-nav--primary .md-nav[data-md-level="1"] {
+    margin: 2px 0 6px 20px;
+    padding-left: 8px;
+    border-left: 1px solid var(--en-line);
+  }
+}
+
 /* ====== 4. Стаття ====== */
 .md-main__inner {
   margin-top: 12px;

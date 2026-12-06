@@ -1,3 +1,7 @@
+---
+icon: material/home-outline
+---
+
 # Embedded Notes
 
 Практичні нотатки з мікроконтролерів, STM32, електроніки та embedded розробки.  

@@ -122,6 +122,7 @@ nav:
       - Як обійтися без пайки?: electronics/breadboard.md
       - Схеми та закони Кірхгофа: electronics/basic-circuits.md
       - Світлодіоди: electronics/leds.md
+      - Кнопка, потенціометр, фоторезистор: electronics/inputs.md
   - Arduino:
       - Overview: arduino/index.md
       - Arduino UNO та її піни: arduino/theory-arduino-uno.md

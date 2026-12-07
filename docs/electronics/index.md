@@ -26,5 +26,6 @@ icon: material/sine-wave
 3. [Макетна плата (breadboard)](breadboard.md)
 4. [Електричні схеми та закони Кірхгофа](basic-circuits.md)
 5. [Світлодіод — найпростіший індикатор](leds.md)
+6. [Кнопка, потенціометр і фоторезистор](inputs.md)
 
 Після цього можна переходити до [Arduino](../arduino/index.md).

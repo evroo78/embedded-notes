@@ -87,6 +87,38 @@ __Мета:__ робити дію «коли настав час» заміст�
     ??? tip "Підказка"
         Потрібні змінні перед `setup()`: `unsigned long start` і `int running` (0 — чекаємо, 1 — рахуємо), плюс `prev` для фронту. Час між натисканнями — різниця двох показів `millis()`.
 
+??? success "Рішення"
+    ```cpp title="feel_5s.ino"
+    #define BTN 9
+
+    int prev = LOW;
+    int running = 0;            // 0: waiting, 1: counting
+    unsigned long start = 0;
+
+    void setup() {
+      pinMode(BTN, INPUT);
+      Serial.begin(9600);
+    }
+
+    void loop() {
+      int now = digitalRead(BTN);
+      if (now == HIGH && prev == LOW) {
+        if (running == 0) {
+          start = millis();
+          running = 1;
+          Serial.println("Start");
+        } else {
+          unsigned long elapsed = millis() - start;
+          running = 0;
+          Serial.print("Time, ms: ");
+          Serial.println(elapsed);
+        }
+      }
+      prev = now;
+      delay(20);   // debounce; 20 ms is small compared with 5 s
+    }
+    ```
+
 !!! info "Контекст"
     Tinkercad іноді рахує час повільніше за справжній: подивись на лічильник часу симуляції вгорі.
 
@@ -114,6 +146,47 @@ void loop() {
     ??? tip "Підказка"
         Малювання смуги переїжджає всередину `if` таймера: перемальовувати треба лише тоді, коли вогник зробив крок.
 
+??? success "Рішення"
+    Верх програми (`#include`, `#define`, `strip`) — як у `hit5_delay.ino`.
+
+    ```cpp title="hit5_millis.ino"
+    int pos = 0;
+    int score = 0;
+    int prev = LOW;
+    unsigned long lastMs = 0;
+
+    void setup() {
+      strip.begin();
+      pinMode(BTN, INPUT);
+      Serial.begin(9600);
+    }
+
+    void loop() {
+      if (millis() - lastMs >= 300) {
+        lastMs = millis();
+        pos = (pos + 1) % NUMPIXELS;
+        strip.clear();
+        strip.setPixelColor(TARGET, 0, 30, 0);
+        strip.setPixelColor(pos, 30, 0, 0);
+        strip.show();
+      }
+
+      int now = digitalRead(BTN);
+      if (now == HIGH && prev == LOW) {
+        if (pos == TARGET) {
+          score++;
+          Serial.print("Hit! Score: ");
+          Serial.println(score);
+        } else {
+          Serial.println("Miss");
+        }
+      }
+      prev = now;
+    }
+    ```
+
+    Тепер кнопка перевіряється тисячі разів за секунду, і зараховується кожне влучання. У Tinkercad кнопка не брязкотить; на справжній кнопці одне натискання може дати два `Miss`. Захист без `delay`: ще один таймер, який ігнорує натискання, що прийшли раніше ніж через 50 мс після попереднього.
+
 ## 5. Дві кульки { #two-timers }
 
 Червона кулька робить крок кожні 150 мс, синя — кожні 400 мс.
@@ -124,17 +197,97 @@ void loop() {
     ??? info "Що відбувається"
         Один прохід `loop()` триває 150 + 400 = 550 мс, і кожна кулька за цей час робить один крок. Вони ходять «в ногу», і скільки не міняй числа, незалежними не стануть.
 
+??? success "Код"
+    ```cpp title="two_balls_delay.ino"
+    #include <Adafruit_NeoPixel.h>
+    #define DATA_PIN 6
+    #define NUMPIXELS 8
+
+    Adafruit_NeoPixel strip(NUMPIXELS, DATA_PIN, NEO_GRB + NEO_KHZ800);
+
+    int redPos = 0;
+    int bluePos = 0;
+
+    void draw() {
+      strip.clear();
+      strip.setPixelColor(bluePos, 0, 0, 30);
+      strip.setPixelColor(redPos, 30, 0, 0);
+      strip.show();
+    }
+
+    void setup() {
+      strip.begin();
+    }
+
+    void loop() {
+      redPos = (redPos + 1) % NUMPIXELS;
+      draw();
+      delay(150);
+      bluePos = (bluePos + 1) % NUMPIXELS;
+      draw();
+      delay(400);
+    }
+    ```
+
 !!! example "Завдання 5. Дві кульки з `millis()`"
     Перепиши `loop()` так, щоб кожна кулька мала свій таймер. Передбач, у скільки разів червона обжене синю.
 
     ??? tip "Підказка"
         Новий таймер = ще одна змінна `unsigned long` + ще один `if`: `redMs` і `blueMs`.
 
+??? success "Рішення"
+    Верх програми, `redPos`, `bluePos`, `draw()` і `setup()` — як у завданні 4.
+
+    ```cpp title="two_balls_millis.ino"
+    unsigned long redMs = 0;
+    unsigned long blueMs = 0;
+
+    void loop() {
+      if (millis() - redMs >= 150) {
+        redMs = millis();
+        redPos = (redPos + 1) % NUMPIXELS;
+        draw();
+      }
+      if (millis() - blueMs >= 400) {
+        blueMs = millis();
+        bluePos = (bluePos + 1) % NUMPIXELS;
+        draw();
+      }
+    }
+    ```
+
+    Червона швидша в 400 / 150 ≈ 2,7 раза: поки синя пройде одне коло, червона пройде майже три.
+
 !!! example "Завдання 6. Третя кулька"
     Додай зелену кульку: крок раз на 1000 мс, і біжить вона у **зворотний** бік.
 
     ??? tip "Підказка"
         Крок назад по колу: `(greenPos + NUMPIXELS - 1) % NUMPIXELS`. Чому не просто `greenPos - 1`? Що буде після 0?
+
+??? success "Рішення"
+    До завдання 5 додаються змінна, таймер і рядок у `draw()`:
+
+    ```cpp title="three_balls.ino"
+    int greenPos = 0;
+    unsigned long greenMs = 0;
+
+    void draw() {
+      strip.clear();
+      strip.setPixelColor(greenPos, 0, 30, 0);
+      strip.setPixelColor(bluePos, 0, 0, 30);
+      strip.setPixelColor(redPos, 30, 0, 0);
+      strip.show();
+    }
+
+    // in loop(), after the two other timers:
+      if (millis() - greenMs >= 1000) {
+        greenMs = millis();
+        greenPos = (greenPos + NUMPIXELS - 1) % NUMPIXELS;   // 0 -> 7
+        draw();
+      }
+    ```
+
+    `greenPos - 1` після 0 дає `-1`, а пікселя `-1` немає. Додавання `NUMPIXELS` перед `%` тримає число в межах 0…7.
 
 ## 6. Гра «Ловець» { #catcher }
 
@@ -154,6 +307,73 @@ void loop() {
         - `randomSeed(analogRead(A5))` у `setup()`, `random(NUMPIXELS)` дає 0…7.
         - Функція `draw()` з завдання 4, лише з ціллю замість синьої кульки.
 
+??? success "Рішення"
+    ```cpp title="catcher.ino"
+    #include <Adafruit_NeoPixel.h>
+    #define DATA_PIN 6
+    #define NUMPIXELS 8
+    #define BTN 9
+    #define START_MS 300
+    #define MIN_MS 80
+    #define SPEEDUP_MS 30
+
+    Adafruit_NeoPixel strip(NUMPIXELS, DATA_PIN, NEO_GRB + NEO_KHZ800);
+
+    int pos = 0;
+    int dir = 1;          // 1: right, -1: left
+    int target = 0;
+    int score = 0;
+    int prev = LOW;
+    unsigned long interval = START_MS;
+    unsigned long lastMs = 0;
+
+    void draw() {
+      strip.clear();
+      strip.setPixelColor(target, 0, 30, 0);   // target
+      strip.setPixelColor(pos, 30, 0, 0);      // runner
+      strip.show();
+    }
+
+    void setup() {
+      strip.begin();
+      pinMode(BTN, INPUT);
+      Serial.begin(9600);
+      randomSeed(analogRead(A5));   // A5 is not connected
+      target = random(NUMPIXELS);   // 0..7
+      draw();
+    }
+
+    void loop() {
+      // timer: one step of the runner
+      if (millis() - lastMs >= interval) {
+        lastMs = millis();
+        pos = pos + dir;
+        if (pos == 0 || pos == NUMPIXELS - 1) {
+          dir = -dir;               // bounce from the edge
+        }
+        draw();
+      }
+
+      // button: checked on every pass
+      int now = digitalRead(BTN);
+      if (now == HIGH && prev == LOW && pos == target) {
+        score++;
+        if (interval >= MIN_MS + SPEEDUP_MS) {
+          interval = interval - SPEEDUP_MS;
+        } else {
+          interval = MIN_MS;
+        }
+        target = random(NUMPIXELS);
+        draw();
+        Serial.print("Score: ");
+        Serial.print(score);
+        Serial.print("  step, ms: ");
+        Serial.println(interval);
+      }
+      prev = now;
+    }
+    ```
+
 !!! example "Завдання 8–10 ★. Для тих, хто хоче більше"
     8. **Три життя:** після 3 промахів уся смуга червона, у Serial `Game over` і рахунок; через 2 с нова гра.
     9. **Потенціометр:** у «Двох кульках» ручка на `A0` змінює швидкість обох кульок одразу, без перезапуску.
@@ -163,6 +383,92 @@ void loop() {
         8. Наприкінці гри `delay(2000)` можна: гра все одно стоїть, перевіряти нічого не треба.
         9. Множник з `map(analogRead(A0), 0, 1023, 1, 4)` для обох інтервалів.
         10. Перемикач стану `ledOn = 1 - ledOn;` всередині свого таймера.
+
+??? success "Рішення 8–10"
+    8\. Три життя: у «Ловці» додаються змінна `int lives = 3;`, функція `gameOver()` і гілка `else` для промаху. Обробка кнопки в `loop()` тепер така:
+
+    ```cpp title="catcher_lives.ino"
+    int lives = 3;
+
+    void gameOver() {
+      for (int i = 0; i < NUMPIXELS; i++) {
+        strip.setPixelColor(i, 30, 0, 0);
+      }
+      strip.show();
+      Serial.print("Game over. Score: ");
+      Serial.println(score);
+      delay(2000);              // the game is stopped anyway
+      score = 0;                // new game
+      lives = 3;
+      interval = START_MS;
+      pos = 0;
+      dir = 1;
+      target = random(NUMPIXELS);
+      draw();
+      lastMs = millis();
+    }
+
+    // in loop():
+      int now = digitalRead(BTN);
+      if (now == HIGH && prev == LOW) {
+        if (pos == target) {
+          // hit: same as in catcher.ino
+        } else {
+          lives--;
+          Serial.print("Miss, lives: ");
+          Serial.println(lives);
+          if (lives == 0) {
+            gameOver();
+          }
+        }
+      }
+      prev = now;
+    ```
+
+    9\. Потенціометр у «Двох кульках» (завдання 5): множник читаємо на кожному проході, тож швидкість змінюється одразу.
+
+    ```cpp title="two_balls_pot.ino"
+    void loop() {
+      int k = map(analogRead(A0), 0, 1023, 1, 4);   // 1..4
+      if (millis() - redMs >= 150 * k) {
+        redMs = millis();
+        redPos = (redPos + 1) % NUMPIXELS;
+        draw();
+      }
+      if (millis() - blueMs >= 400 * k) {
+        blueMs = millis();
+        bluePos = (bluePos + 1) % NUMPIXELS;
+        draw();
+      }
+    }
+    ```
+
+    10\. Блимавка в темряві: фоторезистор зверху, резистор до `GND`, як у [розумному ліхтарі](analog-input.md#ldr), тож у темряві число менше. У `setup()` додай `pinMode(LED, OUTPUT);`.
+
+    ```cpp title="dark_blinker.ino"
+    #define LED 12
+    #define DARK_LEVEL 400   // your own threshold
+
+    int ledOn = 0;
+    unsigned long ledMs = 0;
+
+    // in loop(), next to the ball timers:
+      if (analogRead(A1) < DARK_LEVEL) {         // dark
+        if (millis() - ledMs >= 500) {
+          ledMs = millis();
+          ledOn = 1 - ledOn;                     // 0 -> 1 -> 0
+          digitalWrite(LED, ledOn);
+        }
+      } else {                                   // light: off at once
+        ledOn = 0;
+        digitalWrite(LED, LOW);
+      }
+    ```
+
+!!! note "Чому так"
+    Шаблон «чи настав час» — основа кооперативної багатозадачності (cooperative multitasking) у bare-metal прошивках. На STM32 той самий підхід з `HAL_GetTick()`, а далі в road-map будуть апаратні таймери, переривання і FreeRTOS, які розв'язують цю задачу інакше.
+
+## Самоперевірка { #self-check }
 
 !!! question "Самоперевірка"
     1. Чим `delay(300)` відрізняється від `if (millis() - lastMs >= 300)`?
@@ -175,9 +481,6 @@ void loop() {
         2. Пам'ятає, коли була остання дія. Оголошена в `loop()`, вона створювалася б заново на кожному проході.
         3. `int` вміщує лише ≈ 33 с, `unsigned long` — ≈ 49 днів.
         4. На кожному проході `loop()`, тисячі разів за секунду.
-
-!!! note "Чому так"
-    Шаблон «чи настав час» — основа кооперативної багатозадачності (cooperative multitasking) у bare-metal прошивках. На STM32 той самий підхід з `HAL_GetTick()`, а далі в road-map будуть апаратні таймери, переривання і FreeRTOS, які розв'язують цю задачу інакше.
 
 ## Джерела
 

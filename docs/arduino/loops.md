@@ -70,6 +70,19 @@ void loop() {
 !!! example "Завдання 1. Перший піксель"
     Засвіти піксель 0 червоним, потім додай піксель 1 зеленим. Потім прибери `show()` і передбач, що станеться.
 
+??? success "Рішення"
+    Нижче лише `loop()` (і змінні перед `setup()`, якщо є). Верх програми — без змін з `neopixel_base.ino`.
+
+    ```cpp title="first_pixels.ino"
+    void loop() {
+      strip.setPixelColor(0, 30, 0, 0);   // pixel 0 red
+      strip.setPixelColor(1, 0, 30, 0);   // pixel 1 green
+      strip.show();                       // send the draft to the strip
+    }
+    ```
+
+    Без `show()` смуга залишиться темною: колір намальовано лише в чернетці в пам'яті Arduino.
+
 ## 2. Рахуємо { #arithmetic }
 
 | Дія | Запис | Результат |
@@ -101,6 +114,19 @@ void loop() {
 !!! example "Завдання 2. Центр смуги"
     `int middle = NUMPIXELS / 2;` — передбач, який піксель засвітиться для `NUMPIXELS` 8, а який для 7. Перевір.
 
+??? success "Рішення"
+    Нижче лише `loop()` (і змінні перед `setup()`, якщо є). Верх програми — без змін з `neopixel_base.ino`.
+
+    ```cpp title="middle.ino"
+    void loop() {
+      int middle = NUMPIXELS / 2;
+      strip.setPixelColor(middle, 0, 0, 30);
+      strip.show();
+    }
+    ```
+
+    Для 8: `8 / 2 = 4`, п'ятий піксель (справжнього центру в парної смуги немає). Для 7: `7 / 2 = 3`, рівно посередині (0 1 2 **3** 4 5 6).
+
 !!! example "Завдання 3. Чому піксель темний?"
     Хочемо 30 % від 255 у червоному каналі:
     ```cpp
@@ -111,6 +137,20 @@ void loop() {
 
     ??? tip "Підказка"
         Порахуй вручну `30 / 100` у цілих числах. Можна змінити порядок дій, щоб ділення було останнім.
+
+??? success "Рішення"
+    Нижче лише `loop()` (і змінні перед `setup()`, якщо є). Верх програми — без змін з `neopixel_base.ino`.
+
+    `red` дорівнює 0: спершу `30 / 100 = 0`, а `0 * 255 = 0`. Ділимо останнім:
+
+    ```cpp title="percent.ino"
+    void loop() {
+      int percent = 30;
+      int red = percent * 255 / 100;   // 7650 / 100 = 76
+      strip.setPixelColor(0, red, 0, 0);
+      strip.show();
+    }
+    ```
 
 ## 3. Змінна, яка змінюється { #increment }
 
@@ -137,11 +177,36 @@ pos = pos + 1;
     ??? tip "Підказка"
         Після `pos++` перевір `if (pos >= NUMPIXELS)` і поверни на 0.
 
+??? success "Рішення"
+    Нижче лише `loop()` (і змінні перед `setup()`, якщо є). Верх програми — без змін з `neopixel_base.ino`.
+
+    ```cpp title="runner.ino"
+    int pos = 0;   // before setup(): keeps its value between loops
+
+    void loop() {
+      strip.clear();
+      strip.setPixelColor(pos, 30, 0, 0);
+      strip.show();
+      delay(200);
+      pos++;
+      if (pos >= NUMPIXELS) {
+        pos = 0;
+      }
+    }
+    ```
+
+    З `pos += 2` світяться лише парні пікселі 0, 2, 4, 6. Для 8 пікселів `pos` після 6 стає 8 і повертається на 0. Для смуги з 7 пікселів після 6 буде 8 → 0, і піксель 7 теж ніколи не світиться.
+
 !!! example "Завдання 5 ★. По колу без `if`"
     Заміни `pos++` і весь `if` одним рядком з остачею `%`.
 
     ??? tip "Підказка"
         Порахуй `(7 + 1) % 8`.
+
+??? success "Рішення"
+    ```cpp
+    pos = (pos + 1) % NUMPIXELS;   // 0 1 2 ... 7 0 1 ...
+    ```
 
 ## 4. Цикл `for` { #for }
 
@@ -165,11 +230,44 @@ for (int i = 0; i < 8; i++) {
 !!! example "Завдання 6. Шкала"
     Засвіти перші `n` пікселів зеленим (`int n = 5;`). Перевір для `n` = 0, 3, 8: скільки пікселів світиться?
 
+??? success "Рішення"
+    Нижче лише `loop()` (і змінні перед `setup()`, якщо є). Верх програми — без змін з `neopixel_base.ino`.
+
+    ```cpp title="bar.ino"
+    void loop() {
+      int n = 5;
+      strip.clear();
+      for (int i = 0; i < n; i++) {
+        strip.setPixelColor(i, 0, 30, 0);
+      }
+      strip.show();
+    }
+    ```
+
+    Світиться рівно `n` пікселів: 0, 3, 8. Для `n = 0` умова `0 < 0` неправдива одразу, тіло не виконується жодного разу.
+
 !!! example "Завдання 7. Шкала з ручкою"
     Додай потенціометр на `A0` (як у [темі про `analogRead`](analog-input.md)) і обчисли `n` з показу ручки, щоб шкала росла від 0 до 8 пікселів.
 
     ??? tip "Підказка"
         0…8 пікселів — це 9 станів. Вираз `analogRead(A0) * 9 / 1024` ділить 0…1023 на 9 майже рівних частин. Для такого перерахунку діапазонів є готова функція [`map()`](https://docs.arduino.cc/language-reference/en/functions/math/map/).
+
+??? success "Рішення"
+    Нижче лише `loop()` (і змінні перед `setup()`, якщо є). Верх програми — без змін з `neopixel_base.ino`.
+
+    ```cpp title="bar_pot.ino"
+    void loop() {
+      int n = analogRead(A0) * 9 / 1024;   // 0..8
+      strip.clear();
+      for (int i = 0; i < n; i++) {
+        strip.setPixelColor(i, 0, 30, 0);
+      }
+      strip.show();
+      delay(50);
+    }
+    ```
+
+    Найбільше проміжне значення `1023 * 9 = 9207` ще вміщається в `int` Arduino Uno (до 32 767).
 
 !!! example "Завдання 8–10. Зроби сам"
     8. **Маяк:** піксель 0 спалахує 3 рази поспіль, потім пауза 1 с. Потім зроби 5 спалахів, змінивши одне число.
@@ -181,11 +279,79 @@ for (int i = 0; i < 8; i++) {
         9. Крок `i += 2`.
         10. `show()` і `delay()` всередині циклу, щоб бачити кожен крок. Справа наліво: старт `NUMPIXELS - 1`, умова `i >= 0`, крок `i--`.
 
+??? success "Рішення 8–10"
+    Нижче лише `loop()` (і змінні перед `setup()`, якщо є). Верх програми — без змін з `neopixel_base.ino`.
+
+    ```cpp title="beacon.ino"
+    #define FLASHES 3   // 5 flashes: change only this number
+
+    void loop() {
+      for (int k = 0; k < FLASHES; k++) {
+        strip.setPixelColor(0, 30, 30, 30);
+        strip.show();
+        delay(150);
+        strip.clear();
+        strip.show();
+        delay(150);
+      }
+      delay(1000);
+    }
+    ```
+
+    ```cpp title="every_other.ino"
+    void loop() {
+      strip.clear();
+      for (int i = 0; i < NUMPIXELS; i += 2) {   // start 1 -> 1, 3, 5, 7
+        strip.setPixelColor(i, 0, 0, 30);
+      }
+      strip.show();
+    }
+    ```
+
+    ```cpp title="fill.ino"
+    void loop() {
+      strip.clear();
+      for (int i = 0; i < NUMPIXELS; i++) {      // left to right
+        strip.setPixelColor(i, 30, 10, 0);
+        strip.show();
+        delay(150);
+      }
+      strip.clear();
+      for (int i = NUMPIXELS - 1; i >= 0; i--) { // right to left
+        strip.setPixelColor(i, 30, 10, 0);
+        strip.show();
+        delay(150);
+      }
+    }
+    ```
+
 !!! example "Завдання 11 ★★. Плавне розгоряння"
     Уся смуга плавно розгоряється від 0 до 80 і гасне назад. Тут цикл усередині циклу.
 
     ??? tip "Підказка"
         Зовнішній цикл змінює яскравість `b` від 0 до 80 з кроком 5, внутрішній малює всі пікселі кольором `(b, 0, 0)`.
+
+??? success "Рішення"
+    Нижче лише `loop()` (і змінні перед `setup()`, якщо є). Верх програми — без змін з `neopixel_base.ino`.
+
+    ```cpp title="breathe.ino"
+    void loop() {
+      for (int b = 0; b <= 80; b += 5) {         // brighter
+        for (int i = 0; i < NUMPIXELS; i++) {
+          strip.setPixelColor(i, b, 0, 0);
+        }
+        strip.show();
+        delay(30);
+      }
+      for (int b = 80; b >= 0; b -= 5) {         // dimmer
+        for (int i = 0; i < NUMPIXELS; i++) {
+          strip.setPixelColor(i, b, 0, 0);
+        }
+        strip.show();
+        delay(30);
+      }
+    }
+    ```
 
 ## 5. На справжніх світлодіодах { #real-leds }
 
@@ -225,6 +391,41 @@ void loop() {
 
     ??? tip "Підказки"
         13. Вираз з `pin`: перевір його для 4, 5, 6, 7. 14. Старт 7, умова `pin >= 4`, крок `pin--`.
+
+??? success "Рішення 12–14"
+    `setup()` — як у `four_leds.ino`.
+
+    ```cpp title="runner_leds.ino"
+    void loop() {
+      for (int pin = 4; pin <= 7; pin++) {
+        digitalWrite(pin, HIGH);
+        delay(200);
+        digitalWrite(pin, LOW);
+      }
+    }
+    ```
+
+    ```cpp title="ladder.ino"
+    void loop() {
+      for (int pin = 4; pin <= 7; pin++) {
+        digitalWrite(pin, HIGH);
+        delay((pin - 3) * 100);   // 4 -> 100, 5 -> 200, 6 -> 300, 7 -> 400
+        digitalWrite(pin, LOW);
+      }
+    }
+    ```
+
+    ```cpp title="runner_back.ino"
+    void loop() {
+      for (int pin = 7; pin >= 4; pin--) {
+        digitalWrite(pin, HIGH);
+        delay(200);
+        digitalWrite(pin, LOW);
+      }
+    }
+    ```
+
+## Самоперевірка { #self-check }
 
 !!! question "Самоперевірка"
     1. Чому пікселя з номером 8 немає у смузі з 8 пікселів?

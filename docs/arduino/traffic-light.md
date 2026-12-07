@@ -64,6 +64,43 @@ __Мета:__ навчитися записувати розклад робот�
     ??? tip "Підказка"
         На межі 0 с нічого не вимикається (це початок), але не забудь, що після останньої фази (червоний + жовтий) обидва мають згаснути, перш ніж знову ввімкнеться зелений. Порахуй: у правильній програмі рівно 4 виклики `delay()`.
 
+??? success "Рішення"
+    ```cpp title="traffic_light.ino"
+    #define GREEN  8
+    #define YELLOW 9
+    #define RED    10
+
+    int green_ms  = 5000;
+    int yellow_ms = 1000;
+    int red_ms    = 5000;
+
+    void setup() {
+      pinMode(GREEN, OUTPUT);
+      pinMode(YELLOW, OUTPUT);
+      pinMode(RED, OUTPUT);
+    }
+
+    void loop() {
+      // 0 s: green on
+      digitalWrite(GREEN, HIGH);
+      delay(green_ms);
+      // 5 s: green off, yellow on
+      digitalWrite(GREEN, LOW);
+      digitalWrite(YELLOW, HIGH);
+      delay(yellow_ms);
+      // 6 s: yellow off, red on
+      digitalWrite(YELLOW, LOW);
+      digitalWrite(RED, HIGH);
+      delay(red_ms);
+      // 11 s: yellow on, red stays on
+      digitalWrite(YELLOW, HIGH);
+      delay(yellow_ms);
+      // 12 s: red and yellow off, the cycle starts again
+      digitalWrite(RED, LOW);
+      digitalWrite(YELLOW, LOW);
+    }
+    ```
+
 ## 3. Від коду до діаграми { #code-to-diagram }
 
 !!! example "Завдання 2. Знайди помилку"
@@ -94,6 +131,57 @@ __Мета:__ навчитися записувати розклад робот�
 
     ??? tip "Підказка"
         Три однакові блимання — шість однакових рядків. Наступна тема, [цикли](loops.md), покаже, як це скоротити.
+
+??? success "Рішення"
+    ```cpp title="traffic_light_blink.ino"
+    #define GREEN  8
+    #define YELLOW 9
+    #define RED    10
+
+    int green_ms  = 5000;
+    int yellow_ms = 1000;
+    int red_ms    = 5000;
+    int blink_ms  = 500;
+
+    void setup() {
+      pinMode(GREEN, OUTPUT);
+      pinMode(YELLOW, OUTPUT);
+      pinMode(RED, OUTPUT);
+    }
+
+    void loop() {
+      digitalWrite(GREEN, HIGH);
+      delay(green_ms);
+      // green blinks 3 times: off 0.5 s, on 0.5 s
+      digitalWrite(GREEN, LOW);
+      delay(blink_ms);
+      digitalWrite(GREEN, HIGH);
+      delay(blink_ms);
+      digitalWrite(GREEN, LOW);
+      delay(blink_ms);
+      digitalWrite(GREEN, HIGH);
+      delay(blink_ms);
+      digitalWrite(GREEN, LOW);
+      delay(blink_ms);
+      digitalWrite(GREEN, HIGH);
+      delay(blink_ms);
+      // then as before
+      digitalWrite(GREEN, LOW);
+      digitalWrite(YELLOW, HIGH);
+      delay(yellow_ms);
+      digitalWrite(YELLOW, LOW);
+      digitalWrite(RED, HIGH);
+      delay(red_ms);
+      digitalWrite(YELLOW, HIGH);
+      delay(yellow_ms);
+      digitalWrite(RED, LOW);
+      digitalWrite(YELLOW, LOW);
+    }
+    ```
+
+    Цикл тепер триває 15 с. Щоб змінити тривалості, правимо лише рядки зі змінними вгорі, код у `loop()` не чіпаємо.
+
+## Самоперевірка { #self-check }
 
 !!! question "Самоперевірка"
     1. Скільки триває повний цикл світлофора?

@@ -64,6 +64,25 @@ __Мета:__ під'єднати власні світлодіоди до Ardui
     ??? tip "Підказка"
         У кожному «кадрі» кажи обом пінам, що робити: один `HIGH`, інший `LOW`. Кадрів два, після кожного пауза.
 
+??? success "Рішення"
+    ```cpp title="two_leds.ino"
+    void setup() {
+      pinMode(8, OUTPUT);
+      pinMode(9, OUTPUT);
+    }
+
+    void loop() {
+      // frame 1: LED1 on, LED2 off
+      digitalWrite(8, HIGH);
+      digitalWrite(9, LOW);
+      delay(500);
+      // frame 2: LED1 off, LED2 on
+      digitalWrite(8, LOW);
+      digitalWrite(9, HIGH);
+      delay(500);
+    }
+    ```
+
 ## 3. `#define`: ім'я для числа { #define }
 
 Тепер другий світлодіод переїхав на пін 10, а паузу треба зробити 200 мс. Скільки місць у програмі доведеться правити? А через місяць згадаєш, що таке `8`: світлодіод, кнопка, щось інше?
@@ -77,6 +96,28 @@ __Мета:__ під'єднати власні світлодіоди до Ardui
 
 !!! example "Завдання 3. Імена замість чисел"
     Заміни в своїй програмі всі номери пінів на `LED1` і `LED2`. Перенеси LED2 на пін 10: скільки рядків змінилося?
+
+??? success "Рішення"
+    ```cpp title="two_leds_define.ino"
+    #define LED1 8
+    #define LED2 10  // moved from 9: only this line changes
+
+    void setup() {
+      pinMode(LED1, OUTPUT);
+      pinMode(LED2, OUTPUT);
+    }
+
+    void loop() {
+      digitalWrite(LED1, HIGH);
+      digitalWrite(LED2, LOW);
+      delay(500);
+      digitalWrite(LED1, LOW);
+      digitalWrite(LED2, HIGH);
+      delay(500);
+    }
+    ```
+
+    Змінився один рядок: `#define LED2 10`. Без `#define` довелося б правити три місця з числом `9`.
 
 ## 4. Змінна: коробка з числом { #variable }
 
@@ -104,8 +145,59 @@ int pause_ms = 500;  // int: integer, pause_ms: name, 500: value
     ??? tip "Підказка до виклику"
         Дві змінні, наприклад `led1_ms` і `led2_ms`, і кожна у своєму `delay()`.
 
+??? success "Рішення"
+    Пункти 1–2: перше коло по 500 мс, далі всі кола по 100 мс, бо змінна вже містить `100`.
+
+    ```cpp title="slow_then_fast.ino"
+    #define LED1 8
+    #define LED2 9
+
+    int pause_ms = 500;
+
+    void setup() {
+      pinMode(LED1, OUTPUT);
+      pinMode(LED2, OUTPUT);
+    }
+
+    void loop() {
+      digitalWrite(LED1, HIGH);
+      digitalWrite(LED2, LOW);
+      delay(pause_ms);
+      digitalWrite(LED1, LOW);
+      digitalWrite(LED2, HIGH);
+      delay(pause_ms);
+      pause_ms = 100;  // all next rounds are fast
+    }
+    ```
+
+    Виклик:
+
+    ```cpp title="long_short.ino"
+    #define LED1 8
+    #define LED2 9
+
+    int led1_ms = 1000;
+    int led2_ms = 250;
+
+    void setup() {
+      pinMode(LED1, OUTPUT);
+      pinMode(LED2, OUTPUT);
+    }
+
+    void loop() {
+      digitalWrite(LED1, HIGH);
+      digitalWrite(LED2, LOW);
+      delay(led1_ms);
+      digitalWrite(LED1, LOW);
+      digitalWrite(LED2, HIGH);
+      delay(led2_ms);
+    }
+    ```
+
 !!! tip "Практична порада"
     Імена й налаштування — вгорі програми. Тоді, щоб перенести світлодіод чи змінити ритм, правиш одне число в одному місці. На STM32 те саме роблять іменами пінів у CubeMX (`LED_GREEN_Pin`).
+
+## Самоперевірка { #self-check }
 
 !!! question "Самоперевірка"
     1. У програмі `HIGH` на LED1, пауза, `HIGH` на LED2, пауза, і так по колу. Що побачиш і чому?

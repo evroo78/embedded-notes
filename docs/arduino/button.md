@@ -43,13 +43,6 @@ __Мета:__ правильно під'єднати кнопку, читати 
 !!! tip "Практична порада"
     В Arduino є вбудований резистор підтяжки до 5 В (20–50 кОм): `pinMode(pin, INPUT_PULLUP)`. Тоді кнопку ставлять між піном і `GND`, зовнішній резистор не потрібен, а натиснута кнопка читається як `LOW`. На STM32 так само: Pull-up / Pull-down у налаштуваннях GPIO. Порівняй з [кнопкою на Discovery](../stm32/GPIO-digital-LED-button.md), де підтяжка зовнішня.
 
-!!! question "Самоперевірка"
-    1. Пін з'єднаний з `GND`. Що читає `digitalRead`?
-    2. У схемі з підтяжкою до 5 В кнопку натиснули. Яке значення?
-
-    ??? success "Відповіді"
-        1. 0 (`LOW`). 2. 0 (`LOW`): натиснута кнопка з'єднує пін з `GND`.
-
 ## 2. `digitalRead`: програма читає кнопку { #digitalread }
 
 | | Вихід | Вхід |
@@ -67,11 +60,49 @@ __Мета:__ правильно під'єднати кнопку, читати 
     ??? tip "Підказка"
         Структура як у `read_pot.ino` з [попередньої теми](analog-input.md#adc), лише `digitalRead` замість `analogRead` і `pinMode(..., INPUT)` у `setup()`.
 
+??? success "Рішення"
+    ```cpp title="read_button.ino"
+    #define BTN 2
+
+    void setup() {
+      pinMode(BTN, INPUT);
+      Serial.begin(9600);
+    }
+
+    void loop() {
+      Serial.println(digitalRead(BTN));  // 0 or 1
+      delay(100);                        // 10 times per second
+    }
+    ```
+
+    3. Відпущена — `0`, натиснута — `1`.
+    4. Навпаки: відпущена — `1`, натиснута — `0` (pull-up).
+    5. Без резистора пін «висить»: числа випадково скачуть між 0 і 1, особливо коли підносиш руку.
+
 !!! example "Завдання 2. Світить, поки тримаєш"
     Додай світлодіод з резистором на пін 8. Світлодіод світить, поки кнопка натиснута.
 
     ??? tip "Підказка"
         Один `if / else` з порівнянням `digitalRead(BTN) == HIGH`.
+
+??? success "Рішення"
+    ```cpp title="hold_to_light.ino"
+    #define BTN 2
+    #define LED 8
+
+    void setup() {
+      pinMode(BTN, INPUT);
+      pinMode(LED, OUTPUT);
+    }
+
+    void loop() {
+      if (digitalRead(BTN) == HIGH) {
+        digitalWrite(LED, HIGH);
+      } else {
+        digitalWrite(LED, LOW);
+      }
+    }
+    ```
 
 ## 3. Натискання, а не рівень { #edge }
 
@@ -105,13 +136,36 @@ __Мета:__ правильно під'єднати кнопку, читати 
     ??? tip "Підказка"
         Потрібні дві змінні перед `setup()`: `prev` і `ledOn` (поточний стан світлодіода). Усередині `if` для фронту перемкни `ledOn` з `LOW` на `HIGH` чи навпаки й подай його на пін.
 
-!!! question "Самоперевірка"
-    1. Читання: `0 0 1 1 0 1 0 0`. Скільки натискань дає «фронт»?
-    2. Навіщо змінна `prev`?
-    3. Для чого `delay(20)` у коді кнопки?
+??? success "Рішення"
+    ```cpp title="toggle.ino"
+    #define BTN 2
+    #define LED 8
 
-    ??? success "Відповіді"
-        1. 2. 2. Щоб порівняти з попереднім читанням і впіймати перехід 0 → 1. 3. Відсіяти брязкіт контактів.
+    int prev = LOW;    // button value on the previous loop
+    int ledOn = LOW;   // current LED state
+
+    void setup() {
+      pinMode(BTN, INPUT);
+      pinMode(LED, OUTPUT);
+    }
+
+    void loop() {
+      int now = digitalRead(BTN);
+      if (now == HIGH && prev == LOW) {   // rising edge = one press
+        if (ledOn == LOW) {
+          ledOn = HIGH;
+        } else {
+          ledOn = LOW;
+        }
+        digitalWrite(LED, ledOn);
+      }
+      prev = now;
+      delay(20);   // debounce
+    }
+    ```
+
+    2. Без `prev = now;` змінна `prev` назавжди `LOW`, тож умова правдива на кожному колі, поки тримаєш: світлодіод швидко мерехтить, а після відпускання стан випадковий.
+    3. З `delay(500)` програма читає кнопку лише двічі на секунду й пропускає швидкі натискання.
 
 ## 4. `random`: випадкове число { #random }
 
@@ -135,7 +189,55 @@ void setup() {
     ??? tip "Підказка"
         Візьми перемикач із завдання 3. Номер піна і є номером світлодіода: `random(8, 12)` дає 8…11. `pinMode` для чотирьох пінів можна написати чотирма рядками; у темі [Цикли](loops.md) навчимося робити це одним.
 
+??? success "Рішення"
+    ```cpp title="dice.ino"
+    #define BTN 2
+
+    int prev = LOW;
+
+    void setup() {
+      pinMode(BTN, INPUT);
+      pinMode(8, OUTPUT);
+      pinMode(9, OUTPUT);
+      pinMode(10, OUTPUT);
+      pinMode(11, OUTPUT);
+      randomSeed(analogRead(A0));   // A0 is not connected
+    }
+
+    void loop() {
+      int now = digitalRead(BTN);
+      if (now == HIGH && prev == LOW) {
+        digitalWrite(8, LOW);
+        digitalWrite(9, LOW);
+        digitalWrite(10, LOW);
+        digitalWrite(11, LOW);
+        int pin = random(8, 12);    // 8, 9, 10 or 11
+        digitalWrite(pin, HIGH);
+      }
+      prev = now;
+      delay(20);
+    }
+    ```
+
 Далі: зберемо гру «Меморі» з 4 світлодіодів і 4 кнопок, але для неї знадобляться [цикли](loops.md) та [масиви](arrays.md).
+
+## Самоперевірка { #self-check }
+
+!!! question "Самоперевірка"
+    1. Пін з'єднаний з `GND`. Що читає `digitalRead`?
+    2. У схемі з підтяжкою до 5 В кнопку натиснули. Яке значення?
+    3. Читання: `0 0 1 1 0 1 0 0`. Скільки натискань дає «фронт»?
+    4. Навіщо змінна `prev`?
+    5. Для чого `delay(20)` у коді кнопки?
+    6. Які числа може дати `random(0, 4)`?
+
+    ??? success "Відповіді"
+        1. 0 (`LOW`).
+        2. 0 (`LOW`): натиснута кнопка з'єднує пін з `GND`.
+        3. 2.
+        4. Щоб порівняти з попереднім читанням і впіймати перехід 0 → 1.
+        5. Відсіяти брязкіт контактів.
+        6. 0, 1, 2 або 3: верхня межа не входить.
 
 ## Джерела
 

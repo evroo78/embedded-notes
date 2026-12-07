@@ -42,12 +42,42 @@ ledPins[1] = 9;   // now {7, 9, 5, 4}
 
     Зверни увагу: картинка тепер живе в **даних**, а не в коді. Щоб намалювати інше, змінюєш лише числа.
 
+??? success "Рішення"
+    Верх програми — з `neopixel_base.ino`, нижче масив і `loop()`.
+
+    ```cpp title="levels.ino"
+    int levels[NUMPIXELS] = {5, 15, 30, 60, 60, 30, 15, 5};
+
+    void loop() {
+      for (int i = 0; i < NUMPIXELS; i++) {
+        strip.setPixelColor(i, levels[i], 0, 0);
+      }
+      strip.show();
+    }
+    ```
+
+    Картинка: тьмяні краї, найяскравіший центр (пікселі 3 і 4).
+
 !!! example "Завдання 2. Свій малюнок"
     1. Зміни лише числа в масиві, щоб світився кожен другий піксель.
     2. Покажи масив задом наперед, **не змінюючи** сам масив.
 
     ??? tip "Підказка"
         Піксель 0 має взяти останній елемент, піксель 7 — перший. Склади вираз з `NUMPIXELS` та `i` і перевір його для `i` = 0 і `i` = 7.
+
+??? success "Рішення"
+    1. Наприклад, `int levels[NUMPIXELS] = {30, 0, 30, 0, 30, 0, 30, 0};`. Цикл той самий.
+    2. Задом наперед:
+
+    ```cpp title="levels_reversed.ino"
+    void loop() {
+      for (int i = 0; i < NUMPIXELS; i++) {
+        // i = 0 -> levels[7], i = 7 -> levels[0]
+        strip.setPixelColor(i, levels[NUMPIXELS - 1 - i], 0, 0);
+      }
+      strip.show();
+    }
+    ```
 
 ## 3. Масив пінів { #pin-array }
 
@@ -93,11 +123,40 @@ void loop() {
 !!! example "Завдання 3. Вогник у будь-якому порядку"
     Передбач порядок кольорів для `leds_any_order.ino`. Потім зміни **лише масив**, щоб вогник ішов по пінах 4, 5, 6, 7. Код циклів не чіпай.
 
+??? success "Рішення"
+    Піни 7, 5, 6, 4 — це червоний, жовтий, зелений, синій. Новий порядок:
+
+    ```cpp
+    int ledPins[LED_COUNT] = {4, 5, 6, 7};
+    ```
+
 !!! example "Завдання 4. Туди й назад"
     Вогник іде 7 → 6 → 5 → 4 і назад, без повторів на краях. Заведи окремий масив `path`.
 
     ??? tip "Підказка"
         Скільки елементів у `path`, якщо крайні не повторюються? Один пін може бути в масиві кілька разів. `pinMode` залишається через `ledPins`.
+
+??? success "Рішення"
+    ```cpp title="back_and_forth.ino"
+    #define LED_COUNT 4
+    #define PATH_LEN 6
+    int ledPins[LED_COUNT] = {7, 6, 5, 4};
+    int path[PATH_LEN] = {7, 6, 5, 4, 5, 6};   // then loop() starts again from 7
+
+    void setup() {
+      for (int i = 0; i < LED_COUNT; i++) {
+        pinMode(ledPins[i], OUTPUT);
+      }
+    }
+
+    void loop() {
+      for (int i = 0; i < PATH_LEN; i++) {
+        digitalWrite(path[i], HIGH);
+        delay(200);
+        digitalWrite(path[i], LOW);
+      }
+    }
+    ```
 
 ### Межі масиву
 
@@ -121,8 +180,57 @@ int beepMs[LED_COUNT]  = {80, 120, 160, 240};
     ??? tip "Підказка"
         Тіло циклу з `leds_any_order.ino`, але `delay(beepMs[i])` і ще дві команди для зумера. Не забудь `pinMode` для зумера.
 
+??? success "Рішення"
+    ```cpp title="led_beeps.ino"
+    #define LED_COUNT 4
+    #define BUZZER 2
+    int ledPins[LED_COUNT] = {7, 6, 5, 4};
+    int beepMs[LED_COUNT]  = {80, 120, 160, 240};
+
+    void setup() {
+      for (int i = 0; i < LED_COUNT; i++) {
+        pinMode(ledPins[i], OUTPUT);
+      }
+      pinMode(BUZZER, OUTPUT);
+    }
+
+    void loop() {
+      for (int i = 0; i < LED_COUNT; i++) {
+        digitalWrite(ledPins[i], HIGH);
+        digitalWrite(BUZZER, HIGH);
+        delay(beepMs[i]);
+        digitalWrite(ledPins[i], LOW);
+        digitalWrite(BUZZER, LOW);
+        delay(300);
+      }
+    }
+    ```
+
+    Найдовший сигнал (240 мс) у синього на `D4`, бо він останній в обох масивах.
+
 !!! example "Завдання 6 ★. SOS"
     Зумер подає SOS: три коротких (200 мс), три довгих (600 мс), три коротких. Тривалості — у масиві з 9 чисел, пауза між сигналами 200 мс, після всього 1500 мс.
+
+??? success "Рішення"
+    ```cpp title="sos.ino"
+    #define BUZZER 2
+    #define SOS_LEN 9
+    int sos[SOS_LEN] = {200, 200, 200, 600, 600, 600, 200, 200, 200};
+
+    void setup() {
+      pinMode(BUZZER, OUTPUT);
+    }
+
+    void loop() {
+      for (int i = 0; i < SOS_LEN; i++) {
+        digitalWrite(BUZZER, HIGH);
+        delay(sos[i]);
+        digitalWrite(BUZZER, LOW);
+        delay(200);
+      }
+      delay(1500);
+    }
+    ```
 
 ## 5. Масив послідовності { #sequence }
 
@@ -146,6 +254,41 @@ int pin = ledPins[sequence[k]];
     ??? tip "Підказка"
         Два цикли з різними лічильниками: один у `setup()` заповнює масив, другий у `loop()` показує. Для заповнення знадобиться [`random(0, 4)`](button.md#random).
 
+??? success "Рішення"
+    ```cpp title="show_sequence.ino"
+    #define LED_COUNT 4
+    #define LEN 5
+    int ledPins[LED_COUNT] = {7, 6, 5, 4};
+    int sequence[LEN];
+
+    void setup() {
+      for (int i = 0; i < LED_COUNT; i++) {
+        pinMode(ledPins[i], OUTPUT);
+      }
+      randomSeed(analogRead(A0));        // A0 is not connected
+      for (int k = 0; k < LEN; k++) {
+        sequence[k] = random(0, 4);      // LED number 0..3
+      }
+    }
+
+    void loop() {
+      for (int k = 0; k < LEN; k++) {
+        int pin = ledPins[sequence[k]];
+        digitalWrite(pin, HIGH);
+        delay(400);
+        digitalWrite(pin, LOW);
+        delay(200);
+      }
+      delay(2000);
+    }
+    ```
+
+    4. Поки програма працює, послідовність та сама: її заповнює `setup()`, а він виконується один раз. Після перезапуску вона нова завдяки `randomSeed`.
+
+Далі: [функції](seven-segment.md) — як дати шматку коду ім'я, наприклад `showSequence()`.
+
+## Самоперевірка { #self-check }
+
 !!! question "Самоперевірка"
     `int a[4] = {7, 6, 5, 4};`
 
@@ -157,8 +300,6 @@ int pin = ledPins[sequence[k]];
         1. 7 і 4.
         2. Елементів чотири, індекси лише 0…3.
         3. 5, 7, 4.
-
-Далі: [функції](seven-segment.md) — як дати шматку коду ім'я, наприклад `showSequence()`.
 
 ## Джерела
 

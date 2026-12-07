@@ -17,7 +17,7 @@ __Мета:__ під'єднати семисегментний індикато�
 
 ## 1. Сім світлодіодів в одному { #segments }
 
-<figure markdown="block" id="fig-seven-segment">
+<figure markdown="block" id="fig-segment-names">
 
 ![Сегменти індикатора](imgs/seven-segment.svg){ width="220" }
 
@@ -61,7 +61,7 @@ __Мета:__ під'єднати семисегментний індикато�
 !!! danger "Незворотно"
     Збирай при від'єднаному USB. Кожному сегменту — свій резистор.
 
-<figure markdown="block" id="fig-seven-segment">
+<figure markdown="block" id="fig-seven-segment-circuit">
 
 === "Принципова схема"
 
@@ -96,6 +96,34 @@ int segments[LEN] = {A, B, C, D, E, F, G};
     ??? tip "Підказка"
         Як [вогник у будь-якому порядку](arrays.md#pin-array). Інший порядок — помилка в дротах: міняй дроти, а не масив.
 
+??? success "Рішення"
+    ```cpp title="segment_test.ino"
+    #define A 4
+    #define B 5
+    #define C 6
+    #define D 7
+    #define E 8
+    #define F 3
+    #define G 2
+    #define LEN 7
+
+    int segments[LEN] = {A, B, C, D, E, F, G};
+
+    void setup() {
+      for (int i = 0; i < LEN; i++) {
+        pinMode(segments[i], OUTPUT);
+      }
+    }
+
+    void loop() {
+      for (int i = 0; i < LEN; i++) {
+        digitalWrite(segments[i], HIGH);
+        delay(500);
+        digitalWrite(segments[i], LOW);
+      }
+    }
+    ```
+
 ## 3. Цифра — це масив { #digit-array }
 
 Які сегменти горять у «4»? `b`, `c`, `f`, `g`. Запишемо в порядку `a`…`g`, 1 — горить, 0 — ні:
@@ -109,8 +137,47 @@ int four[LEN] = {0, 1, 1, 0, 0, 1, 1};
 !!! example "Завдання 2. Покажи «4»"
     Циклом подай на кожен `segments[i]` значення `four[i]`. Потім зміни одне число в `four`: що зміниться?
 
+??? success "Рішення"
+    Верх програми і `setup()` — як у завданні 1.
+
+    ```cpp title="show_four.ino"
+    int four[LEN] = {0, 1, 1, 0, 0, 1, 1};
+
+    void loop() {
+      for (int i = 0; i < LEN; i++) {
+        digitalWrite(segments[i], four[i]);   // 1 = HIGH, 0 = LOW
+      }
+    }
+    ```
+
+    Кожне число — один сегмент: заміниш `0` на `1` у першій комірці, і додасться верхній сегмент `a`.
+
 !!! example "Завдання 3. Цифри 1, 7 і 0"
     Склади масиви `one`, `seven`, `zero` і покажи їх по черзі, по 1 с.
+
+??? success "Рішення"
+    ```cpp title="one_seven_zero.ino"
+    int one[LEN]   = {0, 1, 1, 0, 0, 0, 0};
+    int seven[LEN] = {1, 1, 1, 0, 0, 0, 0};
+    int zero[LEN]  = {1, 1, 1, 1, 1, 1, 0};
+
+    void loop() {
+      for (int i = 0; i < LEN; i++) {
+        digitalWrite(segments[i], one[i]);
+      }
+      delay(1000);
+      for (int i = 0; i < LEN; i++) {
+        digitalWrite(segments[i], seven[i]);
+      }
+      delay(1000);
+      for (int i = 0; i < LEN; i++) {
+        digitalWrite(segments[i], zero[i]);
+      }
+      delay(1000);
+    }
+    ```
+
+    Три однакові цикли — сигнал, що час для функції (розділ 4).
 
 ## 4. Власна функція { #function }
 
@@ -139,6 +206,26 @@ clearDisplay();                // call
 !!! example "Завдання 4. Блимаюча «4»"
     Використай `clearDisplay()`: «4» світить 1 с, гасне на 0,5 с.
 
+??? success "Рішення"
+    ```cpp title="blink_four.ino"
+    int four[LEN] = {0, 1, 1, 0, 0, 1, 1};
+
+    void clearDisplay() {
+      for (int i = 0; i < LEN; i++) {
+        digitalWrite(segments[i], LOW);
+      }
+    }
+
+    void loop() {
+      for (int i = 0; i < LEN; i++) {
+        digitalWrite(segments[i], four[i]);
+      }
+      delay(1000);
+      clearDisplay();
+      delay(500);
+    }
+    ```
+
 ### Параметр: яку цифру показати? { #parameter }
 
 `clearDisplay` завжди робить одне й те саме. Щоб функція показувала різні цифри, їй потрібен **параметр** — «коробка» в дужках, куди при виклику кладеться значення:
@@ -160,6 +247,52 @@ showDigit(4);             // 4: argument
 
     ??? tip "Підказка"
         Тіло функції — цикл із завдання 2, тільки замість `four[i]` — `digits[n][i]`. Якщо якась цифра «крива», помилка в її рядку таблиці. Перевір себе за рисунком сегментів.
+
+??? success "Рішення"
+    ```cpp title="count_0_9.ino"
+    #define A 4
+    #define B 5
+    #define C 6
+    #define D 7
+    #define E 8
+    #define F 3
+    #define G 2
+    #define LEN 7
+
+    int segments[LEN] = {A, B, C, D, E, F, G};
+
+    int digits[10][LEN] = {
+      {1, 1, 1, 1, 1, 1, 0},  // 0
+      {0, 1, 1, 0, 0, 0, 0},  // 1
+      {1, 1, 0, 1, 1, 0, 1},  // 2
+      {1, 1, 1, 1, 0, 0, 1},  // 3
+      {0, 1, 1, 0, 0, 1, 1},  // 4
+      {1, 0, 1, 1, 0, 1, 1},  // 5
+      {1, 0, 1, 1, 1, 1, 1},  // 6
+      {1, 1, 1, 0, 0, 0, 0},  // 7
+      {1, 1, 1, 1, 1, 1, 1},  // 8
+      {1, 1, 1, 1, 0, 1, 1}   // 9
+    };
+
+    void showDigit(int n) {
+      for (int i = 0; i < LEN; i++) {
+        digitalWrite(segments[i], digits[n][i]);
+      }
+    }
+
+    void setup() {
+      for (int i = 0; i < LEN; i++) {
+        pinMode(segments[i], OUTPUT);
+      }
+    }
+
+    void loop() {
+      for (int n = 0; n <= 9; n++) {
+        showDigit(n);
+        delay(700);
+      }
+    }
+    ```
 
 ### Область видимості { #scope }
 
@@ -188,6 +321,34 @@ void loop() {
     ??? tip "Підказка"
         Фронт `now`/`prev`, як у перемикачі. Число по колу — остача: як [вогник без `if`](loops.md#increment). Показ — `showDigit(count)`. Що треба викликати в `setup()`, щоб 0 світився одразу?
 
+??? success "Рішення"
+    Верх програми, таблиця `digits` і `showDigit()` — як у завданні 5.
+
+    ```cpp title="button_counter.ino"
+    #define BTN 9
+
+    int count = 0;
+    int prev = LOW;
+
+    void setup() {
+      for (int i = 0; i < LEN; i++) {
+        pinMode(segments[i], OUTPUT);
+      }
+      pinMode(BTN, INPUT);
+      showDigit(count);   // 0 is shown right after start
+    }
+
+    void loop() {
+      int now = digitalRead(BTN);
+      if (now == HIGH && prev == LOW) {
+        count = (count + 1) % 10;   // 9 -> 0
+        showDigit(count);
+      }
+      prev = now;
+      delay(20);
+    }
+    ```
+
 !!! example "Завдання 7–9 ★. Зроби сам"
     7. **Кубик:** натискання — випадкове число 1…6.
     8. **`blinkDigit(n, times)`:** функція з двома параметрами, цифра `n` блимає `times` разів.
@@ -197,6 +358,68 @@ void loop() {
         7. `random(1, 7)`: верхня межа не входить.
         8. Параметри через кому: `void blinkDigit(int n, int times)`.
         9. Чому не просто `count - 1`? Що буде після 0, і чи є рядок `digits[-1]`?
+
+??? success "Рішення 7–9"
+    Скрізь верх програми, таблиця `digits`, `showDigit()` і `clearDisplay()` — як вище.
+
+    7\. Кубик: як лічильник, лише в `if` замість `count + 1`:
+
+    ```cpp
+    count = random(1, 7);   // 1..6; add randomSeed(analogRead(A0)) to setup()
+    showDigit(count);
+    ```
+
+    8\. Функція з двома параметрами:
+
+    ```cpp title="blink_digit.ino"
+    void blinkDigit(int n, int times) {
+      for (int k = 0; k < times; k++) {
+        showDigit(n);
+        delay(300);
+        clearDisplay();
+        delay(300);
+      }
+    }
+
+    void loop() {
+      blinkDigit(3, 5);   // digit 3 blinks 5 times
+      delay(1000);
+    }
+    ```
+
+    9\. Друга кнопка на `D10` з резистором 10 кОм до `GND`, у `setup()` ще `pinMode(BTN_DOWN, INPUT);`:
+
+    ```cpp title="up_down_counter.ino"
+    #define BTN_UP   9
+    #define BTN_DOWN 10
+
+    int count = 0;
+    int prevUp = LOW;
+    int prevDown = LOW;
+
+    void loop() {
+      int up = digitalRead(BTN_UP);
+      int down = digitalRead(BTN_DOWN);
+      if (up == HIGH && prevUp == LOW) {
+        count = (count + 1) % 10;
+        showDigit(count);
+      }
+      if (down == HIGH && prevDown == LOW) {
+        count = count - 1;
+        if (count < 0) {
+          count = 9;   // there is no digits[-1]
+        }
+        showDigit(count);
+      }
+      prevUp = up;
+      prevDown = down;
+      delay(20);
+    }
+    ```
+
+    Просто `count - 1` після 0 дає `-1`, а рядка `digits[-1]` немає: вихід за межі масиву.
+
+## Самоперевірка { #self-check }
 
 !!! question "Самоперевірка"
     1. Які сегменти горять у «7»?

@@ -79,8 +79,10 @@ HAL (Hardware Abstraction Layer)
 
 `#!cpp HAL_GPIO_WritePin(PORT, PIN, MODE)`
 : встановити на пін `PIN` порта `PORT` режим `MODE`:
+
     - для встановлення 0 - `GPIO_PIN_RESET`
     - для встановлення 1 - `GPIO_PIN_SET`
+
 `#!cpp HAL_GPIO_TogglePin(PORT, PIN)`
 : змінити стан піна `PIN` порта `PORT` на протилежний
 

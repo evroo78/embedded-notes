@@ -49,13 +49,7 @@ __Мета:__ навчитися записувати розклад робот�
 
 <figure markdown="block" id="fig-traffic-light">
 
-=== "Принципова схема"
-
-    ![Світлофор на D8–D10](imgs/circuits/traffic-light-schematic.svg)
-
-=== "Як у Tinkercad"
-
-    ![Світлофор на D8–D10](imgs/circuits/traffic-light-real.svg)
+![Світлофор на D8–D10](imgs/circuits/traffic-light-real.svg)
 
 <figcaption>Світлофор: червоний D10, жовтий D9, зелений D8</figcaption>
 

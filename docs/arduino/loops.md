@@ -32,13 +32,7 @@ __Мета:__ навчитися рахувати в програмі (пауз�
 
 <figure markdown="block" id="fig-neopixel">
 
-=== "Принципова схема"
-
-    ![Смуга NeoPixel на D6](imgs/circuits/neopixel-schematic.svg)
-
-=== "Як у Tinkercad"
-
-    ![Смуга NeoPixel на D6](imgs/circuits/neopixel-real.svg)
+![Смуга NeoPixel на D6](imgs/circuits/neopixel-real.svg)
 
 <figcaption>Смуга NeoPixel на 8 пікселів: 5V, GND і дані з D6 на DIN</figcaption>
 
@@ -199,13 +193,7 @@ for (int i = 0; i < 8; i++) {
 
 <figure markdown="block" id="fig-four-leds">
 
-=== "Принципова схема"
-
-    ![Чотири світлодіоди на D4–D7](imgs/circuits/four-leds-schematic.svg)
-
-=== "Як у Tinkercad"
-
-    ![Чотири світлодіоди на D4–D7](imgs/circuits/four-leds-real.svg)
+![Чотири світлодіоди на D4–D7](imgs/circuits/four-leds-real.svg)
 
 <figcaption>Чотири світлодіоди з резисторами на D4–D7 (на схемі 220 Ом; підійде й 330 Ом)</figcaption>
 

@@ -23,13 +23,7 @@ __Мета:__ зрозуміти, як ручка потенціометра ч�
 
 <figure markdown="block" id="fig-pot-led">
 
-=== "Принципова схема"
-
-    ![Потенціометр на A0 і світлодіод на D9](imgs/circuits/pot-led-schematic.svg)
-
-=== "Як у Tinkercad"
-
-    ![Потенціометр на A0 і світлодіод на D9](imgs/circuits/pot-led-real.svg)
+![Потенціометр на A0 і світлодіод на D9](imgs/circuits/pot-led-real.svg)
 
 <figcaption>Потенціометр: крайні виводи до 5V і GND, повзунок до A0. Світлодіод з резистором 220 Ом на D9 знадобиться в розділі 3</figcaption>
 

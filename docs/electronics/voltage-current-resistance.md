@@ -89,13 +89,7 @@ $$
 
 <figure markdown="block" id="fig-ohm-ammeter">
 
-=== "Принципова схема"
-
-    ![Коло для прикладу 1](imgs/circuits/ohm-ammeter-schematic.svg)
-
-=== "Як у Tinkercad"
-
-    ![Коло для прикладу 1](imgs/circuits/ohm-ammeter-real.svg)
+![Коло для прикладу 1](imgs/circuits/ohm-ammeter-schematic.svg)
 
 <figcaption>Приклад 1 у схемі: амперметр показує 9 мА</figcaption>
 

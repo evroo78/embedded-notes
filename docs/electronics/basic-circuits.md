@@ -46,13 +46,7 @@ __Мета:__ читати прості принципові схеми, роз�
 
 <figure markdown="block" id="fig-parallel">
 
-=== "Принципова схема"
-
-    ![Паралельне з'єднання](imgs/circuits/parallel-schematic.svg)
-
-=== "Як у Tinkercad"
-
-    ![Паралельне з'єднання](imgs/circuits/parallel-real.svg)
+![Паралельне з'єднання](imgs/circuits/parallel-schematic.svg)
 
 <figcaption>Паралельне з'єднання: напруга однакова, струми додаються</figcaption>
 
@@ -94,13 +88,7 @@ __Мета:__ читати прості принципові схеми, роз�
 
 <figure markdown="block" id="fig-divider">
 
-=== "Принципова схема"
-
-    ![Дільник напруги](imgs/circuits/divider-schematic.svg)
-
-=== "Як у Tinkercad"
-
-    ![Дільник напруги](imgs/circuits/divider-real.svg)
+![Дільник напруги](imgs/circuits/divider-schematic.svg)
 
 <figcaption>Дільник напруги 1 кОм / 2 кОм від 9 В: на R2 припадає 9 · 2/3 = 6 В</figcaption>
 

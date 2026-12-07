@@ -29,13 +29,7 @@ __Мета:__ правильно під'єднати кнопку, читати 
 
 <figure markdown="block" id="fig-button-led">
 
-=== "Принципова схема"
-
-    ![Кнопка на D2 і світлодіод на D8](imgs/circuits/button-led-schematic.svg)
-
-=== "Як у Tinkercad"
-
-    ![Кнопка на D2 і світлодіод на D8](imgs/circuits/button-led-real.svg)
+![Кнопка на D2 і світлодіод на D8](imgs/circuits/button-led-real.svg)
 
 <figcaption>Кнопка між 5V і D2, резистор pull-down 10 кОм до GND; світлодіод з резистором на D8 знадобиться в завданні 2</figcaption>
 

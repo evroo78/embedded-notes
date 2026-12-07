@@ -25,13 +25,7 @@ __Мета:__ під'єднати власні світлодіоди до Ardui
 
 <figure markdown="block" id="fig-two-leds">
 
-=== "Принципова схема"
-
-    ![Два світлодіоди на D9 і D8](imgs/circuits/two-leds-schematic.svg)
-
-=== "Як у Tinkercad"
-
-    ![Два світлодіоди на D9 і D8](imgs/circuits/two-leds-real.svg)
+![Два світлодіоди на D9 і D8](imgs/circuits/two-leds-real.svg)
 
 <figcaption>Два світлодіоди з резисторами 220 Ом на D9 і D8, катоди до GND</figcaption>
 

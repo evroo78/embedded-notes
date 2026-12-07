@@ -63,13 +63,7 @@ ledPins[1] = 9;   // now {7, 9, 5, 4}
 
 <figure markdown="block" id="fig-four-leds">
 
-=== "Принципова схема"
-
-    ![Чотири світлодіоди на D4–D7](imgs/circuits/four-leds-schematic.svg)
-
-=== "Як у Tinkercad"
-
-    ![Чотири світлодіоди на D4–D7](imgs/circuits/four-leds-real.svg)
+![Чотири світлодіоди на D4–D7](imgs/circuits/four-leds-real.svg)
 
 <figcaption>Світлодіоди «Меморі» на D7–D4 (зумер на D2 на схемі не показано)</figcaption>
 

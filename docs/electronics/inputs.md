@@ -45,11 +45,17 @@ __Мета:__ зрозуміти, як прості компоненти пер�
 | Відпущена | `LOW` | `HIGH` |
 | Натиснута | `HIGH` | `LOW` |
 
-<figure markdown="block" id="fig-pull-down">
+<figure markdown="block" id="fig-button-pulldown">
 
-![Кнопка з підтяжкою до GND](imgs/button-pulldown.svg){ width="400" }
+=== "Принципова схема"
 
-<figcaption>Кнопка між 5V і входом, резистор pull-down 10 кОм до GND</figcaption>
+    ![Кнопка з підтяжкою до мінуса](imgs/circuits/button-pulldown-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Кнопка з підтяжкою до мінуса](imgs/circuits/button-pulldown-real.svg)
+
+<figcaption>Кнопка і резистор pull-down 10 кОм: відпущена кнопка дає 0 В на виході</figcaption>
 
 </figure>
 
@@ -90,11 +96,17 @@ $$
 U_{повзунок} = U \cdot \frac{R_2}{R_1 + R_2}
 $$
 
-<figure markdown="block" id="fig-potentiometer">
+<figure markdown="block" id="fig-pot-voltmeter">
 
-![Потенціометр як дільник](imgs/potentiometer-a0.svg){ width="360" }
+=== "Принципова схема"
 
-<figcaption>Потенціометр як дільник напруги: повзунок до аналогового входу</figcaption>
+    ![Потенціометр як дільник](imgs/circuits/pot-voltmeter-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Потенціометр як дільник](imgs/circuits/pot-voltmeter-real.svg)
+
+<figcaption>Потенціометр 10 кОм: повзунок посередині дає половину напруги джерела</figcaption>
 
 </figure>
 
@@ -115,6 +127,20 @@ $$
 |---|---|
 | `5V` → фоторезистор → вихід → резистор → `GND` | мала (опір LDR великий, він «забирає» більшу частину напруги) |
 | `5V` → резистор → вихід → фоторезистор → `GND` | велика |
+
+<figure markdown="block" id="fig-ldr-divider">
+
+=== "Принципова схема"
+
+    ![Фоторезистор у дільнику](imgs/circuits/ldr-divider-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Фоторезистор у дільнику](imgs/circuits/ldr-divider-real.svg)
+
+<figcaption>Фоторезистор зверху, резистор 10 кОм знизу: у темряві вольтметр покаже меншу напругу</figcaption>
+
+</figure>
 
 !!! tip "Практична порада"
     Постійний резистор у дільнику бери близьким до опору фоторезистора при тій освітленості, яку хочеш розрізняти (наприклад, «сутінки»). Тоді біля порогу напруга змінюється найпомітніше.

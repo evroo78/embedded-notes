@@ -21,11 +21,17 @@ __Мета:__ зрозуміти, як ручка потенціометра ч�
 - виводи **1 і 3** — кінці доріжки, між ними завжди повний опір (наприклад, 10 кОм);
 - вивід **2** — повзунок, він ділить доріжку на $R_1$ і $R_2$, причому $R_1 + R_2 = R$.
 
-<figure markdown="block" id="fig-pot-a0">
+<figure markdown="block" id="fig-pot-led">
 
-![Потенціометр на вході A0](../electronics/imgs/potentiometer-a0.svg){ width="360" }
+=== "Принципова схема"
 
-<figcaption>Крайні виводи до 5V і GND, повзунок до A0</figcaption>
+    ![Потенціометр на A0 і світлодіод на D9](imgs/circuits/pot-led-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Потенціометр на A0 і світлодіод на D9](imgs/circuits/pot-led-real.svg)
+
+<figcaption>Потенціометр: крайні виводи до 5V і GND, повзунок до A0. Світлодіод з резистором 220 Ом на D9 знадобиться в розділі 3</figcaption>
 
 </figure>
 

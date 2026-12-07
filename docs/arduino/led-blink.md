@@ -23,6 +23,20 @@ __Мета:__ під'єднати власні світлодіоди до Ardui
 | `8` | резистор 220 Ом | анод LED1, катод → `GND` |
 | `9` | резистор 220 Ом | анод LED2, катод → `GND` |
 
+<figure markdown="block" id="fig-two-leds">
+
+=== "Принципова схема"
+
+    ![Два світлодіоди на D9 і D8](imgs/circuits/two-leds-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Два світлодіоди на D9 і D8](imgs/circuits/two-leds-real.svg)
+
+<figcaption>Два світлодіоди з резисторами 220 Ом на D9 і D8, катоди до GND</figcaption>
+
+</figure>
+
 !!! danger "Незворотно"
     Схему збираємо при **від'єднаному USB**. Кожному світлодіоду свій резистор.
 

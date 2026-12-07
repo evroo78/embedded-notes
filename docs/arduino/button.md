@@ -27,11 +27,17 @@ __Мета:__ правильно під'єднати кнопку, читати 
 | Пін лише через кнопку до `5V`, більше нічого | натиснута: 1; відпущена: **будь-що** | пін «висить» |
 | Кнопка до `5V` + резистор 10 кОм до `GND` | відпущена: 0; натиснута: 1 | ✅ |
 
-<figure markdown="block" id="fig-button-pulldown">
+<figure markdown="block" id="fig-button-led">
 
-![Кнопка з підтяжкою до GND](../electronics/imgs/button-pulldown.svg){ width="400" }
+=== "Принципова схема"
 
-<figcaption>Кнопка між 5V і піном, резистор підтяжки (pull-down) 10 кОм до GND</figcaption>
+    ![Кнопка на D2 і світлодіод на D8](imgs/circuits/button-led-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Кнопка на D2 і світлодіод на D8](imgs/circuits/button-led-real.svg)
+
+<figcaption>Кнопка між 5V і D2, резистор pull-down 10 кОм до GND; світлодіод з резистором на D8 знадобиться в завданні 2</figcaption>
 
 </figure>
 

@@ -30,6 +30,20 @@ __Мета:__ навчитися рахувати в програмі (пауз�
 !!! warning "Увага"
     Номер пікселя (0…7) — не номер піна: усі вісім пікселів сидять на одному `D6`. Справжню довгу стрічку не підключай за цією схемою без розрахунку живлення: багато пікселів споживають великий струм. Тут працюємо лише в симуляторі.
 
+<figure markdown="block" id="fig-neopixel">
+
+=== "Принципова схема"
+
+    ![Смуга NeoPixel на D6](imgs/circuits/neopixel-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Смуга NeoPixel на D6](imgs/circuits/neopixel-real.svg)
+
+<figcaption>Смуга NeoPixel на 8 пікселів: 5V, GND і дані з D6 на DIN</figcaption>
+
+</figure>
+
 **Паспорт смуги** — готовий початок програми. Скопіюй один раз, усе нове пиши в `loop()`:
 
 ```cpp title="neopixel_base.ino"
@@ -182,6 +196,20 @@ for (int i = 0; i < 8; i++) {
 ## 5. На справжніх світлодіодах { #real-leds }
 
 Цикл працює і зі звичайними світлодіодами, тільки лічильник тепер — номер піна. Схема: 4 світлодіоди з резисторами 330 Ом на `D4`–`D7`.
+
+<figure markdown="block" id="fig-four-leds">
+
+=== "Принципова схема"
+
+    ![Чотири світлодіоди на D4–D7](imgs/circuits/four-leds-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Чотири світлодіоди на D4–D7](imgs/circuits/four-leds-real.svg)
+
+<figcaption>Чотири світлодіоди з резисторами на D4–D7 (на схемі 220 Ом; підійде й 330 Ом)</figcaption>
+
+</figure>
 
 ```cpp title="four_leds.ino"
 void setup() {

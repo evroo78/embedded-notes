@@ -35,11 +35,31 @@ __Мета:__ навчитися вимірювати напругу, струм
 
 ## 3. Як підключати прилад { #connection }
 
-<figure markdown="block" id="fig-meter-connection">
+<figure markdown="block" id="fig-voltmeter-parallel">
 
-![Підключення вольтметра і амперметра](imgs/multimeter-connection.svg){ width="640" }
+=== "Принципова схема"
 
-<figcaption>Вольтметр паралельно резистору (ліворуч), амперметр послідовно в розрив кола (праворуч)</figcaption>
+    ![Вольтметр паралельно резистору](imgs/circuits/voltmeter-parallel-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Вольтметр паралельно резистору](imgs/circuits/voltmeter-parallel-real.svg)
+
+<figcaption>Вольтметр підключено паралельно резистору: схему не розриваємо</figcaption>
+
+</figure>
+
+<figure markdown="block" id="fig-ohm-ammeter">
+
+=== "Принципова схема"
+
+    ![Амперметр послідовно](imgs/circuits/ohm-ammeter-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Амперметр послідовно](imgs/circuits/ohm-ammeter-real.svg)
+
+<figcaption>Амперметр у розриві кола: струм проходить крізь прилад. 9 В / 1 кОм = 9 мА</figcaption>
 
 </figure>
 

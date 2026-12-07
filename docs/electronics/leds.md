@@ -49,9 +49,15 @@ __Мета:__ правильно під'єднати світлодіод: зн�
 
 <figure markdown="block" id="fig-led-resistor">
 
-![Світлодіод з резистором](imgs/led-resistor.svg){ width="400" }
+=== "Принципова схема"
 
-<figcaption>Напруга джерела ділиться між резистором і світлодіодом</figcaption>
+    ![Світлодіод з резистором](imgs/circuits/led-resistor-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Світлодіод з резистором](imgs/circuits/led-resistor-real.svg)
+
+<figcaption>Батарейка 9 В, резистор 390 Ом і червоний світлодіод: напруга ділиться між резистором і світлодіодом</figcaption>
 
 </figure>
 

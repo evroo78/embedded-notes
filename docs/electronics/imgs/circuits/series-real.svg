@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45.2 -31.0 380.5 235.0" width="380.5" height="235" style="max-width: 571px; margin-inline: auto;" class="view-real"><style>.wire{fill:none;stroke:#1F3B63;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.view-real .wire{stroke-width:5}.flow,.slot{display:none}
+text{font-family:'Segoe UI',Roboto,Arial,sans-serif}</style><g><path class="wire" d="M30 60 L30 20 L100 20" style="stroke:#d93025"></path><path class="wire" d="M200 20 L280 20 L280 60" style="stroke:#e07b1a"></path><path class="wire" d="M280 160 L280 190 L90 190 L90 50 L72 50 L72 70" style="stroke:#222"></path></g><g><g class="part part-battery" data-id="B1" transform="translate(0 60) rotate(0)">
+        <path d="M18 18 C18 6 30 8 30 0" stroke="#d93025" stroke-width="5" fill="none" stroke-linecap="round"></path>
+        <path d="M42 16 C42 6 58 10 72 10" stroke="#222" stroke-width="5" fill="none" stroke-linecap="round"></path>
+        <rect x="11" y="14" width="14" height="10" rx="2" fill="#c9ced4" stroke="#6b7480" stroke-width="1.5"></rect>
+        <circle cx="42" cy="19" r="6" fill="#c9ced4" stroke="#6b7480" stroke-width="1.5"></circle>
+        <rect x="4" y="22" width="52" height="68" rx="5" fill="#2d3240"></rect>
+        <rect x="4" y="44" width="52" height="30" fill="#EE7E42"></rect>
+        <text x="30" y="65" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">9V</text>
+        <text x="11" y="38" font-size="13" font-weight="800" fill="#fff">+</text>
+        <text x="-8" y="60" text-anchor="end" font-size="15" font-weight="700" fill="#1f2a44">9 В</text></g><g class="part part-resistor" data-id="R1" transform="translate(100 0) rotate(0)">
+        <line x1="0" y1="20" x2="26" y2="20" stroke="#9aa1a8" stroke-width="3.5" stroke-linecap="round"></line><line x1="74" y1="20" x2="100" y2="20" stroke="#9aa1a8" stroke-width="3.5" stroke-linecap="round"></line>
+        <path d="M24 12 Q24 8 30 8 Q34 8 36 11 H64 Q66 8 70 8 Q76 8 76 12 V28 Q76 32 70 32 Q66 32 64 29 H36 Q34 32 30 32 Q24 32 24 28 Z" fill="#e7c89a" stroke="#b8925c" stroke-width="1.5"></path>
+        <rect id="c-R1-b0" x="31" y="8.5" width="5" height="23" fill="#7b3f00"></rect>
+        <rect id="c-R1-b1" x="41" y="11" width="5" height="18" fill="#111"></rect>
+        <rect id="c-R1-b2" x="50" y="11" width="5" height="18" fill="#d32f2f"></rect>
+        <rect x="63" y="8.5" width="4" height="23" fill="#c9a227"></rect>
+        <text x="50" y="-2" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2a44" id="c-R1-label" transform="rotate(0 50 -2)">R1</text></g><g class="part part-resistor" data-id="R2" transform="translate(300 60) rotate(90)">
+        <line x1="0" y1="20" x2="26" y2="20" stroke="#9aa1a8" stroke-width="3.5" stroke-linecap="round"></line><line x1="74" y1="20" x2="100" y2="20" stroke="#9aa1a8" stroke-width="3.5" stroke-linecap="round"></line>
+        <path d="M24 12 Q24 8 30 8 Q34 8 36 11 H64 Q66 8 70 8 Q76 8 76 12 V28 Q76 32 70 32 Q66 32 64 29 H36 Q34 32 30 32 Q24 32 24 28 Z" fill="#e7c89a" stroke="#b8925c" stroke-width="1.5"></path>
+        <rect id="c-R2-b0" x="31" y="8.5" width="5" height="23" fill="#d32f2f"></rect>
+        <rect id="c-R2-b1" x="41" y="11" width="5" height="18" fill="#111"></rect>
+        <rect id="c-R2-b2" x="50" y="11" width="5" height="18" fill="#d32f2f"></rect>
+        <rect x="63" y="8.5" width="4" height="23" fill="#c9a227"></rect>
+        <text x="50" y="-2" text-anchor="start" font-size="15" font-weight="700" fill="#1f2a44" id="c-R2-label" transform="rotate(-90 50 -2)">R2</text></g></g><g><path class="flow" data-net="plus" d="M30 60 L30 20 L100 20"></path><path class="flow" data-net="a" d="M200 20 L280 20 L280 60"></path><path class="flow" data-net="minus" d="M280 160 L280 190 L90 190 L90 50 L72 50 L72 70"></path></g></svg>

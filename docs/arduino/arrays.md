@@ -61,6 +61,20 @@ ledPins[1] = 9;   // now {7, 9, 5, 4}
 | `D4` | синій |
 | `D2` | зумер, `+` до піна |
 
+<figure markdown="block" id="fig-four-leds">
+
+=== "Принципова схема"
+
+    ![Чотири світлодіоди на D4–D7](imgs/circuits/four-leds-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Чотири світлодіоди на D4–D7](imgs/circuits/four-leds-real.svg)
+
+<figcaption>Світлодіоди «Меморі» на D7–D4 (зумер на D2 на схемі не показано)</figcaption>
+
+</figure>
+
 ```cpp title="leds_any_order.ino"
 #define LED_COUNT 4
 int ledPins[LED_COUNT] = {7, 5, 6, 4};

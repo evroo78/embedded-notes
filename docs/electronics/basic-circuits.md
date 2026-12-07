@@ -30,11 +30,31 @@ __Мета:__ читати прості принципові схеми, роз�
 
 ## 2. Послідовне і паралельне з'єднання { #series-parallel }
 
-<figure markdown="block" id="fig-series-parallel">
+<figure markdown="block" id="fig-series">
 
-![Послідовне і паралельне з'єднання](imgs/series-parallel.svg){ width="640" }
+=== "Принципова схема"
 
-<figcaption>Послідовне (ліворуч) і паралельне (праворуч) з'єднання двох резисторів</figcaption>
+    ![Послідовне з'єднання](imgs/circuits/series-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Послідовне з'єднання](imgs/circuits/series-real.svg)
+
+<figcaption>Послідовне з'єднання: струм однаковий, напруги додаються</figcaption>
+
+</figure>
+
+<figure markdown="block" id="fig-parallel">
+
+=== "Принципова схема"
+
+    ![Паралельне з'єднання](imgs/circuits/parallel-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Паралельне з'єднання](imgs/circuits/parallel-real.svg)
+
+<figcaption>Паралельне з'єднання: напруга однакова, струми додаються</figcaption>
 
 </figure>
 
@@ -72,11 +92,17 @@ __Мета:__ читати прості принципові схеми, роз�
 
 Дільник напруги (voltage divider) — два резистори послідовно. Вихідна напруга знімається з точки між ними і становить частину вхідної.
 
-<figure markdown="block" id="fig-voltage-divider">
+<figure markdown="block" id="fig-divider">
 
-![Дільник напруги](imgs/voltage-divider.svg){ width="380" }
+=== "Принципова схема"
 
-<figcaption>Дільник напруги: вихід знімається з нижнього резистора</figcaption>
+    ![Дільник напруги](imgs/circuits/divider-schematic.svg)
+
+=== "Як у Tinkercad"
+
+    ![Дільник напруги](imgs/circuits/divider-real.svg)
+
+<figcaption>Дільник напруги 1 кОм / 2 кОм від 9 В: на R2 припадає 9 · 2/3 = 6 В</figcaption>
 
 </figure>
 

@@ -1636,3 +1636,20 @@ dd {
     border-left: 1px solid color-mix(in srgb, var(--en-purple) 30%, transparent);
   }
 }
+
+/* inline code з підсвіткою (`#!c ...`): на світлому фоні потрібні темні кольори токенів */
+[data-md-color-scheme="default"] .md-typeset :not(pre) > code.highlight {
+  --md-code-fg-color: #42394F;
+  --md-code-hl-keyword-color: #7458A0;
+  --md-code-hl-string-color: #4D7653;
+  --md-code-hl-number-color: #BD713E;
+  --md-code-hl-constant-color: #AD7F28;
+  --md-code-hl-function-color: #417C9B;
+  --md-code-hl-special-color: #AD596C;
+  --md-code-hl-name-color: #42394F;
+  --md-code-hl-variable-color: #42394F;
+  --md-code-hl-operator-color: #5E5468;
+  --md-code-hl-punctuation-color: #77717F;
+  --md-code-hl-comment-color: #77717F;
+  --md-code-hl-generic-color: #5E5468;
+}

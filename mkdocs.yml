@@ -85,7 +85,8 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tabbed
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.inlinehilite
   - pymdownx.snippets:
       auto_append:
@@ -117,13 +118,24 @@ nav:
           - "0.1. CubeIDE + Git": roadmap/m0/0-1-cubeide-git-workflow.md
   - Основи електроніки:
       - Overview: electronics/index.md
+      - Струм, напруга, опір: electronics/voltage-current-resistance.md
+      - Мультиметр: electronics/multimeter.md
       - Як обійтися без пайки?: electronics/breadboard.md
-      - Основи електричних кіл: electronics/basic-circuits.md
+      - Схеми та закони Кірхгофа: electronics/basic-circuits.md
       - Світлодіоди: electronics/leds.md
+      - Кнопка, потенціометр, фоторезистор: electronics/inputs.md
   - Arduino:
       - Overview: arduino/index.md
       - Arduino UNO та її піни: arduino/theory-arduino-uno.md
       - Перша програма Arduino: arduino/arduino-hello-world.md
+      - Два світлодіоди: arduino/led-blink.md
+      - Потенціометр і analogRead: arduino/analog-input.md
+      - Світлофор: arduino/traffic-light.md
+      - Кнопка: arduino/button.md
+      - Числа і цикли: arduino/loops.md
+      - Масиви: arduino/arrays.md
+      - Семисегментний індикатор: arduino/seven-segment.md
+      - millis() без delay: arduino/millis.md
   - STM32:
       - Overview: stm32/index.md
       - stm32/STM32Cube.md

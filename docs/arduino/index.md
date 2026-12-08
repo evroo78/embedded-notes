@@ -16,15 +16,22 @@ icon: material/integrated-circuit-chip
 !!! info Перед початком
     Перед виконанням лабораторних робіт рекомендується ознайомитися з:
     - [Cтруктура Arduino Uno. Її входи/виходи](theory-arduino-uno.md)
-    - [Arduino IDE](arduino-ide.md)
+    - [Arduino IDE](arduino-hello-world.md#arduino-ide)
 
-## Рекомендований порядок вивчення:
-- [Перший запуск Arduino](arduino-hello-world.md)
-- [Миготіння світлодіодом](led-blink.md)
-- [Світлофор](traffic-light.md)
-- Кнопка як вхідний сигнал
-- Аналогові датчики
-- PWM керування яскравістю
+## Рекомендований порядок вивчення
+
+1. [Плата Arduino Uno та її піни](theory-arduino-uno.md)
+2. [Перша програма (Blink)](arduino-hello-world.md)
+3. [Два світлодіоди: `#define` і змінні](led-blink.md)
+4. [Потенціометр, `analogRead` і `if/else`](analog-input.md)
+5. [Світлофор за циклограмою](traffic-light.md)
+6. [Кнопка: підтяжка, `digitalRead` і натискання](button.md)
+7. [Числа і цикл `for`](loops.md)
+8. [Масиви і послідовність «Меморі»](arrays.md)
+9. [Семисегментний індикатор і функції](seven-segment.md)
+10. [`millis()`: дії без `delay`](millis.md)
+
+Перед цим розділом варто пройти [Основи електроніки](../electronics/index.md). Усі вправи можна виконати в безкоштовному симуляторі [Tinkercad Circuits](https://www.tinkercad.com/circuits), без плати.
 
 ---
 

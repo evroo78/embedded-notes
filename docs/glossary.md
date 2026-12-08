@@ -10,6 +10,23 @@ icon: material/book-alphabet
     - Абревіатуру — у файл `includes/abbreviations.md` (рядок `*[ABC]: Full name — пояснення`): вона автоматично отримає підказку на всіх сторінках.
     - Пояснення — сюди, в алфавітному порядку, у розділ своєї теми.
 
+## Електроніка
+
+AC / DC (Alternating / Direct Current)
+:   Змінний / постійний струм. Електроніка працює на DC, у розетці AC. Див. [Струм, напруга, опір](electronics/voltage-current-resistance.md#dc-ac).
+
+KCL / KVL (Kirchhoff's Current / Voltage Law)
+:   Перший і другий закони Кірхгофа: сума струмів у вузлі та сума напруг у контурі. Див. [Схеми та закони Кірхгофа](electronics/basic-circuits.md#kcl).
+
+LDR (Light-Dependent Resistor)
+:   Фоторезистор: опір зменшується, коли світла більше.
+
+Pull-up / Pull-down
+:   Резистор підтяжки входу до живлення / до землі, щоб пін не «висів». Див. [Кнопка](arduino/button.md).
+
+Дільник напруги (voltage divider)
+:   Два резистори послідовно; вихід — частина вхідної напруги: $U_{вих} = U_{вх} \cdot R_2 / (R_1 + R_2)$.
+
 ## Мікроконтролери та периферія
 
 ADC (Analog-to-Digital Converter)

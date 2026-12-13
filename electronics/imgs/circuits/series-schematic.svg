@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45.2 -30.0 380.5 234.0" width="380.5" height="234" style="max-width: 571px; margin-inline: auto;"><style>.wire{fill:none;stroke:#1F3B63;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.view-real .wire{stroke-width:5}.flow,.slot{display:none}
+text{font-family:'Segoe UI',Roboto,Arial,sans-serif}</style><g><path class="wire" d="M30 60 L30 20 L100 20"></path><path class="wire" d="M200 20 L280 20 L280 60"></path><path class="wire" d="M280 160 L280 190 L30 190 L30 150"></path></g><g><g class="part part-battery" data-id="B1" transform="translate(0 60) rotate(0)">
+        <line x1="30" y1="0" x2="30" y2="38" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line><line x1="30" y1="52" x2="30" y2="90" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line>
+        <line x1="8" y1="38" x2="52" y2="38" stroke="#1f2a44" stroke-width="4" stroke-linecap="round"></line>
+        <line x1="18" y1="52" x2="42" y2="52" stroke="#1f2a44" stroke-width="7" stroke-linecap="round"></line>
+        <text x="62" y="30" text-anchor="start" font-size="18" font-weight="700" fill="#1f2a44">+</text>
+        <text x="-8" y="50" text-anchor="end" font-size="15" font-weight="700" fill="#1f2a44">9 В</text></g><g class="part part-resistor" data-id="R1" transform="translate(100 0) rotate(0)">
+        <line x1="0" y1="20" x2="26" y2="20" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line><line x1="74" y1="20" x2="100" y2="20" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line>
+        <rect x="26" y="10" width="48" height="20" rx="3" fill="#fff" stroke="#1f2a44" stroke-width="3"></rect>
+        <text x="50" y="-2" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2a44" id="c-R1-label" transform="rotate(0 50 -2)">R1</text></g><g class="part part-resistor" data-id="R2" transform="translate(300 60) rotate(90)">
+        <line x1="0" y1="20" x2="26" y2="20" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line><line x1="74" y1="20" x2="100" y2="20" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line>
+        <rect x="26" y="10" width="48" height="20" rx="3" fill="#fff" stroke="#1f2a44" stroke-width="3"></rect>
+        <text x="50" y="-2" text-anchor="start" font-size="15" font-weight="700" fill="#1f2a44" id="c-R2-label" transform="rotate(-90 50 -2)">R2</text></g></g><g><path class="flow" data-net="plus" d="M30 60 L30 20 L100 20"></path><path class="flow" data-net="a" d="M200 20 L280 20 L280 60"></path><path class="flow" data-net="minus" d="M280 160 L280 190 L30 190 L30 150"></path></g></svg>

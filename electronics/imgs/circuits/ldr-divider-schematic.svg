@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45.2 6.0 529.2 288.0" width="529.2" height="288" style="max-width: 794px; margin-inline: auto;"><style>.wire{fill:none;stroke:#1F3B63;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.view-real .wire{stroke-width:5}.flow,.slot{display:none}
+text{font-family:'Segoe UI',Roboto,Arial,sans-serif}</style><g><path class="wire" d="M30 90 L30 20 L200 20 L200 20"></path><path class="wire" d="M200 120 L200 120 L200 150"></path><path class="wire" d="M200 150 L200 140 L330 140 L330 210 L350 210"></path><path class="wire" d="M200 250 L200 280 L470 280 L470 210 L450 210"></path><path class="wire" d="M450 210 L470 210 L470 280 L30 280 L30 180"></path><circle cx="200" cy="150" r="5" fill="#1f2a44"></circle><circle cx="450" cy="210" r="5" fill="#1f2a44"></circle></g><g><g class="part part-battery" data-id="B1" transform="translate(0 90) rotate(0)">
+        <line x1="30" y1="0" x2="30" y2="38" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line><line x1="30" y1="52" x2="30" y2="90" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line>
+        <line x1="8" y1="38" x2="52" y2="38" stroke="#1f2a44" stroke-width="4" stroke-linecap="round"></line>
+        <line x1="18" y1="52" x2="42" y2="52" stroke="#1f2a44" stroke-width="7" stroke-linecap="round"></line>
+        <text x="62" y="30" text-anchor="start" font-size="18" font-weight="700" fill="#1f2a44">+</text>
+        <text x="-8" y="50" text-anchor="end" font-size="15" font-weight="700" fill="#1f2a44">9 В</text></g><g class="part part-ldr" data-id="L1" transform="translate(220 20) rotate(90)"><line x1="0" y1="20" x2="26" y2="20" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line><line x1="74" y1="20" x2="100" y2="20" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line>
+        <rect x="26" y="10" width="48" height="20" fill="#fff" stroke="#1f2a44" stroke-width="3"></rect>
+        <path d="M30 -14 L42 2 M36 2 L42 2 L42 -4 M46 -18 L58 -2 M52 -2 L58 -2 L58 -8" stroke="#1f2a44" stroke-width="2.5" fill="none"></path>
+        </g><g class="part part-resistor" data-id="R1" transform="translate(220 150) rotate(90)">
+        <line x1="0" y1="20" x2="26" y2="20" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line><line x1="74" y1="20" x2="100" y2="20" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line>
+        <rect x="26" y="10" width="48" height="20" rx="3" fill="#fff" stroke="#1f2a44" stroke-width="3"></rect>
+        <text x="50" y="-2" text-anchor="start" font-size="15" font-weight="700" fill="#1f2a44" id="c-R1-label" transform="rotate(-90 50 -2)">10 кОм</text></g><g class="part part-multimeter" data-id="M1" transform="translate(350 185) rotate(0)">
+        <line x1="0" y1="25" x2="32" y2="25" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line><line x1="68" y1="25" x2="100" y2="25" stroke="#1f2a44" stroke-width="3" stroke-linecap="round"></line>
+        <circle cx="50" cy="25" r="18" fill="#fff" stroke="#1f2a44" stroke-width="3"></circle>
+        <text x="50" y="32" text-anchor="middle" font-size="20" font-weight="800" fill="#1f2a44">V</text>
+        <text id="c-M1-disp" x="50" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2a44"></text></g></g><g><path class="flow" data-net="plus" d="M30 90 L30 20 L200 20 L200 20"></path><path class="flow" data-net="out" d="M200 120 L200 120 L200 150"></path><path class="flow" data-net="out" d="M200 150 L200 140 L330 140 L330 210 L350 210"></path><path class="flow" data-net="minus" d="M200 250 L200 280 L470 280 L470 210 L450 210"></path><path class="flow" data-net="minus" d="M450 210 L470 210 L470 280 L30 280 L30 180"></path></g></svg>

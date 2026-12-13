@@ -1,0 +1,1655 @@
+/* =====================================================================
+   Electronics Notes — Soft Tech / Pastel Engineering
+   Theme: MkDocs Material, palette "custom" (see mkdocs.yml)
+   ===================================================================== */
+
+/* ====== 1. Кольори теми ====== */
+:root {
+  --en-purple: #8D72B8;
+  --en-purple-text: #7458A0;      /* #8D72B8 has 4.0:1 on white, too low for link text */
+  --en-purple-surface: #F1EBF8;
+  --en-orange: #E99A62;
+  --en-surface: #FFFFFF;
+  --en-line: #E8E2ED;
+  --en-text: #42394F;
+  --en-muted: #77717F;
+  --en-code-bg: #292631;
+  --en-code-line: #514A5C;
+  --en-inline-code-bg: #EFEAF5;
+  --en-inline-code-fg: #4E3F66;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #F5F3F8;
+  --md-default-fg-color: #42394F;
+  --md-default-fg-color--light: #77717F;
+  --md-default-fg-color--lighter: rgba(66, 57, 79, 0.32);
+  --md-default-fg-color--lightest: #E8E2ED;
+  --md-typeset-color: #42394F;
+  --md-typeset-a-color: var(--en-purple-text);
+  --md-primary-fg-color: #8D72B8;
+  --md-primary-fg-color--light: #A48DC8;
+  --md-primary-fg-color--dark: #7458A0;
+  --md-primary-bg-color: #FFFFFF;
+  --md-accent-fg-color: #5E4589;
+  --md-accent-fg-color--transparent: rgba(141, 114, 184, 0.12);
+  --md-footer-bg-color: #3B3446;
+  --md-footer-bg-color--dark: #322C3C;
+}
+
+[data-md-color-scheme="slate"] {
+  --en-purple: #B29AD8;
+  --en-purple-text: #C1ABE2;
+  --en-purple-surface: #42394F;
+  --en-orange: #F0AC78;
+  --en-surface: #34313D;
+  --en-line: #514A5C;
+  --en-text: #F0ECF5;
+  --en-muted: #B5ADBF;
+  --en-code-bg: #24212B;
+  --en-inline-code-bg: #42394F;
+  --en-inline-code-fg: #F0ECF5;
+
+  --md-default-bg-color: #292631;
+  --md-default-fg-color: #F0ECF5;
+  --md-default-fg-color--light: #B5ADBF;
+  --md-default-fg-color--lighter: rgba(240, 236, 245, 0.32);
+  --md-default-fg-color--lightest: #514A5C;
+  --md-typeset-color: #F0ECF5;
+  --md-typeset-a-color: var(--en-purple-text);
+  --md-primary-fg-color: #B29AD8;
+  --md-primary-fg-color--light: #C6AFE5;
+  --md-primary-fg-color--dark: #8D72B8;
+  --md-primary-bg-color: #292631;
+  --md-accent-fg-color: #D8C8F0;
+  --md-accent-fg-color--transparent: rgba(178, 154, 216, 0.14);
+  --md-footer-bg-color: #221F28;
+  --md-footer-bg-color--dark: #1C1A21;
+}
+
+/* ====== 2. Шапка, бренд, вкладки ====== */
+.md-header,
+.md-tabs {
+  background-color: var(--en-surface);
+  color: var(--en-text);
+}
+
+.md-header {
+  box-shadow: none;
+  border-bottom: 1px solid var(--en-line);
+}
+
+.md-header[data-md-state="shadow"],
+.md-header--shadow {
+  box-shadow: 0 1px 0 var(--en-line);
+}
+
+.md-tabs {
+  border-bottom: 1px solid var(--en-line);
+}
+
+.md-header__button.md-logo {
+  color: var(--en-purple);
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 18px;
+  width: 18px;
+}
+
+.md-header__title {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.md-tabs__link {
+  opacity: 1;
+  color: var(--en-muted);
+  font-size: 13.5px;
+  transition: color 120ms ease;
+}
+
+.md-tabs__link:hover {
+  color: var(--en-text);
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: var(--en-purple-text);
+  font-weight: 600;
+}
+
+/* пошук: помітний через межу, але не яскравий */
+@media screen and (min-width: 60em) {
+  .md-search__form {
+    background-color: var(--md-default-bg-color);
+    border: 1px solid var(--en-line);
+    border-radius: 6px;
+  }
+  .md-search__form:hover {
+    background-color: var(--md-default-bg-color);
+    border-color: var(--en-purple);
+  }
+  .md-search__input,
+  .md-search__input::placeholder,
+  .md-search__icon {
+    color: var(--en-muted);
+  }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+    border-color: var(--en-purple);
+  }
+}
+
+/* мобільне меню: заголовок шухляди без суцільної заливки */
+.md-nav--primary .md-nav__title[for="__drawer"] {
+  background-color: var(--en-surface);
+  color: var(--en-text);
+  border-bottom: 1px solid var(--en-line);
+}
+
+.md-nav--primary .md-nav__title[for="__drawer"] .md-logo {
+  color: var(--en-purple);
+}
+
+/* ====== 3. Бокова навігація ====== */
+.md-nav {
+  font-size: 13.5px;
+}
+
+.md-nav--primary .md-nav__link {
+  margin-top: 0.3em;
+  padding: 3px 8px;
+  border-radius: 5px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.md-nav--primary .md-nav__link:hover {
+  background-color: var(--md-accent-fg-color--transparent);
+  color: var(--en-text);
+}
+
+.md-nav--primary .md-nav__link--active,
+.md-nav--primary .md-nav__link--active:hover {
+  background-color: var(--en-purple-surface);
+  color: var(--en-purple-text);
+  box-shadow: inset 2px 0 0 var(--en-purple);
+  font-weight: 600;
+}
+
+.md-nav--secondary .md-nav__link--active {
+  color: var(--en-purple-text);
+}
+
+.md-nav__title {
+  color: var(--en-muted);
+  font-weight: 600;
+}
+
+/* ====== 3a. Макет: темна шапка, панелі «Меню» і «На сторінці» ====== */
+:root {
+  --en-header-bg: #34313D;
+  --en-header-fg: #F5F3F8;
+  --en-menu-bg: #F1EBF8;
+  --en-menu-active: #E2D6F0;
+  --en-menu-title: #7458A0;
+  --en-toc-bg: #E7F1F6;
+  --en-toc-title: #3E7491;
+  --en-toc-link: #3A6A84;
+}
+
+[data-md-color-scheme="slate"] {
+  --en-header-bg: #1E1C24;
+  --en-header-fg: #F0ECF5;
+  --en-menu-bg: #34313D;
+  --en-menu-active: #4A4159;
+  --en-menu-title: #C1ABE2;
+  --en-toc-bg: #2E3842;
+  --en-toc-title: #9DD0E3;
+  --en-toc-link: #CFE6EF;
+}
+
+/* темна заокруглена шапка */
+.md-header {
+  background-color: var(--md-default-bg-color);
+  border-bottom: none;
+  box-shadow: none;
+  padding-top: 8px;
+}
+
+.md-header--shadow {
+  box-shadow: none;
+}
+
+.md-header__inner {
+  background-color: var(--en-header-bg);
+  color: var(--en-header-fg);
+  border-radius: 10px;
+  padding: 2px 6px;
+}
+
+.md-header__button.md-logo {
+  color: #C6AFE5;
+}
+
+.md-header__source {
+  display: none;
+}
+
+@media screen and (min-width: 60em) {
+  .md-search__form,
+  .md-search__form:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .md-search__input,
+  .md-search__input::placeholder,
+  .md-search__icon {
+    color: #D9D2E3;
+  }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+    background-color: var(--en-surface);
+  }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__input {
+    color: var(--en-text);
+  }
+}
+
+@media screen and (max-width: 76.2344em) {
+  .md-header {
+    padding: 6px 6px 0;
+  }
+}
+
+/* хлібні крихти (navigation.path) */
+.md-path {
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+
+.md-path__link {
+  color: var(--en-purple-text);
+}
+
+.md-path__item:not(:first-child)::before {
+  background-color: var(--en-purple);
+}
+
+@media screen and (min-width: 76.25em) {
+  /* ліва панель «Меню» */
+  .md-sidebar--primary .md-sidebar__scrollwrap,
+  .md-sidebar--secondary .md-sidebar__scrollwrap {
+    border-radius: 10px;
+    padding: 10px 8px 12px;
+    margin: 0 4px;
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    background-color: var(--en-menu-bg);
+  }
+
+  .md-nav--primary > .md-nav__title,
+  .md-nav--primary > .md-nav__title[for="__drawer"] {
+    display: block;
+    height: auto;
+    padding: 4px 10px 8px;
+    margin: 0;
+    font-size: 0;
+    background: transparent;
+    box-shadow: none;
+    border-bottom: none;
+    position: static;
+  }
+
+  .md-nav--primary > .md-nav__title .md-nav__button.md-logo {
+    display: none;
+  }
+
+  .md-nav--primary > .md-nav__title::after {
+    content: "Меню";
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--en-menu-title);
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item {
+    padding: 0;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item > a.md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container {
+    font-size: 15px;
+    margin: 2px 0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--en-text);
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container > .md-nav__link {
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item > a.md-nav__link:hover,
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container:hover {
+    background-color: color-mix(in srgb, var(--en-menu-active) 60%, transparent);
+  }
+
+  .md-nav--primary > .md-nav__list .md-nav__link > svg {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    fill: currentColor;
+    color: var(--en-menu-title);
+  }
+
+  .md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav__container,
+  .md-nav--primary > .md-nav__list > .md-nav__item > a.md-nav__link--active,
+  .md-nav--primary > .md-nav__list > .md-nav__item > a.md-nav__link--active:hover {
+    background-color: var(--en-menu-active);
+    color: var(--en-purple-text);
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  .md-nav--primary .md-nav[data-md-level="1"] {
+    margin: 2px 0 6px 18px;
+    padding-left: 8px;
+    border-left: 1px solid color-mix(in srgb, var(--en-purple) 30%, transparent);
+  }
+
+  .md-nav--primary .md-nav[data-md-level="1"] .md-nav__link--active,
+  .md-nav--primary .md-nav[data-md-level="1"] .md-nav__link--active:hover {
+    background-color: var(--en-menu-active);
+    box-shadow: none;
+  }
+
+  /* права панель «На сторінці» */
+  .md-sidebar--secondary .md-sidebar__scrollwrap {
+    background-color: var(--en-toc-bg);
+  }
+
+  .md-nav--secondary > .md-nav__title {
+    font-size: 0;
+    padding: 4px 10px 8px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .md-nav--secondary > .md-nav__title::after {
+    content: "На сторінці";
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--en-toc-title);
+  }
+
+  .md-nav--secondary .md-nav__link {
+    color: var(--en-toc-link);
+    font-size: 14px;
+    padding: 0 10px;
+  }
+
+  .md-nav--secondary .md-nav__link:hover,
+  .md-nav--secondary .md-nav__link--active {
+    color: var(--en-toc-title);
+    font-weight: 600;
+  }
+
+  /* стаття без рамки, як на макеті */
+  .md-content__inner {
+    border-color: transparent;
+    border-radius: 10px;
+  }
+}
+
+/* ====== 3b. Верхнє меню розділів у темній шапці (navigation.tabs) ====== */
+.md-tabs {
+  background-color: var(--md-default-bg-color);
+  border-bottom: none;
+  color: var(--en-header-fg);
+}
+
+.md-tabs > .md-grid {
+  background-color: var(--en-header-bg);
+  border-radius: 0 0 10px 10px;
+  padding: 0 6px;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-header__inner {
+    border-radius: 10px 10px 0 0;
+  }
+  .md-header--shadow .md-header__inner {
+    border-radius: 10px 10px 0 0;
+  }
+}
+
+.md-tabs__list {
+  margin-left: 0;
+}
+
+.md-tabs__link {
+  color: rgba(245, 243, 248, 0.72);
+  font-size: 14px;
+  margin-top: 0.55rem;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link:focus {
+  color: #FFFFFF;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: #C6AFE5;
+  font-weight: 600;
+}
+
+.md-tabs__item--active {
+  box-shadow: inset 0 -2px 0 #B29AD8;
+}
+
+@media screen and (min-width: 76.25em) {
+  /* ліва панель = підменю поточного розділу */
+  .md-nav--lifted > .md-nav__title,
+  .md-nav--lifted > .md-nav__title[for="__drawer"] {
+    display: none;
+  }
+
+  /* назва розділу як підпис панелі */
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__container,
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__container:hover {
+    background: transparent;
+    padding: 4px 10px 6px;
+    margin: 0;
+  }
+
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__container > a.md-nav__link {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--en-menu-title);
+  }
+
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__container svg {
+    width: 15px;
+    height: 15px;
+    margin-right: 6px;
+  }
+
+  .md-nav--lifted .md-nav[data-md-level="1"] {
+    margin: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__link {
+    font-size: 15px;
+    padding: 6px 10px;
+    margin: 2px 0;
+    border-radius: 8px;
+    color: var(--en-text);
+  }
+
+  .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__link:hover {
+    background-color: color-mix(in srgb, var(--en-menu-active) 60%, transparent);
+  }
+
+  .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__link--active,
+  .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__link--active:hover {
+    background-color: var(--en-menu-active);
+    color: var(--en-purple-text);
+    font-weight: 600;
+  }
+}
+
+/* ====== 4. Стаття ====== */
+.md-main__inner {
+  margin-top: 12px;
+}
+
+.md-content__inner {
+  background: var(--en-surface);
+  border: 1px solid var(--en-line);
+  border-radius: 7px;
+  padding: 20px 28px 24px;
+  margin: 0 0 24px 12px;
+}
+
+.md-content__inner::before {
+  display: none;
+}
+
+.md-typeset {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--en-text);
+}
+
+.md-typeset h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--en-text);
+  margin: 0 0 14px;
+}
+
+.md-typeset h2 {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin: 28px 0 10px;
+}
+
+.md-typeset h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 22px 0 8px;
+}
+
+.md-typeset h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 18px 0 6px;
+}
+
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol {
+  margin-top: 0.55em;
+  margin-bottom: 0.55em;
+}
+
+.md-typeset li {
+  margin-bottom: 0.25em;
+}
+
+.md-typeset hr {
+  border-bottom-color: var(--en-line);
+}
+
+/* посилання */
+.md-typeset a {
+  color: var(--en-purple-text);
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.md-typeset a:hover {
+  color: var(--md-accent-fg-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* видимий фокус з клавіатури */
+:focus-visible,
+.md-typeset a:focus-visible,
+.md-nav__link:focus-visible,
+.md-tabs__link:focus-visible {
+  outline: 2px solid var(--en-purple);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ====== 5. Код ====== */
+/* блоки коду темні в обох темах */
+.md-typeset .highlight,
+.md-typeset pre {
+  --md-code-bg-color: var(--en-code-bg);
+  --md-code-fg-color: #F0ECF5;
+  --md-code-hl-color: rgba(178, 154, 216, 0.18);
+  --md-code-hl-color--light: rgba(178, 154, 216, 0.1);
+  --md-code-hl-keyword-color: #C6AFE5;
+  --md-code-hl-string-color: #A9D1AC;
+  --md-code-hl-number-color: #F0AC78;
+  --md-code-hl-constant-color: #F0C96F;
+  --md-code-hl-function-color: #9DD0E3;
+  --md-code-hl-special-color: #E9A6B2;
+  --md-code-hl-name-color: #F0ECF5;
+  --md-code-hl-variable-color: #F0ECF5;
+  --md-code-hl-operator-color: #D9D2E3;
+  --md-code-hl-punctuation-color: #B5ADBF;
+  --md-code-hl-comment-color: #B5ADBF;
+  --md-code-hl-generic-color: #C1B6DC;
+}
+
+.md-typeset pre {
+  margin: 10px 0;
+}
+
+.md-typeset pre > code {
+  font-size: 13.5px;
+  line-height: 1.55;
+  border: 1px solid var(--en-code-line);
+  border-radius: 7px;
+  padding: 10px 14px;
+}
+
+.md-typeset pre {
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+.md-typeset .highlight .c,
+.md-typeset .highlight .c1,
+.md-typeset .highlight .cm,
+.md-typeset .highlight .cs {
+  font-style: italic;
+}
+
+.md-typeset pre .md-clipboard,
+.md-typeset pre .md-code__button {
+  color: #B5ADBF;
+  opacity: 0.7;
+}
+
+.md-typeset pre .md-clipboard:hover,
+.md-typeset pre .md-code__button:hover {
+  color: #F0ECF5;
+  opacity: 1;
+}
+
+.md-typeset .highlight .filename {
+  background-color: #34313D;
+  color: #F0ECF5;
+  font-size: 12.5px;
+  border-radius: 7px 7px 0 0;
+}
+
+/* inline code: делікатний, не масивний */
+.md-typeset :not(pre) > code {
+  background-color: var(--en-inline-code-bg);
+  color: var(--en-inline-code-fg);
+  font-size: 0.86em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  box-shadow: none;
+  word-break: break-word;
+}
+
+.md-typeset a > code {
+  color: var(--en-purple-text);
+}
+
+/* ====== 6. Admonitions: спільна компактна геометрія ====== */
+.md-typeset .admonition,
+.md-typeset details {
+  /* типовий набір кольорів (note) для типів, яких немає в специфікації */
+  --adm-bg: #F0EFF6;
+  --adm-border: #8E84A8;
+  --adm-icon: #776B96;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--adm-text);
+  background-color: var(--adm-bg);
+  border: 1px solid color-mix(in srgb, var(--adm-border) 22%, transparent);
+  border-left: 3px solid var(--adm-border);
+  border-radius: 6px;
+  box-shadow: none;
+  padding: 9px 12px;
+  margin: 10px 0;
+  overflow: visible;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition,
+[data-md-color-scheme="slate"] .md-typeset details {
+  --adm-bg: #3D3949;
+  --adm-border: #A49ABF;
+  --adm-icon: #C1B6DC;
+  --adm-title: #F0ECF5;
+  --adm-text: #F0ECF5;
+}
+
+.md-typeset .admonition:focus-within,
+.md-typeset details:focus-within {
+  box-shadow: none;
+}
+
+.md-typeset .admonition + .admonition,
+.md-typeset .admonition + details,
+.md-typeset details + .admonition,
+.md-typeset details + details {
+  margin-top: 11px;
+}
+
+/* заголовок */
+.md-typeset .admonition[class] > .admonition-title,
+.md-typeset details[class] > summary {
+  position: relative;
+  margin: 0 0 4px;
+  padding: 0 0 0 23px;
+  min-height: 0;
+  background-color: transparent;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--adm-title);
+}
+
+.md-typeset details[class]:not([open]) > summary {
+  margin-bottom: 0;
+}
+
+.md-typeset details[class] > summary {
+  padding-right: 22px;
+  cursor: pointer;
+}
+
+/* семантична іконка типу */
+.md-typeset .admonition[class] > .admonition-title::before,
+.md-typeset details[class] > summary::before {
+  left: 0;
+  top: 1.5px;
+  width: 15px;
+  height: 15px;
+  background-color: var(--adm-icon);
+}
+
+.md-typeset .admonition.danger[class] > .admonition-title::before,
+.md-typeset details.danger[class] > summary::before {
+  width: 16px;
+  height: 16px;
+  top: 1px;
+}
+
+/* маркер розкриття details: окремо праворуч, іконку типу не замінює */
+.md-typeset details[class] > summary::after {
+  right: 0;
+  top: 1.5px;
+  width: 15px;
+  height: 15px;
+  background-color: var(--adm-icon);
+  opacity: 0.7;
+}
+
+.md-typeset details > summary:hover::after {
+  opacity: 1;
+}
+
+.md-typeset details > summary:focus-visible {
+  outline: 2px solid var(--en-purple);
+  outline-offset: 2px;
+}
+
+/* тіло блоку */
+.md-typeset .admonition > :not(.admonition-title),
+.md-typeset details > :not(summary) {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+html .md-typeset .admonition[class] > :last-child,
+html .md-typeset details[class] > :last-child {
+  margin-bottom: 0;
+}
+
+html .md-typeset details[class]:not([open]) {
+  padding-bottom: 9px;
+}
+
+.md-typeset .admonition > .admonition-title + *,
+.md-typeset details > summary + * {
+  margin-top: 0;
+}
+
+.md-typeset .admonition ul,
+.md-typeset .admonition ol,
+.md-typeset details ul,
+.md-typeset details ol {
+  margin-top: 3px;
+  margin-bottom: 3px;
+}
+
+.md-typeset .admonition li,
+.md-typeset details li {
+  margin-bottom: 2.5px;
+}
+
+.md-typeset .admonition li > p,
+.md-typeset details li > p {
+  margin: 0;
+}
+
+.md-typeset .admonition li:last-child,
+.md-typeset details li:last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset .admonition.abstract li,
+.md-typeset details.abstract li {
+  line-height: 1.4;
+}
+
+.md-typeset .admonition.success li,
+.md-typeset details.success li {
+  margin-bottom: 3.5px;
+}
+
+/* код у блоці: власна темна панель, відступ від тексту 7 px */
+.md-typeset .admonition pre,
+.md-typeset details pre,
+.md-typeset .admonition .highlight,
+.md-typeset details .highlight {
+  margin-top: 7px;
+  margin-bottom: 7px;
+}
+
+.md-typeset .admonition :not(pre) > code,
+.md-typeset details :not(pre) > code {
+  background-color: color-mix(in srgb, var(--adm-border) 16%, transparent);
+  color: inherit;
+}
+
+.md-typeset .admonition a,
+.md-typeset details a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 2px;
+}
+
+/* ====== 7. Admonitions: кольори за типами (світла / темна) ====== */
+.md-typeset .admonition.abstract,
+.md-typeset details.abstract,
+.md-typeset .admonition.summary,
+.md-typeset details.summary,
+.md-typeset .admonition.tldr,
+.md-typeset details.tldr {
+  --adm-bg: #F1EBF8;
+  --adm-border: #9678BE;
+  --adm-icon: #8060A8;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.abstract,
+[data-md-color-scheme="slate"] .md-typeset details.abstract,
+[data-md-color-scheme="slate"] .md-typeset .admonition.summary,
+[data-md-color-scheme="slate"] .md-typeset details.summary,
+[data-md-color-scheme="slate"] .md-typeset .admonition.tldr,
+[data-md-color-scheme="slate"] .md-typeset details.tldr {
+  --adm-bg: #42394F;
+  --adm-border: #A78BCF;
+  --adm-icon: #C6AFE5;
+  --adm-title: #F0ECF5;
+  --adm-text: #F0ECF5;
+}
+
+.md-typeset .admonition.info,
+.md-typeset details.info,
+.md-typeset .admonition.todo,
+.md-typeset details.todo {
+  --adm-bg: #DCECF4;
+  --adm-border: #528EAE;
+  --adm-icon: #417C9B;
+  --adm-title: #354B59;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.info,
+[data-md-color-scheme="slate"] .md-typeset details.info,
+[data-md-color-scheme="slate"] .md-typeset .admonition.todo,
+[data-md-color-scheme="slate"] .md-typeset details.todo {
+  --adm-bg: #354B59;
+  --adm-border: #78B5D0;
+  --adm-icon: #9DD0E3;
+  --adm-title: #EAF4F8;
+  --adm-text: #EAF4F8;
+}
+
+.md-typeset .admonition.note,
+.md-typeset details.note {
+  --adm-bg: #F0EFF6;
+  --adm-border: #8E84A8;
+  --adm-icon: #776B96;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.note,
+[data-md-color-scheme="slate"] .md-typeset details.note {
+  --adm-bg: #3D3949;
+  --adm-border: #A49ABF;
+  --adm-icon: #C1B6DC;
+  --adm-title: #F0ECF5;
+  --adm-text: #F0ECF5;
+}
+
+.md-typeset .admonition.tip,
+.md-typeset details.tip,
+.md-typeset .admonition.hint,
+.md-typeset details.hint,
+.md-typeset .admonition.important,
+.md-typeset details.important {
+  --adm-bg: #FFF2E8;
+  --adm-border: #DB915B;
+  --adm-icon: #BD713E;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.tip,
+[data-md-color-scheme="slate"] .md-typeset details.tip,
+[data-md-color-scheme="slate"] .md-typeset .admonition.hint,
+[data-md-color-scheme="slate"] .md-typeset details.hint,
+[data-md-color-scheme="slate"] .md-typeset .admonition.important,
+[data-md-color-scheme="slate"] .md-typeset details.important {
+  --adm-bg: #493A32;
+  --adm-border: #E4A16D;
+  --adm-icon: #F0B888;
+  --adm-title: #F8EEE7;
+  --adm-text: #F8EEE7;
+}
+
+.md-typeset .admonition.example,
+.md-typeset details.example {
+  --adm-bg: #FDF3E9;
+  --adm-border: #D9A16C;
+  --adm-icon: #B77D48;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.example,
+[data-md-color-scheme="slate"] .md-typeset details.example {
+  --adm-bg: #493D32;
+  --adm-border: #D9A16C;
+  --adm-icon: #E8B887;
+  --adm-title: #F8EEE7;
+  --adm-text: #F8EEE7;
+}
+
+.md-typeset .admonition.warning,
+.md-typeset details.warning,
+.md-typeset .admonition.caution,
+.md-typeset details.caution,
+.md-typeset .admonition.attention,
+.md-typeset details.attention {
+  --adm-bg: #FBF1DF;
+  --adm-border: #D7A64F;
+  --adm-icon: #AD7F28;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.warning,
+[data-md-color-scheme="slate"] .md-typeset details.warning,
+[data-md-color-scheme="slate"] .md-typeset .admonition.caution,
+[data-md-color-scheme="slate"] .md-typeset details.caution,
+[data-md-color-scheme="slate"] .md-typeset .admonition.attention,
+[data-md-color-scheme="slate"] .md-typeset details.attention {
+  --adm-bg: #49402F;
+  --adm-border: #E0B65F;
+  --adm-icon: #F0C96F;
+  --adm-title: #F7F0E2;
+  --adm-text: #F7F0E2;
+}
+
+.md-typeset .admonition.danger,
+.md-typeset details.danger,
+.md-typeset .admonition.error,
+.md-typeset details.error,
+.md-typeset .admonition.failure,
+.md-typeset details.failure,
+.md-typeset .admonition.fail,
+.md-typeset details.fail,
+.md-typeset .admonition.missing,
+.md-typeset details.missing {
+  --adm-bg: #F9EDEF;
+  --adm-border: #C77C8B;
+  --adm-icon: #AD596C;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.danger,
+[data-md-color-scheme="slate"] .md-typeset details.danger,
+[data-md-color-scheme="slate"] .md-typeset .admonition.error,
+[data-md-color-scheme="slate"] .md-typeset details.error,
+[data-md-color-scheme="slate"] .md-typeset .admonition.failure,
+[data-md-color-scheme="slate"] .md-typeset details.failure,
+[data-md-color-scheme="slate"] .md-typeset .admonition.fail,
+[data-md-color-scheme="slate"] .md-typeset details.fail,
+[data-md-color-scheme="slate"] .md-typeset .admonition.missing,
+[data-md-color-scheme="slate"] .md-typeset details.missing {
+  --adm-bg: #49343C;
+  --adm-border: #D58B9A;
+  --adm-icon: #E9A6B2;
+  --adm-title: #F6EAF0;
+  --adm-text: #F6EAF0;
+}
+
+.md-typeset .admonition.bug,
+.md-typeset details.bug {
+  --adm-bg: #F4EBF1;
+  --adm-border: #B77B9D;
+  --adm-icon: #995D7E;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.bug,
+[data-md-color-scheme="slate"] .md-typeset details.bug {
+  --adm-bg: #483744;
+  --adm-border: #C58AAA;
+  --adm-icon: #D9A2BF;
+  --adm-title: #F4EAF1;
+  --adm-text: #F4EAF1;
+}
+
+.md-typeset .admonition.question,
+.md-typeset details.question,
+.md-typeset .admonition.help,
+.md-typeset details.help,
+.md-typeset .admonition.faq,
+.md-typeset details.faq {
+  --adm-bg: #EBF1F7;
+  --adm-border: #829FCA;
+  --adm-icon: #627FAE;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.question,
+[data-md-color-scheme="slate"] .md-typeset details.question,
+[data-md-color-scheme="slate"] .md-typeset .admonition.help,
+[data-md-color-scheme="slate"] .md-typeset details.help,
+[data-md-color-scheme="slate"] .md-typeset .admonition.faq,
+[data-md-color-scheme="slate"] .md-typeset details.faq {
+  --adm-bg: #354253;
+  --adm-border: #91ACD5;
+  --adm-icon: #B3C9EC;
+  --adm-title: #EDF2F8;
+  --adm-text: #EDF2F8;
+}
+
+.md-typeset .admonition.success,
+.md-typeset details.success,
+.md-typeset .admonition.check,
+.md-typeset details.check,
+.md-typeset .admonition.done,
+.md-typeset details.done {
+  --adm-bg: #DFEDDF;
+  --adm-border: #668F6B;
+  --adm-icon: #4D7653;
+  --adm-title: #42394F;
+  --adm-text: #42394F;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.success,
+[data-md-color-scheme="slate"] .md-typeset details.success,
+[data-md-color-scheme="slate"] .md-typeset .admonition.check,
+[data-md-color-scheme="slate"] .md-typeset details.check,
+[data-md-color-scheme="slate"] .md-typeset .admonition.done,
+[data-md-color-scheme="slate"] .md-typeset details.done {
+  --adm-bg: #394B3D;
+  --adm-border: #91B995;
+  --adm-icon: #A9D1AC;
+  --adm-title: #EDF5ED;
+  --adm-text: #EDF5ED;
+}
+
+/* перевизначає кольори рамок, які Material задає для кожного типу */
+.md-typeset .admonition[class],
+.md-typeset details[class] {
+  background-color: var(--adm-bg);
+  border-color: color-mix(in srgb, var(--adm-border) 22%, transparent);
+  border-left-color: var(--adm-border);
+}
+
+/* чекліст у блоці «Готово, коли» в кольорі блоку */
+.md-typeset .success .task-list-indicator::before {
+  background-color: color-mix(in srgb, var(--adm-border) 30%, transparent);
+}
+
+.md-typeset .success [type="checkbox"]:checked + .task-list-indicator::before {
+  background-color: var(--adm-border);
+}
+
+/* ====== 8. Теги (plugin tags) ====== */
+.md-typeset .md-tags {
+  margin-bottom: 10px;
+}
+
+.md-typeset .md-tag {
+  --tag-bg: #F1EBF8;
+  --tag-border: #D7C9EA;
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 1px 9px;
+  margin: 0 4px 4px 0;
+  border-radius: 11px;
+  background-color: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: #42394F;
+  transition: border-color 120ms ease;
+}
+
+.md-typeset .md-tag:nth-child(4n + 2) { --tag-bg: #DCECF4; --tag-border: #B5D3E3; }
+.md-typeset .md-tag:nth-child(4n + 3) { --tag-bg: #DFEDDF; --tag-border: #BAD6BC; }
+.md-typeset .md-tag:nth-child(4n + 4) { --tag-bg: #FFF2E8; --tag-border: #F0CDB2; }
+
+[data-md-color-scheme="slate"] .md-typeset .md-tag { --tag-bg: #42394F; --tag-border: #6A5E80; color: #F0ECF5; }
+[data-md-color-scheme="slate"] .md-typeset .md-tag:nth-child(4n + 2) { --tag-bg: #354B59; --tag-border: #557A90; }
+[data-md-color-scheme="slate"] .md-typeset .md-tag:nth-child(4n + 3) { --tag-bg: #394B3D; --tag-border: #5E7D62; }
+[data-md-color-scheme="slate"] .md-typeset .md-tag:nth-child(4n + 4) { --tag-bg: #493A32; --tag-border: #7D5F4C; }
+
+.md-typeset a.md-tag:hover,
+.md-typeset .md-tag:hover {
+  background-color: var(--tag-bg);
+  border-color: var(--en-purple);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ====== 9. Таблиці ====== */
+.md-typeset table:not([class]) {
+  font-size: 14px;
+  border: 1px solid var(--en-line);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: color-mix(in srgb, var(--en-purple-surface) 70%, var(--en-surface));
+  color: var(--en-text);
+  font-weight: 600;
+  min-width: 0;
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--en-line);
+}
+
+.md-typeset table:not([class]) td {
+  padding: 8px 11px;
+  border-top: 1px solid var(--en-line);
+  vertical-align: top;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--md-accent-fg-color--transparent);
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) td code,
+.md-typeset table:not([class]) th code {
+  white-space: nowrap;
+}
+
+/* ====== 10. Схеми, фото, ілюстрації ====== */
+.md-typeset img:not(.twemoji):not(.emojione):not([class*="md-"]),
+.md-typeset .mermaid {
+  border: 1px solid var(--en-line);
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  padding: 4px;
+  box-shadow: none;
+}
+
+.md-typeset .mermaid {
+  padding: 10px;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .mermaid {
+  background-color: var(--en-surface);
+}
+
+.md-typeset figure {
+  margin: 16px auto;
+}
+
+.md-typeset figcaption {
+  font-size: 12.5px;
+  color: var(--en-muted);
+  margin-top: 6px;
+  max-width: none;
+  font-style: normal;
+}
+
+/* ====== 11. Футер ====== */
+.md-footer-meta {
+  font-size: 12.5px;
+}
+
+/* ====== 12. Телефон ====== */
+@media screen and (max-width: 44.9375em) {
+  .md-main__inner {
+    margin-top: 0;
+  }
+  .md-content__inner {
+    margin: 0;
+    padding: 14px 12px 18px;
+    border: none;
+    border-radius: 0;
+  }
+  .md-typeset {
+    font-size: 15px;
+  }
+  .md-typeset h1 {
+    font-size: 27px;
+  }
+  .md-typeset h2 {
+    font-size: 22px;
+  }
+  .md-typeset .admonition,
+  .md-typeset details {
+    padding: 9px 11px;
+  }
+}
+
+/* широкі таблиці й формули прокручуються, а не ламають сторінку */
+.md-typeset__table,
+.md-typeset .arithmatex {
+  overflow-x: auto;
+}
+
+.md-typeset pre > code {
+  overflow-x: auto;
+}
+
+/* =====================================================================
+   Власні правила нотаток (рисунки, таблиці, словник, метадані)
+   ===================================================================== */
+/* форматування рисунків і підписів */
+figure {
+  counter-increment: figure;
+  text-align: center;
+  margin: 20px 0;
+}
+
+figcaption {
+  font-size: 0.9em;
+  color: var(--md-default-fg-color--light);
+}
+
+figcaption::before {
+  content: "Рисунок " counter(figure) " — ";
+  /* font-weight: bold; */
+}
+
+/* форматування таблиць */
+
+.table-caption {
+  counter-increment: table-counter;
+  text-align: right;
+  font-size: 0.9em;
+  color: var(--md-default-fg-color--light);
+  margin-bottom: -10px;
+}
+
+.table-caption::before {
+  content: "Таблиця " counter(table-counter) " — ";
+  /* font-weight: bold; */
+}
+
+/* форматування словника */
+
+dl {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  padding: 10px 14px;
+  background: var(--md-default-bg-color);
+}
+
+dt {
+  font-family: monospace;
+  font-weight: 700;
+  color: var(--md-accent-fg-color);
+  margin-top: 10px;
+}
+
+dd {
+  margin-left: 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--md-accent-fg-color--transparent);
+  color: var(--md-default-fg-color);
+}
+
+
+.article-meta {
+  font-size: 0.85em;
+  color: var(--md-default-fg-color--light);
+  border-left: 3px solid var(--md-default-fg-color--lighter);
+  padding-left: 12px;
+  margin-bottom: 0.8em;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__link--active,
+  .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__link--active:hover {
+    color: var(--en-purple-text);
+  }
+}
+
+/* ====== 3c. Уточнення за макетом (шапка, вкладки, стаття, зміст, футер) ====== */
+/* назва сайту більша */
+.md-header__title {
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.md-header__button.md-logo svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* GitHub лише іконкою */
+.md-header__source {
+  display: block;
+  width: auto;
+  margin-left: 4px;
+}
+
+.md-header__source .md-source__repository {
+  display: none;
+}
+
+.md-header__source .md-source__icon {
+  width: 24px;
+}
+
+/* вкладки-«пігулки» без іконок */
+.md-tabs__link svg {
+  display: none;
+}
+
+.md-tabs__list {
+  padding: 4px 0 10px;
+}
+
+.md-tabs__item {
+  height: auto;
+  padding: 0 2px;
+}
+
+.md-tabs__item--active {
+  box-shadow: none;
+}
+
+.md-tabs__link {
+  display: inline-block;
+  margin-top: 0;
+  padding: 7px 14px;
+  border-radius: 8px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.md-tabs__link:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.md-tabs__item--active .md-tabs__link {
+  background-color: #4E4560;
+  color: #FFFFFF;
+}
+
+@media screen and (min-width: 76.25em) {
+  /* крихти й стаття в одній білій картці */
+  .md-content {
+    background-color: var(--en-surface);
+    border-radius: 10px;
+    margin: 0 4px 24px 12px;
+    padding: 16px 28px 4px;
+  }
+
+  .md-content > .md-content__inner {
+    background: transparent;
+    border: none;
+    padding: 0 0 20px;
+    margin: 0;
+  }
+
+  .md-path {
+    margin: 0 0 4px;
+  }
+
+  /* зміст: вертикальна лінія й маркер активного заголовка */
+  .md-nav--secondary > .md-nav__list {
+    border-left: 1px solid color-mix(in srgb, var(--en-toc-title) 35%, transparent);
+    margin-left: 10px;
+  }
+
+  .md-nav--secondary .md-nav__link {
+    padding: 0 10px;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+  }
+
+  .md-nav--secondary .md-nav__link--active {
+    border-left-color: var(--en-toc-title);
+  }
+}
+
+/* темний футер */
+.md-footer {
+  background-color: var(--md-default-bg-color);
+  color: var(--en-header-fg);
+}
+
+
+
+.md-footer-meta__inner {
+  justify-content: center;
+}
+
+.md-header__source {
+  width: 2rem;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-content > .md-content__inner.md-typeset {
+    margin: 0;
+    padding-top: 0;
+  }
+  .md-main__inner {
+    margin-top: 24px;
+  }
+}
+
+/* ====== 3d. Значки у верхньому меню: над назвою, свій колір для розділу ====== */
+.md-tabs__link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 16px;
+}
+
+.md-tabs__link svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  color: var(--tab-icon, #C6AFE5);
+}
+
+.md-tabs__item:has(> a[href$="roadmap/"])     { --tab-icon: #F0C96F; }
+.md-tabs__item:has(> a[href$="conventions/"]) { --tab-icon: #E9A6B2; }
+.md-tabs__item:has(> a[href$="glossary/"])    { --tab-icon: #B3C9EC; }
+.md-tabs__item:has(> a[href$="electronics/"]) { --tab-icon: #C6AFE5; }
+.md-tabs__item:has(> a[href$="arduino/"])     { --tab-icon: #F0AC78; }
+.md-tabs__item:has(> a[href$="stm32/"])       { --tab-icon: #9DD0E3; }
+.md-tabs__item:has(> a[href$="git/"])         { --tab-icon: #A9D1AC; }
+
+/* значки сторінок у лівому меню */
+.md-nav--lifted .md-nav[data-md-level="1"] .md-nav__link {
+  display: flex;
+  align-items: flex-start;
+}
+
+.md-nav--primary .md-nav[data-md-level="1"] .md-nav__link > svg {
+  width: 16px;
+  height: 16px;
+  margin: 2px 8px 0 0;
+  flex-shrink: 0;
+  fill: currentColor;
+  color: var(--en-menu-title);
+}
+
+
+/* футер вирівняний із шапкою */
+.md-footer,
+.md-footer-meta {
+  background-color: var(--md-default-bg-color);
+}
+
+.md-footer > .md-footer__inner,
+.md-footer-meta > .md-footer-meta__inner {
+  background-color: var(--en-header-bg);
+  max-width: none;
+}
+
+.md-footer {
+  padding: 0 0.8rem;
+}
+
+.md-footer-meta {
+  padding: 0 0.8rem 12px;
+  border-top: none;
+}
+
+.md-footer > .md-footer__inner {
+  border-radius: 10px 10px 0 0;
+  margin: 0 auto;
+  max-width: 1440px;
+}
+
+.md-footer-meta > .md-footer-meta__inner {
+  border-radius: 0 0 10px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 0 auto;
+  max-width: 1440px;
+}
+
+/* окремі сторінки без розділу: Material не показує їхній значок у вкладці */
+.md-tabs__link[href$="conventions/"]::before,
+.md-tabs__link[href$="glossary/"]::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background-color: var(--tab-icon, #C6AFE5);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.md-tabs__link[href$="conventions/"]::before {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2013.5v8H3v-8zm-2%202H5v4h4zM12%202l5.5%209h-11zm0%203.86L10.08%209h3.84zM17.5%2013c2.5%200%204.5%202%204.5%204.5S20%2022%2017.5%2022%2013%2020%2013%2017.5s2-4.5%204.5-4.5m0%202a2.5%202.5%200%200%200-2.5%202.5%202.5%202.5%200%200%200%202.5%202.5%202.5%202.5%200%200%200%202.5-2.5%202.5%202.5%200%200%200-2.5-2.5%22/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11%2013.5v8H3v-8zm-2%202H5v4h4zM12%202l5.5%209h-11zm0%203.86L10.08%209h3.84zM17.5%2013c2.5%200%204.5%202%204.5%204.5S20%2022%2017.5%2022%2013%2020%2013%2017.5s2-4.5%204.5-4.5m0%202a2.5%202.5%200%200%200-2.5%202.5%202.5%202.5%200%200%200%202.5%202.5%202.5%202.5%200%200%200%202.5-2.5%202.5%202.5%200%200%200-2.5-2.5%22/%3E%3C/svg%3E");
+}
+
+.md-tabs__link[href$="glossary/"]::before {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5.81%202C4.83%202.09%204%203%204%204v16c0%201.05.95%202%202%202h12c1.05%200%202-.95%202-2V4a2%202%200%200%200-2-2h-6v7L9.5%207.5%207%209V2H5.81M12%2013h1a1%201%200%200%201%201%201v4h-1v-2h-1v2h-1v-4a1%201%200%200%201%201-1m0%201v1h1v-1zm3%201h3v1l-2%203h2v1h-3v-1l2-3h-2z%22/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5.81%202C4.83%202.09%204%203%204%204v16c0%201.05.95%202%202%202h12c1.05%200%202-.95%202-2V4a2%202%200%200%200-2-2h-6v7L9.5%207.5%207%209V2H5.81M12%2013h1a1%201%200%200%201%201%201v4h-1v-2h-1v2h-1v-4a1%201%200%200%201%201-1m0%201v1h1v-1zm3%201h3v1l-2%203h2v1h-3v-1l2-3h-2z%22/%3E%3C/svg%3E");
+}
+
+/* активна сторінка: Material дублює її прихованою міткою для змісту */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary .md-nav__link[for="__toc"] {
+    display: none !important;
+  }
+}
+
+.md-footer,
+.md-footer-meta {
+  padding: 0;
+}
+
+.md-footer > .md-footer__inner,
+.md-footer-meta > .md-footer-meta__inner {
+  width: calc(100% - 60px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.md-footer-meta {
+  padding-bottom: 12px;
+}
+
+@media screen and (max-width: 76.2344em) {
+  .md-footer > .md-footer__inner,
+  .md-footer-meta > .md-footer-meta__inner {
+    width: calc(100% - 12px);
+  }
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner,
+  .md-sidebar--secondary:not([hidden]) ~ .md-content > .md-content__inner {
+    /* Material sets this with a [dir=ltr] selector */
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+/* вкладені підрозділи в лівій панелі (напр. M0 у Road-map) */
+@media screen and (min-width: 76.25em) {
+  .md-nav--lifted .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item > .md-nav__container {
+    font-size: 15px;
+    padding: 6px 10px;
+    margin: 2px 0;
+    border-radius: 8px;
+    color: var(--en-text);
+  }
+
+  .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__container > .md-nav__link {
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    flex-grow: 1;
+  }
+
+  .md-nav--lifted .md-nav[data-md-level="1"] .md-nav__container > label.md-nav__link {
+    flex-grow: 0;
+  }
+
+  .md-nav--primary .md-nav[data-md-level="1"] .md-nav__container > .md-nav__link > svg {
+    width: 16px;
+    height: 16px;
+    margin: 2px 8px 0 0;
+    flex-shrink: 0;
+    fill: currentColor;
+    color: var(--en-menu-title);
+  }
+
+  .md-nav--primary .md-nav[data-md-level="1"] .md-ellipsis {
+    white-space: normal;
+    overflow: visible;
+  }
+
+  .md-nav--primary .md-nav[data-md-level="2"] {
+    margin-left: 18px;
+    padding-left: 6px;
+    border-left: 1px solid color-mix(in srgb, var(--en-purple) 30%, transparent);
+  }
+}
+
+/* inline code з підсвіткою (`#!c ...`): на світлому фоні потрібні темні кольори токенів */
+[data-md-color-scheme="default"] .md-typeset :not(pre) > code.highlight {
+  --md-code-fg-color: #42394F;
+  --md-code-hl-keyword-color: #7458A0;
+  --md-code-hl-string-color: #4D7653;
+  --md-code-hl-number-color: #BD713E;
+  --md-code-hl-constant-color: #AD7F28;
+  --md-code-hl-function-color: #417C9B;
+  --md-code-hl-special-color: #AD596C;
+  --md-code-hl-name-color: #42394F;
+  --md-code-hl-variable-color: #42394F;
+  --md-code-hl-operator-color: #5E5468;
+  --md-code-hl-punctuation-color: #77717F;
+  --md-code-hl-comment-color: #77717F;
+  --md-code-hl-generic-color: #5E5468;
+}

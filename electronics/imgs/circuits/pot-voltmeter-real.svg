@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45.2 -60.0 309.2 360.0" width="309.2" height="360" style="max-width: 464px; margin-inline: auto;" class="view-real"><style>.wire{fill:none;stroke:#1F3B63;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.view-real .wire{stroke-width:5}.flow,.slot{display:none}
+text{font-family:'Segoe UI',Roboto,Arial,sans-serif}</style><g><path class="wire" d="M30 60 L30 20 L110 20" style="stroke:#d93025"></path><path class="wire" d="M160 60 L160 120 L90 120 L90 175 L110 175" style="stroke:#e07b1a"></path><path class="wire" d="M210 20 L250 20 L250 175 L210 175" style="stroke:#222"></path><path class="wire" d="M210 175 L250 175 L250 250 L110 250 L110 70 L72 70" style="stroke:#222"></path><circle cx="210" cy="175" r="4" fill="#222"></circle></g><g><g class="part part-battery" data-id="B1" transform="translate(0 60) rotate(0)">
+        <path d="M18 18 C18 6 30 8 30 0" stroke="#d93025" stroke-width="5" fill="none" stroke-linecap="round"></path>
+        <path d="M42 16 C42 6 58 10 72 10" stroke="#222" stroke-width="5" fill="none" stroke-linecap="round"></path>
+        <rect x="11" y="14" width="14" height="10" rx="2" fill="#c9ced4" stroke="#6b7480" stroke-width="1.5"></rect>
+        <circle cx="42" cy="19" r="6" fill="#c9ced4" stroke="#6b7480" stroke-width="1.5"></circle>
+        <rect x="4" y="22" width="52" height="68" rx="5" fill="#2d3240"></rect>
+        <rect x="4" y="44" width="52" height="30" fill="#EE7E42"></rect>
+        <text x="30" y="65" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">9V</text>
+        <text x="11" y="38" font-size="13" font-weight="800" fill="#fff">+</text>
+        <text x="-8" y="60" text-anchor="end" font-size="15" font-weight="700" fill="#1f2a44">9 В</text></g><g class="part part-pot" data-id="P1" transform="translate(110 -40) rotate(0)">
+        <path d="M36 44 V60 H0" stroke="#9aa1a8" stroke-width="3.5" fill="none" stroke-linejoin="round"></path>
+        <path d="M64 44 V60 H100" stroke="#9aa1a8" stroke-width="3.5" fill="none" stroke-linejoin="round"></path>
+        <path d="M50 44 V100" stroke="#9aa1a8" stroke-width="3.5"></path>
+        <rect x="18" y="-6" width="64" height="50" rx="6" fill="#2f63b5" stroke="#1d3f78" stroke-width="2"></rect>
+        <circle cx="50" cy="18" r="22" fill="#e3e7ec" stroke="#8a93a0" stroke-width="2"></circle>
+        <g id="c-P1-knob" transform="rotate(0 50 18)">
+          <circle cx="50" cy="18" r="15" fill="#c9ced6"></circle>
+          <rect x="47" y="-1" width="6" height="16" rx="3" fill="#1F3B63"></rect>
+        </g>
+        <text x="20" y="56" font-size="11" font-weight="700" fill="#5a6573">1</text><text x="74" y="56" font-size="11" font-weight="700" fill="#5a6573">2</text>
+        <text x="56" y="92" font-size="11" font-weight="700" fill="#5a6573">W</text></g><g class="part part-multimeter" data-id="M1" transform="translate(110 150) rotate(0)">
+        <path d="M0 25 C0 85 38 80 40 118" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"></path>
+        <path d="M100 25 C100 85 62 80 60 118" stroke="#d93025" stroke-width="4" fill="none" stroke-linecap="round"></path>
+        <circle cx="0" cy="25" r="4" fill="#222"></circle><circle cx="100" cy="25" r="4" fill="#d93025"></circle>
+        <rect x="18" y="40" width="64" height="96" rx="9" fill="#f2c230" stroke="#b58d12" stroke-width="2"></rect>
+        <rect x="25" y="47" width="50" height="24" rx="3" fill="#cfe3c4" stroke="#6d7f63" stroke-width="1.5"></rect>
+        <text id="c-M1-disp" x="71" y="65" text-anchor="end" font-size="13" font-weight="800" font-family="Consolas, monospace" fill="#1d2a1a">4,50 В</text>
+        <circle cx="50" cy="96" r="12" fill="#2d3240"></circle>
+        <text x="50" y="101" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">V</text>
+        <circle cx="40" cy="124" r="4" fill="#222"></circle><circle cx="60" cy="124" r="4" fill="#d93025"></circle></g></g><g><path class="flow" data-net="plus" d="M30 60 L30 20 L110 20"></path><path class="flow" data-net="w" d="M160 60 L160 120 L90 120 L90 175 L110 175"></path><path class="flow" data-net="minus" d="M210 20 L250 20 L250 175 L210 175"></path><path class="flow" data-net="minus" d="M210 175 L250 175 L250 250 L110 250 L110 70 L72 70"></path></g></svg>
